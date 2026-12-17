@@ -1,0 +1,92 @@
+#![cfg_attr(not(feature = "full"), allow(dead_code))]
+
+use std::fmt;
+
+use configuration::Configuration;
+use reqwest::{Method, RequestBuilder, Response, StatusCode};
+use serde::de::DeserializeOwned;
+
+#[derive(Debug)]
+pub enum Error {
+    Reqwest(reqwest::Error),
+    Serde(serde_json::Error),
+    /// The server answered with a client or server error status
+    Response { status: StatusCode, content: String },
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::Reqwest(e) => write!(f, "request failed: {e}"),
+            Error::Serde(e) => write!(f, "invalid response body: {e}"),
+            Error::Response { status, content } => write!(f, "server answered {status}: {content}"),
+        }
+    }
+}
+
+impl std::error::Error for Error {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Error::Reqwest(e) => Some(e),
+            Error::Serde(e) => Some(e),
+            Error::Response { .. } => None,
+        }
+    }
+}
+
+impl From<reqwest::Error> for Error {
+    fn from(e: reqwest::Error) -> Self {
+        Error::Reqwest(e)
+    }
+}
+
+impl From<serde_json::Error> for Error {
+    fn from(e: serde_json::Error) -> Self {
+        Error::Serde(e)
+    }
+}
+
+/// Percent-encodes everything but the unreserved characters of RFC 3986, for path parameters
+fn urlencode(s: &str) -> String {
+    const PATH_ENCODING_SET: &percent_encoding::AsciiSet = &percent_encoding::NON_ALPHANUMERIC
+        .remove(b'-')
+        .remove(b'.')
+        .remove(b'_')
+        .remove(b'~');
+    percent_encoding::utf8_percent_encode(s, PATH_ENCODING_SET).to_string()
+}
+
+fn request(configuration: &Configuration, method: Method, path: &str) -> RequestBuilder {
+    let mut builder = configuration
+        .client
+        .request(method, format!("{}{path}", configuration.base_path));
+    if let Some(user_agent) = &configuration.user_agent {
+        builder = builder.header(reqwest::header::USER_AGENT, user_agent);
+    }
+    if let Some(token) = &configuration.bearer_access_token {
+        builder = builder.bearer_auth(token);
+    }
+    builder
+}
+
+/// Sends the request, turning client and server error statuses into [`Error::Response`]
+async fn send(builder: RequestBuilder) -> Result<Response, Error> {
+    let response = builder.send().await?;
+    let status = response.status();
+    if status.is_client_error() || status.is_server_error() {
+        return Err(Error::Response { status, content: response.text().await? });
+    }
+    Ok(response)
+}
+
+async fn send_json<T: DeserializeOwned>(builder: RequestBuilder) -> Result<T, Error> {
+    Ok(serde_json::from_slice(&send(builder).await?.bytes().await?)?)
+}
+
+{{#apiInfo}}
+{{#apis}}
+pub mod {{{classFilename}}};
+{{/apis}}
+{{/apiInfo}}
+
+pub mod configuration;

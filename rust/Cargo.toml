@@ -1,0 +1,62 @@
+[package]
+name = "arcadia-api-client"
+version = "0.0.0-main"
+description = "Typed client of the Arcadia API, generated from its OpenAPI spec"
+license = "AGPL-3.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["serde"] }
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# the features of the API tags are appended by generator/postprocess.mjs
+[features]
+default = ["full", "rustls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]
+full = ["advent-calendars", "affiliated-artist", "arcadia-settings", "artist", "auth", "bookmark", "collage", "conversation", "css-sheet", "donation", "edition-group", "emojis", "external-source", "forum", "gift", "home", "image-host", "invitation", "maintenance-tools", "master-group", "notification", "o-auth", "related-forum-threads", "search", "series", "shop", "site-highlights", "staff-pm", "stats", "subscription", "title-group", "title-group-tag", "torrent", "torrent-request", "unauthorized-access", "user", "user-application", "user-badge", "user-badge-category", "user-class", "user-edit-change-logs", "wiki"]
+advent-calendars = []
+affiliated-artist = []
+arcadia-settings = []
+artist = []
+auth = []
+bookmark = []
+collage = []
+conversation = []
+css-sheet = []
+donation = []
+edition-group = []
+emojis = []
+external-source = []
+forum = []
+gift = []
+home = []
+image-host = []
+invitation = []
+maintenance-tools = []
+master-group = []
+notification = []
+o-auth = []
+related-forum-threads = []
+search = []
+series = []
+shop = []
+site-highlights = []
+staff-pm = []
+stats = []
+subscription = []
+title-group = []
+title-group-tag = []
+torrent = []
+torrent-request = []
+unauthorized-access = []
+user = []
+user-application = []
+user-badge = []
+user-badge-category = []
+user-class = []
+user-edit-change-logs = []
+wiki = []

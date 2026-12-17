@@ -1,0 +1,26 @@
+{{#models}}
+{{#model}}
+{{#description}}
+/** {{{unescapedDescription}}} */
+{{/description}}
+{{#isEnum}}
+export type {{classname}} = {{#allowableValues}}{{#enumVars}}{{{value}}}{{^-last}} | {{/-last}}{{/enumVars}}{{/allowableValues}};
+{{/isEnum}}
+{{^isEnum}}
+{{^oneOf.isEmpty}}
+export type {{classname}} = {{#oneOf}}{{{.}}}{{^-last}} | {{/-last}}{{/oneOf}};
+{{/oneOf.isEmpty}}
+{{#oneOf.isEmpty}}
+export interface {{classname}} {
+{{#vars}}
+{{#description}}
+    /** {{{unescapedDescription}}} */
+{{/description}}
+    {{name}}{{^required}}?{{/required}}: {{#isEnum}}{{#isArray}}Array<{{/isArray}}{{#allowableValues}}{{#enumVars}}{{{value}}}{{^-last}} | {{/-last}}{{/enumVars}}{{/allowableValues}}{{#isArray}}>{{/isArray}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{/isEnum}}{{#isNullable}} | null{{/isNullable}};
+{{/vars}}
+}
+{{/oneOf.isEmpty}}
+{{/isEnum}}
+
+{{/model}}
+{{/models}}

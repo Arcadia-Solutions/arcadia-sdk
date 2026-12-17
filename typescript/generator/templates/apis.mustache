@@ -1,0 +1,23 @@
+import { BaseAPI } from '../runtime{{importFileExtension}}';
+{{#imports.0}}
+import type { {{#imports}}{{className}}{{^-last}}, {{/-last}}{{/imports}} } from '../models/index{{importFileExtension}}';
+{{/imports.0}}
+
+{{#operations}}
+export class {{classname}} extends BaseAPI {
+{{#operation}}
+{{#summary}}
+    /** {{{.}}} */
+{{/summary}}
+{{#isDeprecated}}
+    /** @deprecated */
+{{/isDeprecated}}
+    async {{nickname}}({{#allParams.0}}params: { {{#allParams}}{{#isBodyParam}}body{{/isBodyParam}}{{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{^required}}?{{/required}}: {{{dataType}}}{{#isNullable}} | null{{/isNullable}}; {{/allParams}}}, {{/allParams.0}}init?: RequestInit): Promise<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}{{#hasProduces}}Response{{/hasProduces}}{{^hasProduces}}void{{/hasProduces}}{{/returnType}}> {
+        {{#returnType}}const response = await {{/returnType}}{{^returnType}}{{#hasProduces}}return {{/hasProduces}}{{^hasProduces}}await {{/hasProduces}}{{/returnType}}this.send('{{httpMethod}}', '{{{path}}}', { {{#hasPathParams}}path: { {{#pathParams}}{{baseName}}: params.{{paramName}}{{^-last}}, {{/-last}}{{/pathParams}} }, {{/hasPathParams}}{{#hasQueryParams}}query: { {{#queryParams}}{{baseName}}: params.{{paramName}}{{^-last}}, {{/-last}}{{/queryParams}} }, {{/hasQueryParams}}{{#bodyParam}}body: params.body, {{/bodyParam}}{{#hasFormParams}}form: { {{#formParams}}{{baseName}}: params.{{paramName}}{{^-last}}, {{/-last}}{{/formParams}} }, {{/hasFormParams}}}, init);
+{{#returnType}}
+        return response.json();
+{{/returnType}}
+    }
+{{/operation}}
+}
+{{/operations}}

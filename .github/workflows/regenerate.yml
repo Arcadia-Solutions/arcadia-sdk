@@ -1,0 +1,108 @@
+name: Regenerate
+
+# Sent by Arcadia's sdk workflow on pushes to its main branch (`release` empty) and on releases.
+on:
+  repository_dispatch:
+    types: [arcadia-updated]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Arcadia commit, branch or tag to generate from
+        default: main
+      release:
+        description: Arcadia release to tag the clients with, leave empty to update main instead
+        required: false
+
+env:
+  ARCADIA_REF: ${{ github.event.client_payload.ref || inputs.ref }}
+  RELEASE: ${{ github.event.client_payload.release || inputs.release }}
+  CARGO_TERM_COLOR: always
+  SQLX_OFFLINE: "true"
+
+# releases get their own group so that a run for main never cancels a pending release
+concurrency:
+  group: regenerate-${{ github.event.client_payload.release || inputs.release || 'main' }}
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      # the tip of main, not the commit of the event: a run queued behind another must see its push
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Arcadia-Solutions/arcadia
+          ref: ${{ env.ARCADIA_REF }}
+          path: arcadia
+
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rust-src-dir: arcadia
+          components: rustfmt, clippy
+          cache-workspaces: |
+            arcadia
+            rust
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+
+      - name: Dump OpenAPI spec
+        working-directory: arcadia
+        run: cargo run -q -p arcadia-api -- openapi > "$RUNNER_TEMP/openapi.json"
+
+      - name: Generate clients
+        run: OPENAPI_SPEC="$RUNNER_TEMP/openapi.json" VERSION="$RELEASE" scripts/generate.sh
+
+      # warnings are errors, setup-rust-toolchain sets RUSTFLAGS to -D warnings
+      - name: Lint the Rust client with every feature on its own
+        working-directory: rust
+        run: |
+          cargo clippy
+          cargo clippy --no-default-features --features rustls
+          for feature in $(sed -n 's/^full = \[\(.*\)\]$/\1/p' Cargo.toml | tr -d '",'); do
+            echo "::group::$feature"
+            cargo clippy --no-default-features --features "rustls,$feature"
+            echo "::endgroup::"
+          done
+
+      - name: Build the TypeScript client
+        working-directory: typescript
+        run: npm ci && npm run build
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$RELEASE" ]; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE" >/dev/null; then
+              echo "tag $RELEASE already pushed by a previous attempt"
+              exit 0
+            fi
+            # the tag points to a commit outside of main, so that releasing an older commit doesn't rewind main
+            git switch --detach
+            git commit -m "arcadia $RELEASE"
+            git tag "$RELEASE"
+            git push origin "refs/tags/$RELEASE"
+          elif ! git diff --cached --quiet; then
+            git commit -m "arcadia $(git -C arcadia rev-parse --short HEAD)"
+            git push
+          fi
+
+      - name: Release the TypeScript package
+        if: env.RELEASE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE" >/dev/null 2>&1 && exit 0
+          tarball="$(cd typescript && npm pack --silent)"
+          gh release create "$RELEASE" "typescript/$tarball" --title "$RELEASE" --notes "Clients of Arcadia $RELEASE"

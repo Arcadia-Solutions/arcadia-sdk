@@ -1,0 +1,34 @@
+use super::{Error, configuration::Configuration};
+use reqwest::Method;
+{{#operations}}
+{{#operation}}
+
+{{#summary}}
+/// {{{.}}}
+{{/summary}}
+{{#isDeprecated}}
+#[deprecated]
+{{/isDeprecated}}
+pub async fn {{{operationId}}}(configuration: &Configuration{{#allParams}}, {{{paramName}}}: {{>param_type}}{{/allParams}}) -> Result<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}{{#hasProduces}}reqwest::Response{{/hasProduces}}{{^hasProduces}}(){{/hasProduces}}{{/returnType}}, Error> {
+{{#hasFormParams}}
+    let mut form = reqwest::multipart::Form::new();
+{{#formParams}}
+{{#required}}
+    form = form.{{#isFile}}part("{{{baseName}}}", {{{paramName}}}){{/isFile}}{{^isFile}}text("{{{baseName}}}", {{{paramName}}}.to_string()){{/isFile}};
+{{/required}}
+{{^required}}
+    if let Some(value) = {{{paramName}}} {
+        form = form.{{#isFile}}part("{{{baseName}}}", value){{/isFile}}{{^isFile}}text("{{{baseName}}}", value.to_string()){{/isFile}};
+    }
+{{/required}}
+{{/formParams}}
+{{/hasFormParams}}
+    let builder = super::request(configuration, Method::{{{httpMethod}}}, {{#hasPathParams}}&format!("{{{path}}}"{{#pathParams}}, {{{baseName}}} = {{#isString}}super::urlencode({{{paramName}}}){{/isString}}{{^isString}}{{{paramName}}}{{/isString}}{{/pathParams}}){{/hasPathParams}}{{^hasPathParams}}"{{{path}}}"{{/hasPathParams}}){{#queryParams}}{{#isArray}}
+        .query(&{{{paramName}}}.iter(){{^required}}.flatten(){{/required}}{{#required}}{{#isNullable}}.flatten(){{/isNullable}}{{/required}}.map(|value| ("{{{baseName}}}[]", value)).collect::<Vec<_>>()){{/isArray}}{{^isArray}}
+        .query(&[("{{{baseName}}}", {{{paramName}}})]){{/isArray}}{{/queryParams}}{{#bodyParam}}
+        .json(&{{{paramName}}}){{/bodyParam}}{{#hasFormParams}}
+        .multipart(form){{/hasFormParams}};
+    {{#returnType}}super::send_json(builder).await{{/returnType}}{{^returnType}}{{#hasProduces}}super::send(builder).await{{/hasProduces}}{{^hasProduces}}super::send(builder).await.map(drop){{/hasProduces}}{{/returnType}}
+}
+{{/operation}}
+{{/operations}}

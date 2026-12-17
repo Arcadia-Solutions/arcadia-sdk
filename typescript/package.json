@@ -1,0 +1,22 @@
+{
+  "name": "arcadia-api-client",
+  "version": "0.0.0-main",
+  "description": "Typed client of the Arcadia API, generated from its OpenAPI spec",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
