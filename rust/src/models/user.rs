@@ -46,6 +46,7 @@ pub struct User {
     pub requests_voted: i64,
     pub seeding: i32,
     pub seeding_size: i64,
+    pub show_slug_icons: bool,
     pub show_upload_method: bool,
     pub snatched: i32,
     pub title_group_comments: i32,

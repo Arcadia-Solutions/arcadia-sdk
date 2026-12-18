@@ -7,5 +7,6 @@ pub struct UserSettings {
     pub irc_site_embed_enabled: bool,
     pub paranoia_hidden_lists: Vec<models::HideableUserList>,
     pub paranoia_hidden_stats: Vec<models::DisplayableUserStats>,
+    pub show_slug_icons: bool,
     pub show_upload_method: bool,
 }
