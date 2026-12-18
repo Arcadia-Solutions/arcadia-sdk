@@ -13,6 +13,8 @@ pub struct TorrentSearch {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edition_group_isbn_13: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub edition_group_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub edition_group_source: Option<Vec<models::Source>>,
     pub order_by_column: models::TorrentSearchOrderByColumn,
     pub order_by_direction: models::OrderByDirection,

@@ -303,6 +303,7 @@ pub async fn search_torrents(
     title_group_content_type: Option<Vec<models::ContentType>>,
     title_group_category: Option<Vec<models::TitleGroupCategory>>,
     title_group_tags: Option<&str>,
+    edition_group_name: Option<&str>,
     edition_group_source: Option<Vec<models::Source>>,
     edition_group_book_format: Option<Vec<models::BookFormat>>,
     edition_group_isbn_13: Option<&str>,
@@ -342,6 +343,7 @@ pub async fn search_torrents(
             "title_group_include_empty_groups",
             title_group_include_empty_groups,
         )])
+        .query(&[("edition_group_name", edition_group_name)])
         .query(
             &edition_group_source
                 .iter()

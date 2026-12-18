@@ -4465,6 +4465,7 @@ export interface TorrentSearch {
     edition_group_book_format?: Array<BookFormat>;
     /** hyphens and spaces are ignored */
     edition_group_isbn_13?: string | null;
+    edition_group_name?: string | null;
     edition_group_source?: Array<Source>;
     order_by_column: TorrentSearchOrderByColumn;
     order_by_direction: OrderByDirection;
