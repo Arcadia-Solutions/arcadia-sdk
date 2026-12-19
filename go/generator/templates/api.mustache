@@ -1,0 +1,55 @@
+package {{packageName}}
+{{#operations}}
+{{#operation}}
+{{#hasQueryParams}}
+
+// {{{nickname}}}Params holds the query parameters of {{{nickname}}}
+type {{{nickname}}}Params struct {
+{{#queryParams}}
+	{{>param_field}}
+{{/queryParams}}
+}
+{{/hasQueryParams}}
+{{#hasFormParams}}
+
+// {{{nickname}}}Params holds the form fields of {{{nickname}}}
+type {{{nickname}}}Params struct {
+{{#formParams}}
+	{{>param_field}}
+{{/formParams}}
+}
+{{/hasFormParams}}
+
+// {{{nickname}}} {{#summary}}{{{.}}}{{/summary}}{{^summary}}sends {{#lambda.uppercase}}{{httpMethod}}{{/lambda.uppercase}} {{{path}}}{{/summary}}
+{{#isDeprecated}}
+//
+// Deprecated: deprecated in the API spec
+{{/isDeprecated}}
+func (c *Client) {{{nickname}}}(ctx context.Context{{#pathParams}}, {{{paramName}}} {{{dataType}}}{{/pathParams}}{{#bodyParam}}, {{{paramName}}} {{{dataType}}}{{/bodyParam}}{{#hasQueryParams}}, params {{{nickname}}}Params{{/hasQueryParams}}{{#hasFormParams}}, params {{{nickname}}}Params{{/hasFormParams}}) {{#returnType}}({{>return_pointer}}{{{.}}}, error){{/returnType}}{{^returnType}}{{#hasProduces}}(*http.Response, error){{/hasProduces}}{{^hasProduces}}error{{/hasProduces}}{{/returnType}} {
+	return {{#returnType}}sendJSON[{{>return_pointer}}{{{.}}}](ctx, c, {{/returnType}}{{^returnType}}c.{{#hasProduces}}send{{/hasProduces}}{{^hasProduces}}sendNoContent{{/hasProduces}}(ctx, {{/returnType}}request{
+		method: http.Method{{httpMethod}},
+		path:   "{{{path}}}",
+{{#hasPathParams}}
+		pathParams: []param{ {{#pathParams}}{"{{{baseName}}}", {{{paramName}}}}{{^-last}}, {{/-last}}{{/pathParams}} },
+{{/hasPathParams}}
+{{#hasQueryParams}}
+		query: []param{
+{{#queryParams}}
+			{"{{{baseName}}}{{#isArray}}[]{{/isArray}}", params.{{{vendorExtensions.x-export-param-name}}}},
+{{/queryParams}}
+		},
+{{/hasQueryParams}}
+{{#bodyParam}}
+		body: {{{paramName}}},
+{{/bodyParam}}
+{{#hasFormParams}}
+		form: []param{
+{{#formParams}}
+			{"{{{baseName}}}", params.{{{vendorExtensions.x-export-param-name}}}},
+{{/formParams}}
+		},
+{{/hasFormParams}}
+	})
+}
+{{/operation}}
+{{/operations}}

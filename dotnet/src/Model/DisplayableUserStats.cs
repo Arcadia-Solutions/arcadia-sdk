@@ -1,0 +1,66 @@
+namespace Arcadia.ApiClient;
+
+[JsonConverter(typeof(JsonStringEnumConverter<DisplayableUserStats>))]
+public enum DisplayableUserStats
+{
+    [JsonStringEnumMemberName("uploaded")]
+    Uploaded,
+    [JsonStringEnumMemberName("real_uploaded")]
+    RealUploaded,
+    [JsonStringEnumMemberName("downloaded")]
+    Downloaded,
+    [JsonStringEnumMemberName("real_downloaded")]
+    RealDownloaded,
+    [JsonStringEnumMemberName("ratio")]
+    Ratio,
+    [JsonStringEnumMemberName("title_groups")]
+    TitleGroups,
+    [JsonStringEnumMemberName("edition_groups")]
+    EditionGroups,
+    [JsonStringEnumMemberName("torrents")]
+    Torrents,
+    [JsonStringEnumMemberName("forum_posts")]
+    ForumPosts,
+    [JsonStringEnumMemberName("forum_threads")]
+    ForumThreads,
+    [JsonStringEnumMemberName("title_group_comments")]
+    TitleGroupComments,
+    [JsonStringEnumMemberName("title_group_ratings")]
+    TitleGroupRatings,
+    [JsonStringEnumMemberName("request_comments")]
+    RequestComments,
+    [JsonStringEnumMemberName("artist_comments")]
+    ArtistComments,
+    [JsonStringEnumMemberName("seeding")]
+    Seeding,
+    [JsonStringEnumMemberName("leeching")]
+    Leeching,
+    [JsonStringEnumMemberName("snatched")]
+    Snatched,
+    [JsonStringEnumMemberName("seeding_size")]
+    SeedingSize,
+    [JsonStringEnumMemberName("requests_filled")]
+    RequestsFilled,
+    [JsonStringEnumMemberName("collages_started")]
+    CollagesStarted,
+    [JsonStringEnumMemberName("requests_voted")]
+    RequestsVoted,
+    [JsonStringEnumMemberName("average_seeding_time")]
+    AverageSeedingTime,
+    [JsonStringEnumMemberName("invited")]
+    Invited,
+    [JsonStringEnumMemberName("invitations")]
+    Invitations,
+    [JsonStringEnumMemberName("bonus_points")]
+    BonusPoints,
+    [JsonStringEnumMemberName("freeleech_tokens")]
+    FreeleechTokens,
+    [JsonStringEnumMemberName("current_streak")]
+    CurrentStreak,
+    [JsonStringEnumMemberName("highest_streak")]
+    HighestStreak,
+    [JsonStringEnumMemberName("joined_at")]
+    JoinedAt,
+    [JsonStringEnumMemberName("last_seen")]
+    LastSeen,
+}

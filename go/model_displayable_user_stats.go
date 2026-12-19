@@ -1,0 +1,36 @@
+package arcadia
+
+type DisplayableUserStats string
+
+const (
+	DisplayableUserStatsUploaded           DisplayableUserStats = "uploaded"
+	DisplayableUserStatsRealUploaded       DisplayableUserStats = "real_uploaded"
+	DisplayableUserStatsDownloaded         DisplayableUserStats = "downloaded"
+	DisplayableUserStatsRealDownloaded     DisplayableUserStats = "real_downloaded"
+	DisplayableUserStatsRatio              DisplayableUserStats = "ratio"
+	DisplayableUserStatsTitleGroups        DisplayableUserStats = "title_groups"
+	DisplayableUserStatsEditionGroups      DisplayableUserStats = "edition_groups"
+	DisplayableUserStatsTorrents           DisplayableUserStats = "torrents"
+	DisplayableUserStatsForumPosts         DisplayableUserStats = "forum_posts"
+	DisplayableUserStatsForumThreads       DisplayableUserStats = "forum_threads"
+	DisplayableUserStatsTitleGroupComments DisplayableUserStats = "title_group_comments"
+	DisplayableUserStatsTitleGroupRatings  DisplayableUserStats = "title_group_ratings"
+	DisplayableUserStatsRequestComments    DisplayableUserStats = "request_comments"
+	DisplayableUserStatsArtistComments     DisplayableUserStats = "artist_comments"
+	DisplayableUserStatsSeeding            DisplayableUserStats = "seeding"
+	DisplayableUserStatsLeeching           DisplayableUserStats = "leeching"
+	DisplayableUserStatsSnatched           DisplayableUserStats = "snatched"
+	DisplayableUserStatsSeedingSize        DisplayableUserStats = "seeding_size"
+	DisplayableUserStatsRequestsFilled     DisplayableUserStats = "requests_filled"
+	DisplayableUserStatsCollagesStarted    DisplayableUserStats = "collages_started"
+	DisplayableUserStatsRequestsVoted      DisplayableUserStats = "requests_voted"
+	DisplayableUserStatsAverageSeedingTime DisplayableUserStats = "average_seeding_time"
+	DisplayableUserStatsInvited            DisplayableUserStats = "invited"
+	DisplayableUserStatsInvitations        DisplayableUserStats = "invitations"
+	DisplayableUserStatsBonusPoints        DisplayableUserStats = "bonus_points"
+	DisplayableUserStatsFreeleechTokens    DisplayableUserStats = "freeleech_tokens"
+	DisplayableUserStatsCurrentStreak      DisplayableUserStats = "current_streak"
+	DisplayableUserStatsHighestStreak      DisplayableUserStats = "highest_streak"
+	DisplayableUserStatsJoinedAt           DisplayableUserStats = "joined_at"
+	DisplayableUserStatsLastSeen           DisplayableUserStats = "last_seen"
+)

@@ -1,0 +1,44 @@
+package {{packageName}}
+{{#models}}
+{{#model}}
+
+{{#description}}
+// {{{classname}}} {{{.}}}
+{{/description}}
+{{#isEnum}}
+type {{{classname}}} {{{dataType}}}
+
+const (
+{{#allowableValues}}
+{{#enumVars}}
+	{{{classname}}}{{>enum_const}} {{{classname}}} = {{{value}}}
+{{/enumVars}}
+{{/allowableValues}}
+)
+{{/isEnum}}
+{{^isEnum}}
+type {{{classname}}} struct {
+{{#vars}}
+{{#description}}
+	// {{{.}}}
+{{/description}}
+	{{{name}}} {{^isContainer}}{{^isAnyType}}{{>pointer}}{{/isAnyType}}{{/isContainer}}{{#isEnum}}{{>inline_enum_type}}{{/isEnum}}{{^isEnum}}{{{datatypeWithEnum}}}{{/isEnum}} `json:"{{{baseName}}}{{^required}},omitempty{{/required}}"`
+{{/vars}}
+}
+{{#vars}}
+{{#isEnum}}
+
+type {{>inline_enum_type}} {{{dataType}}}
+
+const (
+{{#allowableValues}}
+{{#enumVars}}
+	{{>inline_enum_type}}{{>enum_const}} {{>inline_enum_type}} = {{{value}}}
+{{/enumVars}}
+{{/allowableValues}}
+)
+{{/isEnum}}
+{{/vars}}
+{{/isEnum}}
+{{/model}}
+{{/models}}

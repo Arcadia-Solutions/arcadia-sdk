@@ -1,0 +1,46 @@
+namespace {{packageName}};
+
+public sealed partial class ArcadiaClient
+{
+{{#operations}}
+{{#operation}}
+{{^-first}}
+
+{{/-first}}
+{{#summary}}
+    /// <summary>{{{summary}}}</summary>
+{{/summary}}
+{{#isDeprecated}}
+    [Obsolete]
+{{/isDeprecated}}
+    public Task{{#returnType}}<{{{.}}}>{{/returnType}}{{^returnType}}{{#hasProduces}}<HttpResponseMessage>{{/hasProduces}}{{/returnType}} {{nickname}}Async({{#allParams}}{{#isFile}}FileUpload{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>nullable}} {{paramName}}{{^required}} = null{{/required}}, {{/allParams}}CancellationToken cancellationToken = default) =>
+        {{#returnType}}SendJsonAsync<{{{.}}}>{{/returnType}}{{^returnType}}{{#hasProduces}}SendAsync{{/hasProduces}}{{^hasProduces}}SendWithoutResultAsync{{/hasProduces}}{{/returnType}}(new("{{#lambda.uppercase}}{{httpMethod}}{{/lambda.uppercase}}", "{{{path}}}"){{#allParams.0}}
+        {
+{{/allParams.0}}
+{{#hasPathParams}}
+            PathParameters = [{{#pathParams}}("{{baseName}}", {{paramName}}){{^-last}}, {{/-last}}{{/pathParams}}],
+{{/hasPathParams}}
+{{#hasQueryParams}}
+            Query =
+            [
+{{#queryParams}}
+                ("{{baseName}}{{#isArray}}[]{{/isArray}}", {{paramName}}),
+{{/queryParams}}
+            ],
+{{/hasQueryParams}}
+{{#bodyParam}}
+            Body = {{paramName}},
+{{/bodyParam}}
+{{#hasFormParams}}
+            Form =
+            [
+{{#formParams}}
+                ("{{baseName}}", {{paramName}}),
+{{/formParams}}
+            ],
+{{/hasFormParams}}
+{{#allParams.0}}
+        }{{/allParams.0}}, cancellationToken);
+{{/operation}}
+{{/operations}}
+}

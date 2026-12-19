@@ -1,0 +1,53 @@
+namespace {{packageName}};
+{{#models}}
+{{#model}}
+
+{{#description}}
+/// <summary>{{{description}}}</summary>
+{{/description}}
+{{#isEnum}}
+[JsonConverter(typeof(JsonStringEnumConverter<{{classname}}>))]
+public enum {{classname}}
+{
+{{#allowableValues}}
+{{#enumVars}}
+    [JsonStringEnumMemberName("{{{value}}}")]
+    {{name}},
+{{/enumVars}}
+{{/allowableValues}}
+}
+{{/isEnum}}
+{{^isEnum}}
+public sealed record {{classname}}
+{
+{{#vars}}
+{{^-first}}
+
+{{/-first}}
+{{#description}}
+    /// <summary>{{{description}}}</summary>
+{{/description}}
+    [JsonPropertyName("{{baseName}}")]
+    public {{#required}}required {{/required}}{{#isAnyType}}JsonElement{{/isAnyType}}{{^isAnyType}}{{#isEnum}}{{^isEnumRef}}{{classname}}{{name}}{{/isEnumRef}}{{#isEnumRef}}{{{dataType}}}{{/isEnumRef}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{/isEnum}}{{/isAnyType}}{{>nullable}} {{name}} { get; init; }
+{{/vars}}
+}
+{{#vars}}
+{{#isEnum}}
+{{^isEnumRef}}
+
+[JsonConverter(typeof(JsonStringEnumConverter<{{classname}}{{name}}>))]
+public enum {{classname}}{{name}}
+{
+{{#allowableValues}}
+{{#enumVars}}
+    [JsonStringEnumMemberName("{{{value}}}")]
+    {{name}},
+{{/enumVars}}
+{{/allowableValues}}
+}
+{{/isEnumRef}}
+{{/isEnum}}
+{{/vars}}
+{{/isEnum}}
+{{/model}}
+{{/models}}

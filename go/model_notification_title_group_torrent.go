@@ -1,0 +1,12 @@
+package arcadia
+
+import "time"
+
+type NotificationTitleGroupTorrent struct {
+	CreatedAt      time.Time `json:"created_at"`
+	Id             int64     `json:"id"`
+	ReadStatus     bool      `json:"read_status"`
+	TitleGroupId   int32     `json:"title_group_id"`
+	TitleGroupName string    `json:"title_group_name"`
+	TorrentId      int32     `json:"torrent_id"`
+}

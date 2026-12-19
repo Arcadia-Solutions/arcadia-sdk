@@ -1,0 +1,40 @@
+namespace Arcadia.ApiClient;
+
+[JsonConverter(typeof(JsonStringEnumConverter<VideoCodec>))]
+public enum VideoCodec
+{
+    [JsonStringEnumMemberName("mpeg1")]
+    Mpeg1,
+    [JsonStringEnumMemberName("mpeg2")]
+    Mpeg2,
+    [JsonStringEnumMemberName("XviD")]
+    XviD,
+    [JsonStringEnumMemberName("DivX")]
+    DivX,
+    [JsonStringEnumMemberName("h264")]
+    H264,
+    [JsonStringEnumMemberName("h265")]
+    H265,
+    [JsonStringEnumMemberName("vc-1")]
+    Vc1,
+    [JsonStringEnumMemberName("vp9")]
+    Vp9,
+    [JsonStringEnumMemberName("av1")]
+    Av1,
+    [JsonStringEnumMemberName("BD50")]
+    BD50,
+    [JsonStringEnumMemberName("UHD100")]
+    UHD100,
+    [JsonStringEnumMemberName("DVD5")]
+    DVD5,
+    [JsonStringEnumMemberName("DVD9")]
+    DVD9,
+    [JsonStringEnumMemberName("VP6")]
+    VP6,
+    [JsonStringEnumMemberName("RV40")]
+    RV40,
+    [JsonStringEnumMemberName("WMV2")]
+    WMV2,
+    [JsonStringEnumMemberName("WMV1")]
+    WMV1,
+}

@@ -1,0 +1,48 @@
+namespace Arcadia.ApiClient;
+
+[JsonConverter(typeof(JsonStringEnumConverter<TitleGroupCategory>))]
+public enum TitleGroupCategory
+{
+    [JsonStringEnumMemberName("Ep")]
+    Ep,
+    [JsonStringEnumMemberName("Album")]
+    Album,
+    [JsonStringEnumMemberName("Single")]
+    Single,
+    [JsonStringEnumMemberName("Soundtrack")]
+    Soundtrack,
+    [JsonStringEnumMemberName("Anthology")]
+    Anthology,
+    [JsonStringEnumMemberName("Compilation")]
+    Compilation,
+    [JsonStringEnumMemberName("Remix")]
+    Remix,
+    [JsonStringEnumMemberName("Bootleg")]
+    Bootleg,
+    [JsonStringEnumMemberName("Mixtape")]
+    Mixtape,
+    [JsonStringEnumMemberName("ConcertRecording")]
+    ConcertRecording,
+    [JsonStringEnumMemberName("DjMix")]
+    DjMix,
+    [JsonStringEnumMemberName("FeatureFilm")]
+    FeatureFilm,
+    [JsonStringEnumMemberName("ShortFilm")]
+    ShortFilm,
+    [JsonStringEnumMemberName("Game")]
+    Game,
+    [JsonStringEnumMemberName("Program")]
+    Program,
+    [JsonStringEnumMemberName("Illustrated")]
+    Illustrated,
+    [JsonStringEnumMemberName("Periodical")]
+    Periodical,
+    [JsonStringEnumMemberName("Book")]
+    Book,
+    [JsonStringEnumMemberName("Article")]
+    Article,
+    [JsonStringEnumMemberName("Manual")]
+    Manual,
+    [JsonStringEnumMemberName("Other")]
+    Other,
+}

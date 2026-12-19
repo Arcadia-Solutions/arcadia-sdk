@@ -1,0 +1,6 @@
+package arcadia
+
+type SimilarWikiArticle struct {
+	Id    int64  `json:"id"`
+	Title string `json:"title"`
+}

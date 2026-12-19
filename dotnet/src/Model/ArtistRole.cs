@@ -1,0 +1,54 @@
+namespace Arcadia.ApiClient;
+
+[JsonConverter(typeof(JsonStringEnumConverter<ArtistRole>))]
+public enum ArtistRole
+{
+    [JsonStringEnumMemberName("main")]
+    Main,
+    [JsonStringEnumMemberName("guest")]
+    Guest,
+    [JsonStringEnumMemberName("producer")]
+    Producer,
+    [JsonStringEnumMemberName("director")]
+    Director,
+    [JsonStringEnumMemberName("cinematographer")]
+    Cinematographer,
+    [JsonStringEnumMemberName("actor")]
+    Actor,
+    [JsonStringEnumMemberName("writer")]
+    Writer,
+    [JsonStringEnumMemberName("composer")]
+    Composer,
+    [JsonStringEnumMemberName("remixer")]
+    Remixer,
+    [JsonStringEnumMemberName("conductor")]
+    Conductor,
+    [JsonStringEnumMemberName("dj_compiler")]
+    DjCompiler,
+    [JsonStringEnumMemberName("arranger")]
+    Arranger,
+    [JsonStringEnumMemberName("host")]
+    Host,
+    [JsonStringEnumMemberName("author")]
+    Author,
+    [JsonStringEnumMemberName("illustrator")]
+    Illustrator,
+    [JsonStringEnumMemberName("editor")]
+    Editor,
+    [JsonStringEnumMemberName("developer")]
+    Developer,
+    [JsonStringEnumMemberName("designer")]
+    Designer,
+    [JsonStringEnumMemberName("creator")]
+    Creator,
+    [JsonStringEnumMemberName("performer")]
+    Performer,
+    [JsonStringEnumMemberName("presenter")]
+    Presenter,
+    [JsonStringEnumMemberName("contributor")]
+    Contributor,
+    [JsonStringEnumMemberName("narrator")]
+    Narrator,
+    [JsonStringEnumMemberName("translator")]
+    Translator,
+}

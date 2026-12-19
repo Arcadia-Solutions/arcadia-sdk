@@ -1,0 +1,48 @@
+namespace Arcadia.ApiClient;
+
+[JsonConverter(typeof(JsonStringEnumConverter<SeedersPerTorrent>))]
+public enum SeedersPerTorrent
+{
+    [JsonStringEnumMemberName("current")]
+    Current,
+    [JsonStringEnumMemberName("1")]
+    _1,
+    [JsonStringEnumMemberName("2")]
+    _2,
+    [JsonStringEnumMemberName("3")]
+    _3,
+    [JsonStringEnumMemberName("4")]
+    _4,
+    [JsonStringEnumMemberName("5")]
+    _5,
+    [JsonStringEnumMemberName("10")]
+    _10,
+    [JsonStringEnumMemberName("15")]
+    _15,
+    [JsonStringEnumMemberName("20")]
+    _20,
+    [JsonStringEnumMemberName("25")]
+    _25,
+    [JsonStringEnumMemberName("50")]
+    _50,
+    [JsonStringEnumMemberName("100")]
+    _100,
+    [JsonStringEnumMemberName("10_percent")]
+    _10Percent,
+    [JsonStringEnumMemberName("25_percent")]
+    _25Percent,
+    [JsonStringEnumMemberName("50_percent")]
+    _50Percent,
+    [JsonStringEnumMemberName("75_percent")]
+    _75Percent,
+    [JsonStringEnumMemberName("100_percent")]
+    _100Percent,
+    [JsonStringEnumMemberName("150_percent")]
+    _150Percent,
+    [JsonStringEnumMemberName("200_percent")]
+    _200Percent,
+    [JsonStringEnumMemberName("300_percent")]
+    _300Percent,
+    [JsonStringEnumMemberName("500_percent")]
+    _500Percent,
+}

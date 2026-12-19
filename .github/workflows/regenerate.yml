@@ -55,6 +55,15 @@ jobs:
           cache: npm
           cache-dependency-path: typescript/package-lock.json
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
       - name: Dump OpenAPI spec
         working-directory: arcadia
         run: cargo run -q -p arcadia-api -- openapi > "$RUNNER_TEMP/openapi.json"
@@ -78,6 +87,14 @@ jobs:
         working-directory: typescript
         run: npm ci && npm run build
 
+      - name: Vet the Go client
+        working-directory: go
+        run: go vet ./...
+
+      - name: Build the .NET client
+        working-directory: dotnet
+        run: dotnet build -c Release
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
@@ -92,17 +109,21 @@ jobs:
             git switch --detach
             git commit -m "arcadia $RELEASE"
             git tag "$RELEASE"
-            git push origin "refs/tags/$RELEASE"
+            # the Go module lives in go/, so its versions are tagged go/vX.Y.Z
+            git tag "go/v$RELEASE"
+            git push origin "refs/tags/$RELEASE" "refs/tags/go/v$RELEASE"
           elif ! git diff --cached --quiet; then
             git commit -m "arcadia $(git -C arcadia rev-parse --short HEAD)"
             git push
           fi
 
-      - name: Release the TypeScript package
+      - name: Release the TypeScript and .NET packages
         if: env.RELEASE != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$RELEASE" >/dev/null 2>&1 && exit 0
           tarball="$(cd typescript && npm pack --silent)"
-          gh release create "$RELEASE" "typescript/$tarball" --title "$RELEASE" --notes "Clients of Arcadia $RELEASE"
+          dotnet pack dotnet -c Release -p:Version="$RELEASE" -o dotnet
+          gh release create "$RELEASE" "typescript/$tarball" "dotnet/Arcadia.ApiClient.$RELEASE.nupkg" \
+            --title "$RELEASE" --notes "Clients of Arcadia $RELEASE"

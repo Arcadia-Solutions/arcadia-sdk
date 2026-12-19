@@ -1,0 +1,33 @@
+namespace Arcadia.ApiClient;
+
+public sealed partial class ArcadiaClient
+{
+    public Task<CheckMissingRegistrationIps200Response> CheckMissingRegistrationIpsAsync(CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CheckMissingRegistrationIps200Response>(new("POST", "/api/maintenance-tools/check-missing-registration-ips"), cancellationToken);
+
+    public Task<DeleteEmptyTitleGroups200Response> DeleteEmptyTitleGroupsAsync(DeleteEmptyTitleGroupsRequest deleteEmptyTitleGroupsRequest, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<DeleteEmptyTitleGroups200Response>(new("POST", "/api/maintenance-tools/delete-empty-title-groups")
+        {
+            Body = deleteEmptyTitleGroupsRequest,
+        }, cancellationToken);
+
+    public Task<FetchMissingPublicRatings200Response> FetchMissingPublicRatingsAsync(CancellationToken cancellationToken = default) =>
+        SendJsonAsync<FetchMissingPublicRatings200Response>(new("POST", "/api/maintenance-tools/fetch-missing-public-ratings"), cancellationToken);
+
+    public Task<GetEmptyTitleGroups200Response> GetEmptyTitleGroupsAsync(DateTimeOffset? createdAfter = null, DateTimeOffset? createdBefore = null, bool? countOnly = null, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetEmptyTitleGroups200Response>(new("GET", "/api/maintenance-tools/empty-title-groups")
+        {
+            Query =
+            [
+                ("created_after", createdAfter),
+                ("created_before", createdBefore),
+                ("count_only", countOnly),
+            ],
+        }, cancellationToken);
+
+    public Task RecomputeCachedAmountsAsync(CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/maintenance-tools/recompute-cached-amounts"), cancellationToken);
+
+    public Task<RehashTorrentsWithSourceTag200Response> RehashTorrentsWithSourceTagAsync(CancellationToken cancellationToken = default) =>
+        SendJsonAsync<RehashTorrentsWithSourceTag200Response>(new("POST", "/api/maintenance-tools/rehash-torrents"), cancellationToken);
+}

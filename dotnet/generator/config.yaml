@@ -1,0 +1,4 @@
+files:
+  ArcadiaClient.mustache:
+    templateType: SupportingFiles
+    destinationFilename: ArcadiaClient.cs
