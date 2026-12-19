@@ -30,6 +30,9 @@ jobs:
   regenerate:
     runs-on: ubuntu-latest
     steps:
+      # Arcadia tags releases as vX.Y.Z, package versions and the go/v tag want X.Y.Z
+      - run: echo "RELEASE=${RELEASE#v}" >> "$GITHUB_ENV"
+
       # the tip of main, not the commit of the event: a run queued behind another must see its push
       - uses: actions/checkout@v4
         with:
