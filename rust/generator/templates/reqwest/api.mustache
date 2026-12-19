@@ -13,6 +13,19 @@ pub async fn {{{operationId}}}(configuration: &Configuration{{#allParams}}, {{{p
 {{#hasFormParams}}
     let mut form = reqwest::multipart::Form::new();
 {{#formParams}}
+{{#isArray}}
+{{#required}}
+    for value in {{{paramName}}} {
+        form = form.text("{{{baseName}}}", value.to_string());
+    }
+{{/required}}
+{{^required}}
+    for value in {{{paramName}}}.into_iter().flatten() {
+        form = form.text("{{{baseName}}}", value.to_string());
+    }
+{{/required}}
+{{/isArray}}
+{{^isArray}}
 {{#required}}
     form = form.{{#isFile}}part("{{{baseName}}}", {{{paramName}}}){{/isFile}}{{^isFile}}text("{{{baseName}}}", {{{paramName}}}.to_string()){{/isFile}};
 {{/required}}
@@ -21,6 +34,7 @@ pub async fn {{{operationId}}}(configuration: &Configuration{{#allParams}}, {{{p
         form = form.{{#isFile}}part("{{{baseName}}}", value){{/isFile}}{{^isFile}}text("{{{baseName}}}", value.to_string()){{/isFile}};
     }
 {{/required}}
+{{/isArray}}
 {{/formParams}}
 {{/hasFormParams}}
     let builder = super::request(configuration, Method::{{{httpMethod}}}, {{#hasPathParams}}&format!("{{{path}}}"{{#pathParams}}, {{{baseName}}} = {{#isString}}super::urlencode({{{paramName}}}){{/isString}}{{^isString}}{{{paramName}}}{{/isString}}{{/pathParams}}){{/hasPathParams}}{{^hasPathParams}}"{{{path}}}"{{/hasPathParams}}){{#queryParams}}{{#isArray}}
