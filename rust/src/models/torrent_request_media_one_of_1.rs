@@ -6,6 +6,8 @@ pub struct TorrentRequestMediaOneOf1 {
     pub audio_bitrate_sampling: Vec<models::AudioBitrateSampling>,
     pub audio_codec: Vec<models::AudioCodec>,
     pub media_kind: MediaKind,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub minimum_log_score: Option<i32>,
 }
 
 #[derive(

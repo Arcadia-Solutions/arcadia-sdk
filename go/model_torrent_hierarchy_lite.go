@@ -15,6 +15,8 @@ type TorrentHierarchyLite struct {
 	Grabbed               int64           `json:"grabbed"`
 	Id                    int32           `json:"id"`
 	Leechers              int64           `json:"leechers"`
+	LogChecksum           *LogChecksum    `json:"log_checksum,omitempty"`
+	LogScore              *int32          `json:"log_score,omitempty"`
 	Media                 TorrentMedia    `json:"media"`
 	PeerStatus            *PeerStatus     `json:"peer_status,omitempty"`
 	ReleaseGroup          *string         `json:"release_group,omitempty"`

@@ -10,6 +10,7 @@ pub async fn create_torrent(
     extras: &str,
     features: &str,
     languages: &str,
+    logs: Vec<String>,
     release_name: &str,
     subtitle_languages: &str,
     torrent_file: reqwest::multipart::Part,
@@ -61,6 +62,9 @@ pub async fn create_torrent(
     form = form.text("extras", extras.to_string());
     form = form.text("features", features.to_string());
     form = form.text("languages", languages.to_string());
+    for value in logs {
+        form = form.text("logs", value.to_string());
+    }
     if let Some(value) = mediainfo {
         form = form.text("mediainfo", value.to_string());
     }

@@ -23,6 +23,7 @@ type EditedTorrent struct {
 	Extras                []Extras         `json:"extras"`
 	Features              []Features       `json:"features"`
 	Id                    int32            `json:"id"`
+	Logs                  []string         `json:"logs"`
 	Mediainfo             *string          `json:"mediainfo,omitempty"`
 	ReleaseGroup          *string          `json:"release_group,omitempty"`
 	ReleaseName           *string          `json:"release_name,omitempty"`

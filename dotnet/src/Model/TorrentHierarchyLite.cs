@@ -66,6 +66,12 @@ public sealed record TorrentHierarchyLite
     [JsonPropertyName("extra_text")]
     public string? ExtraText { get; init; }
 
+    [JsonPropertyName("log_checksum")]
+    public LogChecksum? LogChecksum { get; init; }
+
+    [JsonPropertyName("log_score")]
+    public int? LogScore { get; init; }
+
     [JsonPropertyName("peer_status")]
     public PeerStatus? PeerStatus { get; init; }
 

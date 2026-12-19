@@ -1030,6 +1030,7 @@ export interface EditedTorrent {
     extras: Array<Extras>;
     features: Array<Features>;
     id: number;
+    logs: Array<string>;
     mediainfo?: string | null;
     release_group?: string | null;
     release_name?: string | null;
@@ -2073,6 +2074,14 @@ export interface ListUserEarnedBadges200Response {
     side_effects: Array<SideEffect>;
 }
 
+export type LogChecksum = 'valid' | 'invalid' | 'missing';
+
+/** A deduction of a rip log score, `points` being the amount removed */
+export interface LogDeduction {
+    points: number;
+    reason: string;
+}
+
 export interface Login {
     password: string;
     remember_me: boolean;
@@ -2813,6 +2822,8 @@ export interface PaginatedResultsTorrentHierarchyLiteResultsInner {
     grabbed: number;
     id: number;
     leechers: number;
+    log_checksum?: LogChecksum | null;
+    log_score?: number | null;
     media: TorrentMedia;
     peer_status?: PeerStatus | null;
     release_group?: string | null;
@@ -4063,6 +4074,10 @@ export interface Torrent {
     id: number;
     info_hash: Array<number>;
     leechers: number;
+    log_checksum?: LogChecksum | null;
+    log_deductions?: Array<LogDeduction> | null;
+    log_score?: number | null;
+    logs: Array<string>;
     media: TorrentMedia;
     mediainfo?: string | null;
     release_group?: string | null;
@@ -4180,6 +4195,10 @@ export interface TorrentHierarchy {
     /** Last time a peer was seen seeding this torrent. Only set when it has no seeders left. */
     last_seeded_at?: string | null;
     leechers: number;
+    log_checksum?: LogChecksum | null;
+    log_deductions?: Array<LogDeduction> | null;
+    log_score?: number | null;
+    logs: Array<string>;
     media: TorrentMedia;
     mediainfo?: string | null;
     peer_status?: PeerStatus | null;
@@ -4213,6 +4232,8 @@ export interface TorrentHierarchyLite {
     grabbed: number;
     id: number;
     leechers: number;
+    log_checksum?: LogChecksum | null;
+    log_score?: number | null;
     media: TorrentMedia;
     peer_status?: PeerStatus | null;
     release_group?: string | null;
@@ -4400,6 +4421,8 @@ export interface TorrentRequestMediaAttributes {
     audio_channels: Array<AudioChannels>;
     audio_codec: Array<AudioCodec>;
     languages: Array<Language>;
+    /** lowest score a rip log of the torrent must have (0 to 100), no log is required when missing */
+    minimum_log_score?: number | null;
     subtitle_languages: Array<Language>;
     video_codec: Array<VideoCodec>;
     video_resolution: Array<VideoResolution>;
@@ -4424,6 +4447,7 @@ export interface TorrentRequestMediaOneOf1 {
     audio_bitrate_sampling: Array<AudioBitrateSampling>;
     audio_codec: Array<AudioCodec>;
     media_kind: 'music';
+    minimum_log_score?: number | null;
 }
 
 export interface TorrentRequestMediaOneOf2 {
@@ -5076,6 +5100,8 @@ export interface UserCreatedTorrentRequest {
     audio_channels: Array<AudioChannels>;
     audio_codec: Array<AudioCodec>;
     languages: Array<Language>;
+    /** lowest score a rip log of the torrent must have (0 to 100), no log is required when missing */
+    minimum_log_score?: number | null;
     subtitle_languages: Array<Language>;
     video_codec: Array<VideoCodec>;
     video_resolution: Array<VideoResolution>;

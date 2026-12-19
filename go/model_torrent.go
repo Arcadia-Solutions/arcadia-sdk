@@ -21,6 +21,10 @@ type Torrent struct {
 	Id                    int32            `json:"id"`
 	InfoHash              []int32          `json:"info_hash"`
 	Leechers              int64            `json:"leechers"`
+	LogChecksum           *LogChecksum     `json:"log_checksum,omitempty"`
+	LogDeductions         []LogDeduction   `json:"log_deductions,omitempty"`
+	LogScore              *int32           `json:"log_score,omitempty"`
+	Logs                  []string         `json:"logs"`
 	Media                 TorrentMedia     `json:"media"`
 	Mediainfo             *string          `json:"mediainfo,omitempty"`
 	ReleaseGroup          *string          `json:"release_group,omitempty"`

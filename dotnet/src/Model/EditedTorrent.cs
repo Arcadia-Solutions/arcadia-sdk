@@ -26,6 +26,9 @@ public sealed record EditedTorrent
     [JsonPropertyName("id")]
     public required int Id { get; init; }
 
+    [JsonPropertyName("logs")]
+    public required List<string> Logs { get; init; }
+
     [JsonPropertyName("uploaded_as_anonymous")]
     public required bool UploadedAsAnonymous { get; init; }
 

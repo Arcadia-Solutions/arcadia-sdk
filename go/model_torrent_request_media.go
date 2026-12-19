@@ -12,6 +12,7 @@ type TorrentRequestMedia struct {
 	VideoResolution       []VideoResolution            `json:"video_resolution,omitempty"`
 	VideoResolutionOtherX *int32                       `json:"video_resolution_other_x,omitempty"`
 	VideoResolutionOtherY *int32                       `json:"video_resolution_other_y,omitempty"`
+	MinimumLogScore       *int32                       `json:"minimum_log_score,omitempty"`
 }
 
 type TorrentRequestMediaMediaKind string

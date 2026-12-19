@@ -24,6 +24,13 @@ pub struct Torrent {
     pub id: i32,
     pub info_hash: Vec<i32>,
     pub leechers: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_checksum: Option<models::LogChecksum>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_deductions: Option<Vec<models::LogDeduction>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_score: Option<i32>,
+    pub logs: Vec<String>,
     pub media: models::TorrentMedia,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mediainfo: Option<String>,

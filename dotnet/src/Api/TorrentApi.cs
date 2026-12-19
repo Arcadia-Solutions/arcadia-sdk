@@ -2,7 +2,7 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<EditTorrent200Response> CreateTorrentAsync(long bonusPointsSnatchCost, string container, int editionGroupId, string extras, string features, string languages, string releaseName, string subtitleLanguages, FileUpload torrentFile, bool uploadedAsAnonymous, int? audioBitrate = null, AudioBitrateSampling? audioBitrateSampling = null, string? audioChannels = null, AudioCodec? audioCodec = null, string? description = null, int? duration = null, string? extraText = null, string? mediainfo = null, string? releaseGroup = null, string? trumpable = null, string? version = null, VideoCodec? videoCodec = null, VideoResolution? videoResolution = null, int? videoResolutionOtherX = null, int? videoResolutionOtherY = null, CancellationToken cancellationToken = default) =>
+    public Task<EditTorrent200Response> CreateTorrentAsync(long bonusPointsSnatchCost, string container, int editionGroupId, string extras, string features, string languages, List<string> logs, string releaseName, string subtitleLanguages, FileUpload torrentFile, bool uploadedAsAnonymous, int? audioBitrate = null, AudioBitrateSampling? audioBitrateSampling = null, string? audioChannels = null, AudioCodec? audioCodec = null, string? description = null, int? duration = null, string? extraText = null, string? mediainfo = null, string? releaseGroup = null, string? trumpable = null, string? version = null, VideoCodec? videoCodec = null, VideoResolution? videoResolution = null, int? videoResolutionOtherX = null, int? videoResolutionOtherY = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<EditTorrent200Response>(new("POST", "/api/torrents")
         {
             Form =
@@ -13,6 +13,7 @@ public sealed partial class ArcadiaClient
                 ("extras", extras),
                 ("features", features),
                 ("languages", languages),
+                ("logs", logs),
                 ("release_name", releaseName),
                 ("subtitle_languages", subtitleLanguages),
                 ("torrent_file", torrentFile),

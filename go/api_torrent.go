@@ -20,6 +20,7 @@ type CreateTorrentParams struct {
 	Extras                string
 	Features              string
 	Languages             string
+	Logs                  []string // one rip log per disc
 	Mediainfo             *string
 	ReleaseGroup          *string
 	ReleaseName           string
@@ -53,6 +54,7 @@ func (c *Client) CreateTorrent(ctx context.Context, params CreateTorrentParams) 
 			{"extras", params.Extras},
 			{"features", params.Features},
 			{"languages", params.Languages},
+			{"logs", params.Logs},
 			{"mediainfo", params.Mediainfo},
 			{"release_group", params.ReleaseGroup},
 			{"release_name", params.ReleaseName},

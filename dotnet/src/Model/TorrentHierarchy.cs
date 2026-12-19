@@ -38,6 +38,9 @@ public sealed record TorrentHierarchy
     [JsonPropertyName("leechers")]
     public required long Leechers { get; init; }
 
+    [JsonPropertyName("logs")]
+    public required List<string> Logs { get; init; }
+
     [JsonPropertyName("media")]
     public required TorrentMedia Media { get; init; }
 
@@ -83,6 +86,15 @@ public sealed record TorrentHierarchy
     /// <summary>Last time a peer was seen seeding this torrent. Only set when it has no seeders left.</summary>
     [JsonPropertyName("last_seeded_at")]
     public DateTimeOffset? LastSeededAt { get; init; }
+
+    [JsonPropertyName("log_checksum")]
+    public LogChecksum? LogChecksum { get; init; }
+
+    [JsonPropertyName("log_deductions")]
+    public List<LogDeduction>? LogDeductions { get; init; }
+
+    [JsonPropertyName("log_score")]
+    public int? LogScore { get; init; }
 
     [JsonPropertyName("mediainfo")]
     public string? Mediainfo { get; init; }

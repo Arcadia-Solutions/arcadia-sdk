@@ -17,6 +17,10 @@ pub struct TorrentHierarchyLite {
     pub grabbed: i64,
     pub id: i32,
     pub leechers: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_checksum: Option<models::LogChecksum>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_score: Option<i32>,
     pub media: models::TorrentMedia,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub peer_status: Option<models::PeerStatus>,

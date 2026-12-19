@@ -1628,6 +1628,32 @@ pub use self::list_user_badges_200_response::ListUserBadges200Response;
 pub mod list_user_earned_badges_200_response;
 #[cfg(feature = "user-badge")]
 pub use self::list_user_earned_badges_200_response::ListUserEarnedBadges200Response;
+#[cfg(any(
+    feature = "home",
+    feature = "maintenance-tools",
+    feature = "search",
+    feature = "subscription",
+    feature = "title-group",
+    feature = "title-group-tag",
+    feature = "torrent",
+    feature = "user"
+))]
+pub mod log_checksum;
+#[cfg(any(
+    feature = "home",
+    feature = "maintenance-tools",
+    feature = "search",
+    feature = "subscription",
+    feature = "title-group",
+    feature = "title-group-tag",
+    feature = "torrent",
+    feature = "user"
+))]
+pub use self::log_checksum::LogChecksum;
+#[cfg(any(feature = "title-group", feature = "torrent"))]
+pub mod log_deduction;
+#[cfg(any(feature = "title-group", feature = "torrent"))]
+pub use self::log_deduction::LogDeduction;
 #[cfg(feature = "auth")]
 pub mod login;
 #[cfg(feature = "auth")]

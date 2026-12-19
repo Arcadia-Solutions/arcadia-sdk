@@ -37,6 +37,7 @@ pub struct EditedTorrent {
     pub extras: Vec<models::Extras>,
     pub features: Vec<models::Features>,
     pub id: i32,
+    pub logs: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mediainfo: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

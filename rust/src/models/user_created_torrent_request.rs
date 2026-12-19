@@ -7,6 +7,9 @@ pub struct UserCreatedTorrentRequest {
     pub audio_channels: Vec<models::AudioChannels>,
     pub audio_codec: Vec<models::AudioCodec>,
     pub languages: Vec<models::Language>,
+    /// lowest score a rip log of the torrent must have (0 to 100), no log is required when missing
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub minimum_log_score: Option<i32>,
     pub subtitle_languages: Vec<models::Language>,
     pub video_codec: Vec<models::VideoCodec>,
     pub video_resolution: Vec<models::VideoResolution>,

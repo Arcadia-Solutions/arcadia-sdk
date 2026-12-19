@@ -38,6 +38,10 @@ public sealed record UserCreatedTorrentRequest
     [JsonPropertyName("title_group_id")]
     public required int TitleGroupId { get; init; }
 
+    /// <summary>lowest score a rip log of the torrent must have (0 to 100), no log is required when missing</summary>
+    [JsonPropertyName("minimum_log_score")]
+    public int? MinimumLogScore { get; init; }
+
     [JsonPropertyName("video_resolution_other_x")]
     public int? VideoResolutionOtherX { get; init; }
 

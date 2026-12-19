@@ -32,6 +32,9 @@ public sealed record TorrentRequestMedia
 
     [JsonPropertyName("video_resolution_other_y")]
     public int? VideoResolutionOtherY { get; init; }
+
+    [JsonPropertyName("minimum_log_score")]
+    public int? MinimumLogScore { get; init; }
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<TorrentRequestMediaMediaKind>))]

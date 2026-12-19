@@ -47,6 +47,9 @@ public sealed record Torrent
     [JsonPropertyName("leechers")]
     public required long Leechers { get; init; }
 
+    [JsonPropertyName("logs")]
+    public required List<string> Logs { get; init; }
+
     [JsonPropertyName("media")]
     public required TorrentMedia Media { get; init; }
 
@@ -82,6 +85,15 @@ public sealed record Torrent
 
     [JsonPropertyName("extra_text")]
     public string? ExtraText { get; init; }
+
+    [JsonPropertyName("log_checksum")]
+    public LogChecksum? LogChecksum { get; init; }
+
+    [JsonPropertyName("log_deductions")]
+    public List<LogDeduction>? LogDeductions { get; init; }
+
+    [JsonPropertyName("log_score")]
+    public int? LogScore { get; init; }
 
     [JsonPropertyName("mediainfo")]
     public string? Mediainfo { get; init; }
