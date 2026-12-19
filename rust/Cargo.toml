@@ -1,6 +1,6 @@
 [package]
 name = "arcadia-api-client"
-version = "0.0.0-main"
+version = "1.0.0"
 description = "Typed client of the Arcadia API, generated from its OpenAPI spec"
 license = "AGPL-3.0"
 edition = "2024"
