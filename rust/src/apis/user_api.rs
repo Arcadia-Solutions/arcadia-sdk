@@ -65,6 +65,17 @@ pub async fn create_password_reset_token(
     super::send_json(builder).await
 }
 
+pub async fn create_two_factor_authentication_secret(
+    configuration: &Configuration,
+) -> Result<models::CreateTwoFactorAuthenticationSecret200Response, Error> {
+    let builder = super::request(
+        configuration,
+        Method::POST,
+        "/api/users/two-factor-authentication",
+    );
+    super::send_json(builder).await
+}
+
 pub async fn create_user_staff_note(
     configuration: &Configuration,
     id: i32,
@@ -101,6 +112,31 @@ pub async fn delete_user_staff_note(
             id = id,
             staff_note_id = staff_note_id
         ),
+    );
+    super::send(builder).await.map(drop)
+}
+
+pub async fn disable_two_factor_authentication(
+    configuration: &Configuration,
+    disable_two_factor_authentication: models::DisableTwoFactorAuthentication,
+) -> Result<(), Error> {
+    let builder = super::request(
+        configuration,
+        Method::DELETE,
+        "/api/users/two-factor-authentication",
+    )
+    .json(&disable_two_factor_authentication);
+    super::send(builder).await.map(drop)
+}
+
+pub async fn disable_user_two_factor_authentication(
+    configuration: &Configuration,
+    id: i32,
+) -> Result<(), Error> {
+    let builder = super::request(
+        configuration,
+        Method::DELETE,
+        &format!("/api/users/{id}/two-factor-authentication", id = id),
     );
     super::send(builder).await.map(drop)
 }
@@ -153,6 +189,19 @@ pub async fn edit_user_staff_note(
     )
     .json(&edited_user_staff_note);
     super::send(builder).await.map(drop)
+}
+
+pub async fn enable_two_factor_authentication(
+    configuration: &Configuration,
+    enable_two_factor_authentication: models::EnableTwoFactorAuthentication,
+) -> Result<models::EnableTwoFactorAuthentication200Response, Error> {
+    let builder = super::request(
+        configuration,
+        Method::PUT,
+        "/api/users/two-factor-authentication",
+    )
+    .json(&enable_two_factor_authentication);
+    super::send_json(builder).await
 }
 
 pub async fn get_api_keys(

@@ -29,6 +29,7 @@ pub struct PublicArcadiaSettings {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub running_advent_calendar_button_text: Option<String>,
     pub torrent_request_vote_currencies: Vec<models::TorrentRequestVoteCurrency>,
+    pub two_factor_authentication_required: bool,
     pub uploads_disabled: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub uploads_disabled_message: Option<String>,

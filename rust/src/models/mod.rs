@@ -502,6 +502,10 @@ pub use self::create_torrent_request_comment_201_response::CreateTorrentRequestC
 pub mod create_torrent_request_vote_200_response;
 #[cfg(feature = "torrent-request")]
 pub use self::create_torrent_request_vote_200_response::CreateTorrentRequestVote200Response;
+#[cfg(feature = "user")]
+pub mod create_two_factor_authentication_secret_200_response;
+#[cfg(feature = "user")]
+pub use self::create_two_factor_authentication_secret_200_response::CreateTwoFactorAuthenticationSecret200Response;
 #[cfg(feature = "user-application")]
 pub mod create_user_application_201_response;
 #[cfg(feature = "user-application")]
@@ -598,6 +602,10 @@ pub use self::delete_user_edit_change_log_query::DeleteUserEditChangeLogQuery;
 pub mod deleted_donation;
 #[cfg(feature = "donation")]
 pub use self::deleted_donation::DeletedDonation;
+#[cfg(feature = "user")]
+pub mod disable_two_factor_authentication;
+#[cfg(feature = "user")]
+pub use self::disable_two_factor_authentication::DisableTwoFactorAuthentication;
 #[cfg(any(feature = "arcadia-settings", feature = "search", feature = "user"))]
 pub mod displayable_user_stats;
 #[cfg(any(feature = "arcadia-settings", feature = "search", feature = "user"))]
@@ -1048,6 +1056,18 @@ pub use self::emoji_usage::EmojiUsage;
 pub mod empty_title_groups_response;
 #[cfg(feature = "maintenance-tools")]
 pub use self::empty_title_groups_response::EmptyTitleGroupsResponse;
+#[cfg(feature = "user")]
+pub mod enable_two_factor_authentication;
+#[cfg(feature = "user")]
+pub use self::enable_two_factor_authentication::EnableTwoFactorAuthentication;
+#[cfg(feature = "user")]
+pub mod enable_two_factor_authentication_200_response;
+#[cfg(feature = "user")]
+pub use self::enable_two_factor_authentication_200_response::EnableTwoFactorAuthentication200Response;
+#[cfg(feature = "user")]
+pub mod enabled_two_factor_authentication;
+#[cfg(feature = "user")]
+pub use self::enabled_two_factor_authentication::EnabledTwoFactorAuthentication;
 #[cfg(feature = "title-group")]
 pub mod entity;
 #[cfg(feature = "title-group")]
@@ -3244,6 +3264,14 @@ pub use self::torrent_title_group_id::TorrentTitleGroupId;
 pub mod torrent_to_delete;
 #[cfg(feature = "torrent")]
 pub use self::torrent_to_delete::TorrentToDelete;
+#[cfg(any(feature = "auth", feature = "user"))]
+pub mod two_factor_authentication_code;
+#[cfg(any(feature = "auth", feature = "user"))]
+pub use self::two_factor_authentication_code::TwoFactorAuthenticationCode;
+#[cfg(feature = "user")]
+pub mod two_factor_authentication_secret;
+#[cfg(feature = "user")]
+pub use self::two_factor_authentication_secret::TwoFactorAuthenticationSecret;
 #[cfg(feature = "full")]
 pub mod unauthorized_access;
 #[cfg(feature = "full")]

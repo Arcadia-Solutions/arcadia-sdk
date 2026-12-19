@@ -69,6 +69,8 @@ pub struct ArcadiaSettings {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub torrent_max_release_date_allowed: Option<String>,
     pub torrent_request_vote_currencies: Vec<models::TorrentRequestVoteCurrency>,
+    /// When enabled, users without two factor authentication are sent to its setup page until they enable it, and cannot disable it anymore.
+    pub two_factor_authentication_required: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub upload_page_top_text: Option<String>,
     /// When enabled, creating new title groups, edition groups and torrents is rejected.

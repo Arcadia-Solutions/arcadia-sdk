@@ -53,6 +53,7 @@ pub struct User {
     pub title_group_ratings: i32,
     pub title_groups: i32,
     pub torrents: i32,
+    pub two_factor_authentication_enabled: bool,
     pub uploaded: i64,
     pub username: String,
     pub warned: bool,

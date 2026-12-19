@@ -111,6 +111,8 @@ pub enum UserPermission {
     EditUser,
     #[serde(rename = "generate_reset_password_token")]
     GenerateResetPasswordToken,
+    #[serde(rename = "disable_user_two_factor_authentication")]
+    DisableUserTwoFactorAuthentication,
     #[serde(rename = "create_wiki_article")]
     CreateWikiArticle,
     #[serde(rename = "edit_wiki_article")]
@@ -285,6 +287,7 @@ impl std::fmt::Display for UserPermission {
             Self::RemoveUserWarning => "remove_user_warning",
             Self::EditUser => "edit_user",
             Self::GenerateResetPasswordToken => "generate_reset_password_token",
+            Self::DisableUserTwoFactorAuthentication => "disable_user_two_factor_authentication",
             Self::CreateWikiArticle => "create_wiki_article",
             Self::EditWikiArticle => "edit_wiki_article",
             Self::LinkSimilarWikiArticles => "link_similar_wiki_articles",

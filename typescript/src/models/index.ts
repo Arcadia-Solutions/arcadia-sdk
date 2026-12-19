@@ -229,6 +229,9 @@ its torrents. */
     torrent_bonus_points_cost_min: number;
     torrent_max_release_date_allowed?: string | null;
     torrent_request_vote_currencies: Array<TorrentRequestVoteCurrency>;
+    /** When enabled, users without two factor authentication are sent to its setup page until
+they enable it, and cannot disable it anymore. */
+    two_factor_authentication_required: boolean;
     upload_page_top_text?: string | null;
     /** When enabled, creating new title groups, edition groups and torrents is rejected. */
     uploads_disabled: boolean;
@@ -623,6 +626,11 @@ export interface CreateTorrentRequestVote200Response {
     side_effects: Array<SideEffect>;
 }
 
+export interface CreateTwoFactorAuthenticationSecret200Response {
+    data: TwoFactorAuthenticationSecret;
+    side_effects: Array<SideEffect>;
+}
+
 export interface CreateUserApplication201Response {
     data: UserApplication;
     side_effects: Array<SideEffect>;
@@ -737,6 +745,11 @@ export interface DeleteUserEditChangeLogQuery {
 
 export interface DeletedDonation {
     id: number;
+}
+
+export interface DisableTwoFactorAuthentication {
+    password: string;
+    two_factor_authentication: TwoFactorAuthenticationCode;
 }
 
 export type DisplayableUserStats = 'uploaded' | 'real_uploaded' | 'downloaded' | 'real_downloaded' | 'ratio' | 'title_groups' | 'edition_groups' | 'torrents' | 'forum_posts' | 'forum_threads' | 'title_group_comments' | 'title_group_ratings' | 'request_comments' | 'artist_comments' | 'seeding' | 'leeching' | 'snatched' | 'seeding_size' | 'requests_filled' | 'collages_started' | 'requests_voted' | 'average_seeding_time' | 'invited' | 'invitations' | 'bonus_points' | 'freeleech_tokens' | 'current_streak' | 'highest_streak' | 'joined_at' | 'last_seen';
@@ -1218,6 +1231,25 @@ export interface EmojiUsage {
 export interface EmptyTitleGroupsResponse {
     amount: number;
     title_groups: Array<TitleGroupHierarchyLite>;
+}
+
+export interface EnableTwoFactorAuthentication {
+    /** current code of the TOTP app, proving it was set up with the secret */
+    code: string;
+    /** secret returned by the creation endpoint */
+    secret: string;
+}
+
+export interface EnableTwoFactorAuthentication200Response {
+    data: EnabledTwoFactorAuthentication;
+    side_effects: Array<SideEffect>;
+}
+
+export interface EnabledTwoFactorAuthentication {
+    /** single use codes replacing the TOTP app when it is lost, only shown once */
+    recovery_codes: Array<string>;
+    /** tokens keeping the current session open, as every other session is closed */
+    tokens: LoginResponse;
 }
 
 export interface Entity {
@@ -2044,6 +2076,8 @@ export interface ListUserEarnedBadges200Response {
 export interface Login {
     password: string;
     remember_me: boolean;
+    /** Required when the user enabled two factor authentication, ignored otherwise */
+    two_factor_authentication?: TwoFactorAuthenticationCode | null;
     username: string;
 }
 
@@ -2975,6 +3009,7 @@ export interface PublicArcadiaSettings {
     /** set when an advent calendar is published and currently running */
     running_advent_calendar_button_text?: string | null;
     torrent_request_vote_currencies: Array<TorrentRequestVoteCurrency>;
+    two_factor_authentication_required: boolean;
     uploads_disabled: boolean;
     uploads_disabled_message?: string | null;
     user_rating_label: string;
@@ -4528,6 +4563,19 @@ export interface TorrentToDelete {
     replacement_torrent_id?: number | null;
 }
 
+export interface TwoFactorAuthenticationCode {
+    /** current code of the TOTP app, or one of the recovery codes */
+    code: string;
+    is_recovery_code: boolean;
+}
+
+export interface TwoFactorAuthenticationSecret {
+    /** otpauth URL of the secret, shown as a QR code for the TOTP apps to scan */
+    otpauth_url: string;
+    /** base32 secret, for the TOTP apps that cannot scan the QR code */
+    secret: string;
+}
+
 export interface UnauthorizedAccess {
     created_at: string;
     id: number;
@@ -4635,6 +4683,7 @@ export interface User {
     title_group_ratings: number;
     title_groups: number;
     torrents: number;
+    two_factor_authentication_enabled: boolean;
     uploaded: number;
     username: string;
     warned: boolean;
@@ -5168,7 +5217,7 @@ export interface UserLiteAvatar {
     warned: boolean;
 }
 
-export type UserPermission = 'upload_torrent' | 'download_torrent' | 'create_torrent_request' | 'immune_activity_pruning' | 'edit_title_group' | 'edit_title_group_comment' | 'edit_edition_group' | 'edit_torrent' | 'edit_artist' | 'delete_artist' | 'delete_title_group' | 'edit_collage' | 'delete_collage' | 'edit_series' | 'delete_series' | 'remove_title_group_from_series' | 'edit_torrent_request' | 'edit_forum_post' | 'edit_forum_thread' | 'pin_forum_thread' | 'lock_forum_thread' | 'edit_forum_sub_category' | 'edit_forum_category' | 'create_forum_category' | 'create_forum_sub_category' | 'create_forum_thread' | 'create_forum_post' | 'delete_forum_category' | 'delete_forum_sub_category' | 'delete_forum_thread' | 'delete_forum_post' | 'delete_title_group_comment' | 'delete_torrent_request_comment' | 'delete_torrent_request' | 'send_pm' | 'create_css_sheet' | 'edit_css_sheet' | 'read_staff_pm' | 'reply_staff_pm' | 'resolve_staff_pm' | 'unresolve_staff_pm' | 'manage_title_group_tags' | 'edit_title_group_tag' | 'delete_torrent' | 'request_reseed' | 'set_torrent_staff_checked' | 'get_user_application' | 'update_user_application' | 'warn_user' | 'ban_user' | 'remove_user_warning' | 'edit_user' | 'generate_reset_password_token' | 'create_wiki_article' | 'edit_wiki_article' | 'link_similar_wiki_articles' | 'create_user_class' | 'edit_user_class' | 'delete_user_class' | 'set_and_view_user_permissions' | 'lock_user_class' | 'change_user_class' | 'edit_arcadia_settings' | 'create_donation' | 'edit_donation' | 'delete_donation' | 'search_donation' | 'search_users' | 'search_unauthorized_access' | 'search_user_edit_change_logs' | 'delete_user_edit_change_log' | 'view_torrent_peers_and_activities' | 'edit_torrent_up_down_factors' | 'delete_collage_entry' | 'delete_torrent_report' | 'see_foreign_torrent_clients' | 'set_user_custom_title' | 'merge_title_group' | 'delete_edition_group' | 'move_torrent_to_other_edition_group' | 'view_stats_details' | 'read_all_conversations' | 'create_user_badge' | 'edit_user_badge' | 'delete_user_badge' | 'view_invisible_user_badges' | 'create_user_badge_category' | 'edit_user_badge_category' | 'delete_user_badge_category' | 'award_user_badge' | 'revoke_user_badge' | 'manage_site_highlights' | 'manage_related_forum_thread' | 'create_forum_poll_vote' | 'use_maintenance_tools' | 'edit_torrent_trumpable' | 'link_similar_title_group' | 'unlink_similar_title_group' | 'send_mass_pm' | 'see_paranoia_hidden_user_info' | 'see_foreign_bonus_points_logs' | 'react_to_content' | 'view_foreign_invitations' | 'write_user_staff_note' | 'edit_user_staff_notes' | 'view_foreign_user_staff_notes' | 'view_registration_ips' | 'manage_advent_calendars' | 'manage_unfilled_requests' | 'rate_title_groups' | 'delete_title_group_rating';
+export type UserPermission = 'upload_torrent' | 'download_torrent' | 'create_torrent_request' | 'immune_activity_pruning' | 'edit_title_group' | 'edit_title_group_comment' | 'edit_edition_group' | 'edit_torrent' | 'edit_artist' | 'delete_artist' | 'delete_title_group' | 'edit_collage' | 'delete_collage' | 'edit_series' | 'delete_series' | 'remove_title_group_from_series' | 'edit_torrent_request' | 'edit_forum_post' | 'edit_forum_thread' | 'pin_forum_thread' | 'lock_forum_thread' | 'edit_forum_sub_category' | 'edit_forum_category' | 'create_forum_category' | 'create_forum_sub_category' | 'create_forum_thread' | 'create_forum_post' | 'delete_forum_category' | 'delete_forum_sub_category' | 'delete_forum_thread' | 'delete_forum_post' | 'delete_title_group_comment' | 'delete_torrent_request_comment' | 'delete_torrent_request' | 'send_pm' | 'create_css_sheet' | 'edit_css_sheet' | 'read_staff_pm' | 'reply_staff_pm' | 'resolve_staff_pm' | 'unresolve_staff_pm' | 'manage_title_group_tags' | 'edit_title_group_tag' | 'delete_torrent' | 'request_reseed' | 'set_torrent_staff_checked' | 'get_user_application' | 'update_user_application' | 'warn_user' | 'ban_user' | 'remove_user_warning' | 'edit_user' | 'generate_reset_password_token' | 'disable_user_two_factor_authentication' | 'create_wiki_article' | 'edit_wiki_article' | 'link_similar_wiki_articles' | 'create_user_class' | 'edit_user_class' | 'delete_user_class' | 'set_and_view_user_permissions' | 'lock_user_class' | 'change_user_class' | 'edit_arcadia_settings' | 'create_donation' | 'edit_donation' | 'delete_donation' | 'search_donation' | 'search_users' | 'search_unauthorized_access' | 'search_user_edit_change_logs' | 'delete_user_edit_change_log' | 'view_torrent_peers_and_activities' | 'edit_torrent_up_down_factors' | 'delete_collage_entry' | 'delete_torrent_report' | 'see_foreign_torrent_clients' | 'set_user_custom_title' | 'merge_title_group' | 'delete_edition_group' | 'move_torrent_to_other_edition_group' | 'view_stats_details' | 'read_all_conversations' | 'create_user_badge' | 'edit_user_badge' | 'delete_user_badge' | 'view_invisible_user_badges' | 'create_user_badge_category' | 'edit_user_badge_category' | 'delete_user_badge_category' | 'award_user_badge' | 'revoke_user_badge' | 'manage_site_highlights' | 'manage_related_forum_thread' | 'create_forum_poll_vote' | 'use_maintenance_tools' | 'edit_torrent_trumpable' | 'link_similar_title_group' | 'unlink_similar_title_group' | 'send_mass_pm' | 'see_paranoia_hidden_user_info' | 'see_foreign_bonus_points_logs' | 'react_to_content' | 'view_foreign_invitations' | 'write_user_staff_note' | 'edit_user_staff_notes' | 'view_foreign_user_staff_notes' | 'view_registration_ips' | 'manage_advent_calendars' | 'manage_unfilled_requests' | 'rate_title_groups' | 'delete_title_group_rating';
 
 /** How the users of a search are matched against the searched permissions. */
 export type UserPermissionMatchMode = 'any' | 'all';

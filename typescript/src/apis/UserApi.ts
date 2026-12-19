@@ -1,5 +1,5 @@
 import { BaseAPI } from '../runtime.js';
-import type { BonusPointsLogOrderByColumn, CheckUserRegistrationIp200Response, CreateAPIKey201Response, CreatePasswordResetToken201Response, CreateUserStaffNote201Response, EditedUser, EditedUserStaffNote, GetAPIKeys200Response, GetMe200Response, GetTorrentActivitiesOverview200Response, GetUser200Response, GetUserPermissions200Response, GetUserRegistrationIp200Response, GetUserSettings200Response, GetUserStaffNotes200Response, GetUserTorrentActivities200Response, IpCheck, Login200Response, OrderByDirection, ResetIRCPassword200Response, ResetPasskey200Response, SearchBonusPointsLogs200Response, SeedersPerTorrent, TorrentActivityOrderByColumn, UpdateUploadedTorrentsAnonymity, UpdateUserCustomTitle, UpdatedUserPermissions, UserChangedPassword, UserClassChange, UserClassLockStatus, UserCreatedAPIKey, UserCreatedStaffNote, UserCreatedUserWarning, UserSettings, UserTorrentsArchiveKind, WarnUser200Response } from '../models/index.js';
+import type { BonusPointsLogOrderByColumn, CheckUserRegistrationIp200Response, CreateAPIKey201Response, CreatePasswordResetToken201Response, CreateTwoFactorAuthenticationSecret200Response, CreateUserStaffNote201Response, DisableTwoFactorAuthentication, EditedUser, EditedUserStaffNote, EnableTwoFactorAuthentication, EnableTwoFactorAuthentication200Response, GetAPIKeys200Response, GetMe200Response, GetTorrentActivitiesOverview200Response, GetUser200Response, GetUserPermissions200Response, GetUserRegistrationIp200Response, GetUserSettings200Response, GetUserStaffNotes200Response, GetUserTorrentActivities200Response, IpCheck, Login200Response, OrderByDirection, ResetIRCPassword200Response, ResetPasskey200Response, SearchBonusPointsLogs200Response, SeedersPerTorrent, TorrentActivityOrderByColumn, UpdateUploadedTorrentsAnonymity, UpdateUserCustomTitle, UpdatedUserPermissions, UserChangedPassword, UserClassChange, UserClassLockStatus, UserCreatedAPIKey, UserCreatedStaffNote, UserCreatedUserWarning, UserSettings, UserTorrentsArchiveKind, WarnUser200Response } from '../models/index.js';
 
 export class UserApi extends BaseAPI {
     async changeUserClass(params: { id: number; body: UserClassChange; }, init?: RequestInit): Promise<void> {
@@ -25,6 +25,10 @@ export class UserApi extends BaseAPI {
         const response = await this.send('POST', '/api/users/{id}/password-reset-token', { path: { id: params.id }, }, init);
         return response.json();
     }
+    async createTwoFactorAuthenticationSecret(init?: RequestInit): Promise<CreateTwoFactorAuthenticationSecret200Response> {
+        const response = await this.send('POST', '/api/users/two-factor-authentication', { }, init);
+        return response.json();
+    }
     async createUserStaffNote(params: { id: number; body: UserCreatedStaffNote; }, init?: RequestInit): Promise<CreateUserStaffNote201Response> {
         const response = await this.send('POST', '/api/users/{id}/staff-notes', { path: { id: params.id }, body: params.body, }, init);
         return response.json();
@@ -34,6 +38,12 @@ export class UserApi extends BaseAPI {
     }
     async deleteUserStaffNote(params: { id: number; staff_note_id: number; }, init?: RequestInit): Promise<void> {
         await this.send('DELETE', '/api/users/{id}/staff-notes/{staff_note_id}', { path: { id: params.id, staff_note_id: params.staff_note_id }, }, init);
+    }
+    async disableTwoFactorAuthentication(params: { body: DisableTwoFactorAuthentication; }, init?: RequestInit): Promise<void> {
+        await this.send('DELETE', '/api/users/two-factor-authentication', { body: params.body, }, init);
+    }
+    async disableUserTwoFactorAuthentication(params: { id: number; }, init?: RequestInit): Promise<void> {
+        await this.send('DELETE', '/api/users/{id}/two-factor-authentication', { path: { id: params.id }, }, init);
     }
     async downloadUserTorrents(params: { type: UserTorrentsArchiveKind; }, init?: RequestInit): Promise<Response> {
         return this.send('GET', '/api/users/me/torrents-archive', { query: { type: params.type }, }, init);
@@ -46,6 +56,10 @@ export class UserApi extends BaseAPI {
     }
     async editUserStaffNote(params: { id: number; staff_note_id: number; body: EditedUserStaffNote; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/users/{id}/staff-notes/{staff_note_id}', { path: { id: params.id, staff_note_id: params.staff_note_id }, body: params.body, }, init);
+    }
+    async enableTwoFactorAuthentication(params: { body: EnableTwoFactorAuthentication; }, init?: RequestInit): Promise<EnableTwoFactorAuthentication200Response> {
+        const response = await this.send('PUT', '/api/users/two-factor-authentication', { body: params.body, }, init);
+        return response.json();
     }
     async getAPIKeys(init?: RequestInit): Promise<GetAPIKeys200Response> {
         const response = await this.send('GET', '/api/users/api-keys', { }, init);
