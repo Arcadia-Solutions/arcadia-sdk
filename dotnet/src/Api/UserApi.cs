@@ -215,6 +215,13 @@ public sealed partial class ArcadiaClient
             Body = ipCheck,
         }, cancellationToken);
 
+    public Task StaffEditUserAsync(int id, EditedUser editedUser, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("PUT", "/api/users/{id}/profile")
+        {
+            PathParameters = [("id", id)],
+            Body = editedUser,
+        }, cancellationToken);
+
     public Task UpdateUploadedTorrentsAnonymityAsync(UpdateUploadedTorrentsAnonymity updateUploadedTorrentsAnonymity, CancellationToken cancellationToken = default) =>
         SendWithoutResultAsync(new("PUT", "/api/users/uploaded-torrents-anonymity")
         {

@@ -121,6 +121,9 @@ export class UserApi extends BaseAPI {
     async setUserRegistrationIpCheck(params: { id: number; body: IpCheck; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/users/{id}/registration-ip', { path: { id: params.id }, body: params.body, }, init);
     }
+    async staffEditUser(params: { id: number; body: EditedUser; }, init?: RequestInit): Promise<void> {
+        await this.send('PUT', '/api/users/{id}/profile', { path: { id: params.id }, body: params.body, }, init);
+    }
     async updateUploadedTorrentsAnonymity(params: { body: UpdateUploadedTorrentsAnonymity; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/users/uploaded-torrents-anonymity', { body: params.body, }, init);
     }

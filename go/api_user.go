@@ -365,6 +365,16 @@ func (c *Client) SetUserRegistrationIpCheck(ctx context.Context, id int32, ipChe
 	})
 }
 
+// StaffEditUser sends PUT /api/users/{id}/profile
+func (c *Client) StaffEditUser(ctx context.Context, id int32, editedUser EditedUser) error {
+	return c.sendNoContent(ctx, request{
+		method:     http.MethodPut,
+		path:       "/api/users/{id}/profile",
+		pathParams: []param{{"id", id}},
+		body:       editedUser,
+	})
+}
+
 // UpdateUploadedTorrentsAnonymity sends PUT /api/users/uploaded-torrents-anonymity
 func (c *Client) UpdateUploadedTorrentsAnonymity(ctx context.Context, updateUploadedTorrentsAnonymity UpdateUploadedTorrentsAnonymity) error {
 	return c.sendNoContent(ctx, request{

@@ -57,6 +57,10 @@ public sealed record PublicUser
     [JsonPropertyName("edition_groups")]
     public int? EditionGroups { get; init; }
 
+    /// <summary>only sent to the user themselves and to staff that can edit them</summary>
+    [JsonPropertyName("email")]
+    public string? Email { get; init; }
+
     [JsonPropertyName("forum_posts")]
     public int? ForumPosts { get; init; }
 

@@ -3078,6 +3078,8 @@ export interface PublicUser {
     description: string;
     downloaded?: number | null;
     edition_groups?: number | null;
+    /** only sent to the user themselves and to staff that can edit them */
+    email?: string | null;
     forum_posts?: number | null;
     forum_threads?: number | null;
     id: number;

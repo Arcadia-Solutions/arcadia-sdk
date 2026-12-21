@@ -391,6 +391,20 @@ pub async fn set_user_registration_ip_check(
     super::send(builder).await.map(drop)
 }
 
+pub async fn staff_edit_user(
+    configuration: &Configuration,
+    id: i32,
+    edited_user: models::EditedUser,
+) -> Result<(), Error> {
+    let builder = super::request(
+        configuration,
+        Method::PUT,
+        &format!("/api/users/{id}/profile", id = id),
+    )
+    .json(&edited_user);
+    super::send(builder).await.map(drop)
+}
+
 pub async fn update_uploaded_torrents_anonymity(
     configuration: &Configuration,
     update_uploaded_torrents_anonymity: models::UpdateUploadedTorrentsAnonymity,

@@ -26,6 +26,9 @@ pub struct PublicUser {
     pub downloaded: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edition_groups: Option<i32>,
+    /// only sent to the user themselves and to staff that can edit them
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub forum_posts: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -4,19 +4,21 @@ import "time"
 
 // PublicUser A user's profile as seen by another user. Every statistic that the user can hide with their paranoia settings is optional, and is set to `None` when the requesting user is not allowed to see it.
 type PublicUser struct {
-	ArtistComments      *int64                 `json:"artist_comments,omitempty"`
-	Avatar              *string                `json:"avatar,omitempty"`
-	AverageSeedingTime  *int64                 `json:"average_seeding_time,omitempty"`
-	Banned              bool                   `json:"banned"`
-	BonusPoints         *int64                 `json:"bonus_points,omitempty"`
-	ClassLocked         bool                   `json:"class_locked"`
-	ClassName           string                 `json:"class_name"`
-	CollagesStarted     *int64                 `json:"collages_started,omitempty"`
-	CreatedAt           *time.Time             `json:"created_at,omitempty"`
-	CustomTitle         *string                `json:"custom_title,omitempty"`
-	Description         string                 `json:"description"`
-	Downloaded          *int64                 `json:"downloaded,omitempty"`
-	EditionGroups       *int32                 `json:"edition_groups,omitempty"`
+	ArtistComments     *int64     `json:"artist_comments,omitempty"`
+	Avatar             *string    `json:"avatar,omitempty"`
+	AverageSeedingTime *int64     `json:"average_seeding_time,omitempty"`
+	Banned             bool       `json:"banned"`
+	BonusPoints        *int64     `json:"bonus_points,omitempty"`
+	ClassLocked        bool       `json:"class_locked"`
+	ClassName          string     `json:"class_name"`
+	CollagesStarted    *int64     `json:"collages_started,omitempty"`
+	CreatedAt          *time.Time `json:"created_at,omitempty"`
+	CustomTitle        *string    `json:"custom_title,omitempty"`
+	Description        string     `json:"description"`
+	Downloaded         *int64     `json:"downloaded,omitempty"`
+	EditionGroups      *int32     `json:"edition_groups,omitempty"`
+	// only sent to the user themselves and to staff that can edit them
+	Email               *string                `json:"email,omitempty"`
 	ForumPosts          *int32                 `json:"forum_posts,omitempty"`
 	ForumThreads        *int32                 `json:"forum_threads,omitempty"`
 	Id                  int32                  `json:"id"`
