@@ -16,4 +16,8 @@ public sealed record PublicProfile
 
     [JsonPropertyName("user")]
     public required PublicUser User { get; init; }
+
+    /// <summary>only sent to the users who can see foreign invitations</summary>
+    [JsonPropertyName("invite_info")]
+    public InviteInfo? InviteInfo { get; init; }
 }

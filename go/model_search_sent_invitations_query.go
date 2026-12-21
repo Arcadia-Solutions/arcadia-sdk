@@ -1,6 +1,7 @@
 package arcadia
 
 type SearchSentInvitationsQuery struct {
+	InviterNotes           string                        `json:"inviter_notes"`
 	OrderByColumn          InvitationSearchOrderByColumn `json:"order_by_column"`
 	OrderByDirection       OrderByDirection              `json:"order_by_direction"`
 	Page                   int32                         `json:"page"`

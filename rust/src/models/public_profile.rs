@@ -4,6 +4,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct PublicProfile {
     pub earned_badges: Vec<models::UserEarnedBadgeWithDetails>,
+    /// only sent to the users who can see foreign invitations
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invite_info: Option<models::InviteInfo>,
     pub last_five_snatched_torrents: Vec<models::TitleGroupHierarchyLite>,
     pub last_five_uploaded_torrents: Vec<models::TitleGroupHierarchyLite>,
     pub torrent_clients: Vec<models::TorrentClient>,

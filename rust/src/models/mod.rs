@@ -1551,6 +1551,10 @@ pub mod invitation_search_order_by_column;
 #[cfg(feature = "invitation")]
 pub use self::invitation_search_order_by_column::InvitationSearchOrderByColumn;
 #[cfg(feature = "user")]
+pub mod invite_info;
+#[cfg(feature = "user")]
+pub use self::invite_info::InviteInfo;
+#[cfg(feature = "user")]
 pub mod ip_check;
 #[cfg(feature = "user")]
 pub use self::ip_check::IpCheck;
@@ -3346,17 +3350,17 @@ pub use self::upload_price_calculation::UploadPriceCalculation;
 pub mod user;
 #[cfg(feature = "user")]
 pub use self::user::User;
-#[cfg(feature = "user-application")]
+#[cfg(any(feature = "user", feature = "user-application"))]
 pub mod user_application;
-#[cfg(feature = "user-application")]
+#[cfg(any(feature = "user", feature = "user-application"))]
 pub use self::user_application::UserApplication;
 #[cfg(feature = "full")]
 pub mod user_application_hierarchy;
 #[cfg(feature = "full")]
 pub use self::user_application_hierarchy::UserApplicationHierarchy;
-#[cfg(feature = "user-application")]
+#[cfg(any(feature = "user", feature = "user-application"))]
 pub mod user_application_status;
-#[cfg(feature = "user-application")]
+#[cfg(any(feature = "user", feature = "user-application"))]
 pub use self::user_application_status::UserApplicationStatus;
 #[cfg(feature = "user-badge")]
 pub mod user_badge;

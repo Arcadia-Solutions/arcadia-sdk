@@ -8,11 +8,12 @@ public sealed partial class ArcadiaClient
             Body = sentInvitation,
         }, cancellationToken);
 
-    public Task<SearchSentInvitations200Response> SearchSentInvitationsAsync(int page, int pageSize, InvitationSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, bool showForeignInvitations, string? receiverUsername = null, CancellationToken cancellationToken = default) =>
+    public Task<SearchSentInvitations200Response> SearchSentInvitationsAsync(string inviterNotes, int page, int pageSize, InvitationSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, bool showForeignInvitations, string? receiverUsername = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<SearchSentInvitations200Response>(new("GET", "/api/invitations")
         {
             Query =
             [
+                ("inviter_notes", inviterNotes),
                 ("page", page),
                 ("page_size", pageSize),
                 ("order_by_column", orderByColumn),

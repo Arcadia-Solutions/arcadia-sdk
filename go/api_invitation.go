@@ -17,6 +17,7 @@ func (c *Client) CreateInvitation(ctx context.Context, sentInvitation SentInvita
 // SearchSentInvitationsParams holds the query parameters of SearchSentInvitations
 type SearchSentInvitationsParams struct {
 	ReceiverUsername       *string
+	InviterNotes           string
 	Page                   int32
 	PageSize               int32
 	OrderByColumn          InvitationSearchOrderByColumn
@@ -31,6 +32,7 @@ func (c *Client) SearchSentInvitations(ctx context.Context, params SearchSentInv
 		path:   "/api/invitations",
 		query: []param{
 			{"receiver_username", params.ReceiverUsername},
+			{"inviter_notes", params.InviterNotes},
 			{"page", params.Page},
 			{"page_size", params.PageSize},
 			{"order_by_column", params.OrderByColumn},

@@ -2,6 +2,9 @@ namespace Arcadia.ApiClient;
 
 public sealed record SearchSentInvitationsQuery
 {
+    [JsonPropertyName("inviter_notes")]
+    public required string InviterNotes { get; init; }
+
     [JsonPropertyName("order_by_column")]
     public required InvitationSearchOrderByColumn OrderByColumn { get; init; }
 

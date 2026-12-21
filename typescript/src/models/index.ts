@@ -2003,6 +2003,18 @@ export interface InvitationHierarchy {
 
 export type InvitationSearchOrderByColumn = 'created_at' | 'receiver_username' | 'receiver_email' | 'inviter_username' | 'inviter_notes' | 'expires_at';
 
+/** the invitation through which a user joined, as shown on their profile */
+export interface InviteInfo {
+    created_at: string;
+    expires_at: string;
+    id: number;
+    inviter_notes?: string | null;
+    message: string;
+    receiver_email: string;
+    sender: UserLite;
+    user_application?: UserApplication | null;
+}
+
 export interface IpCheck {
     /** Name of the provider in the configuration. */
     provider: string;
@@ -3039,6 +3051,8 @@ export interface PublicPeer {
 
 export interface PublicProfile {
     earned_badges: Array<UserEarnedBadgeWithDetails>;
+    /** only sent to the users who can see foreign invitations */
+    invite_info?: InviteInfo | null;
     last_five_snatched_torrents: Array<TitleGroupHierarchyLite>;
     last_five_uploaded_torrents: Array<TitleGroupHierarchyLite>;
     torrent_clients: Array<TorrentClient>;
@@ -3388,6 +3402,7 @@ export interface SearchSentInvitations200Response {
 }
 
 export interface SearchSentInvitationsQuery {
+    inviter_notes: string;
     order_by_column: InvitationSearchOrderByColumn;
     order_by_direction: OrderByDirection;
     page: number;

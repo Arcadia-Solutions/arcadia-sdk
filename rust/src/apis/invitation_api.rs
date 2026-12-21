@@ -13,6 +13,7 @@ pub async fn create_invitation(
 
 pub async fn search_sent_invitations(
     configuration: &Configuration,
+    inviter_notes: &str,
     page: i32,
     page_size: i32,
     order_by_column: models::InvitationSearchOrderByColumn,
@@ -22,6 +23,7 @@ pub async fn search_sent_invitations(
 ) -> Result<models::SearchSentInvitations200Response, Error> {
     let builder = super::request(configuration, Method::GET, "/api/invitations")
         .query(&[("receiver_username", receiver_username)])
+        .query(&[("inviter_notes", inviter_notes)])
         .query(&[("page", page)])
         .query(&[("page_size", page_size)])
         .query(&[("order_by_column", order_by_column)])
