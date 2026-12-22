@@ -14,6 +14,7 @@ pub struct UserCreatedUserClass {
     pub promotion_allowed_while_warned: bool,
     pub promotion_cost_bonus_points: i64,
     pub required_account_age_in_days: i32,
+    pub required_average_seeding_time_in_hours: i32,
     pub required_downloaded: i64,
     pub required_forum_posts: i32,
     pub required_forum_posts_in_unique_threads: i32,

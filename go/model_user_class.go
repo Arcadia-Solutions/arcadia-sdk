@@ -10,6 +10,7 @@ type UserClass struct {
 	PromotionAllowedWhileWarned               bool             `json:"promotion_allowed_while_warned"`
 	PromotionCostBonusPoints                  int64            `json:"promotion_cost_bonus_points"`
 	RequiredAccountAgeInDays                  int32            `json:"required_account_age_in_days"`
+	RequiredAverageSeedingTimeInHours         int32            `json:"required_average_seeding_time_in_hours"`
 	RequiredDownloaded                        int64            `json:"required_downloaded"`
 	RequiredForumPosts                        int32            `json:"required_forum_posts"`
 	RequiredForumPostsInUniqueThreads         int32            `json:"required_forum_posts_in_unique_threads"`

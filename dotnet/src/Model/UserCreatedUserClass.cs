@@ -23,6 +23,9 @@ public sealed record UserCreatedUserClass
     [JsonPropertyName("required_account_age_in_days")]
     public required int RequiredAccountAgeInDays { get; init; }
 
+    [JsonPropertyName("required_average_seeding_time_in_hours")]
+    public required int RequiredAverageSeedingTimeInHours { get; init; }
+
     [JsonPropertyName("required_downloaded")]
     public required long RequiredDownloaded { get; init; }
 
