@@ -24,4 +24,6 @@ public enum NotificationKind
     TorrentRequestComments,
     [JsonStringEnumMemberName("torrent_deletions")]
     TorrentDeletions,
+    [JsonStringEnumMemberName("hit_and_runs")]
+    HitAndRuns,
 }

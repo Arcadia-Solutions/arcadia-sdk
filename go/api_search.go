@@ -393,6 +393,7 @@ type SearchTorrentsParams struct {
 	TorrentSnatchedById          *int32
 	TorrentCreatedByUsername     *string // resolved into `torrent_created_by_id` by the search handler
 	TorrentSnatchedByUsername    *string // resolved into `torrent_snatched_by_id` by the search handler
+	TorrentHitAndRunById         *int32  // only the torrents this user has a confirmed hit and run on
 	ArtistId                     *int64
 	CollageId                    *int32
 	SeriesId                     *int64
@@ -428,6 +429,7 @@ func (c *Client) SearchTorrents(ctx context.Context, params SearchTorrentsParams
 			{"torrent_snatched_by_id", params.TorrentSnatchedById},
 			{"torrent_created_by_username", params.TorrentCreatedByUsername},
 			{"torrent_snatched_by_username", params.TorrentSnatchedByUsername},
+			{"torrent_hit_and_run_by_id", params.TorrentHitAndRunById},
 			{"artist_id", params.ArtistId},
 			{"collage_id", params.CollageId},
 			{"series_id", params.SeriesId},

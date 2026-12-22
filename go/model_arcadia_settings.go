@@ -31,19 +31,30 @@ type ArcadiaSettings struct {
 	// Site-wide factor (percentage, 100 = unchanged) applied to the bonus points a snatcher is charged when snatching a torrent.
 	GlobalSnatchBonusPointsCostFactor int32 `json:"global_snatch_bonus_points_cost_factor"`
 	// Site-wide factor (percentage, 100 = unchanged) applied to the bonus points the uploader or current seeders receive when a torrent is snatched.
-	GlobalSnatchBonusPointsRewardFactor int32        `json:"global_snatch_bonus_points_reward_factor"`
-	GlobalUploadFactor                  int32        `json:"global_upload_factor"`
-	InactiveUserBanAfterDays            *int32       `json:"inactive_user_ban_after_days,omitempty"`
-	InvitationExpirationDays            int32        `json:"invitation_expiration_days"`
-	IrcWebchatDefaultChannels           []string     `json:"irc_webchat_default_channels"`
-	IrcWebchatEnabled                   bool         `json:"irc_webchat_enabled"`
-	LogoSubtitle                        *string      `json:"logo_subtitle,omitempty"`
-	MinAmountTagsTitleGroup             int32        `json:"min_amount_tags_title_group"`
-	OpenSignups                         bool         `json:"open_signups"`
-	RatingIcons                         []RatingIcon `json:"rating_icons"`
-	ReseedRequestableAfterHours         int32        `json:"reseed_requestable_after_hours"`
+	GlobalSnatchBonusPointsRewardFactor int32 `json:"global_snatch_bonus_points_reward_factor"`
+	GlobalUploadFactor                  int32 `json:"global_upload_factor"`
+	// How long after the notification a pending hit and run is confirmed, unless the user seeds the torrent again.
+	HitAndRunConfirmationAfterHours int32 `json:"hit_and_run_confirmation_after_hours"`
+	// How long a user can stop seeding a torrent before reaching the seed time requirement, until they are notified of a pending hit and run.
+	HitAndRunNotificationAfterHours int32 `json:"hit_and_run_notification_after_hours"`
+	HitAndRunWarningDurationDays    int32 `json:"hit_and_run_warning_duration_days"`
+	// Sent to the users warned for their hit and runs, required when there is a threshold.
+	HitAndRunWarningMessage *string `json:"hit_and_run_warning_message,omitempty"`
+	// Amount of confirmed hit and runs at which a user is warned, each one only counts towards a single warning. Leave empty to never warn.
+	HitAndRunWarningThreshold   *int32       `json:"hit_and_run_warning_threshold,omitempty"`
+	InactiveUserBanAfterDays    *int32       `json:"inactive_user_ban_after_days,omitempty"`
+	InvitationExpirationDays    int32        `json:"invitation_expiration_days"`
+	IrcWebchatDefaultChannels   []string     `json:"irc_webchat_default_channels"`
+	IrcWebchatEnabled           bool         `json:"irc_webchat_enabled"`
+	LogoSubtitle                *string      `json:"logo_subtitle,omitempty"`
+	MinAmountTagsTitleGroup     int32        `json:"min_amount_tags_title_group"`
+	OpenSignups                 bool         `json:"open_signups"`
+	RatingIcons                 []RatingIcon `json:"rating_icons"`
+	ReseedRequestableAfterHours int32        `json:"reseed_requestable_after_hours"`
 	// When enabled, a torrent seeded from several clients by the same user is rewarded once per client instead of once per torrent.
-	RewardBonusPointsPerSeedingClient       bool                                     `json:"reward_bonus_points_per_seeding_client"`
+	RewardBonusPointsPerSeedingClient bool `json:"reward_bonus_points_per_seeding_client"`
+	// How long a snatched torrent must be seeded. Leave empty to disable the hit and runs.
+	SeedTimeRequirementHours                *int32                                   `json:"seed_time_requirement_hours,omitempty"`
 	ShopFreeleechTokenBasePrice             int64                                    `json:"shop_freeleech_token_base_price"`
 	ShopFreeleechTokenDiscountTiers         []FreeleechTokenDiscountTier             `json:"shop_freeleech_token_discount_tiers"`
 	ShopUploadBasePricePerGb                int64                                    `json:"shop_upload_base_price_per_gb"`

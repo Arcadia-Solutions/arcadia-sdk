@@ -107,6 +107,7 @@ const (
 	UserPermissionSeeForeignBonusPointsLogs          UserPermission = "see_foreign_bonus_points_logs"
 	UserPermissionReactToContent                     UserPermission = "react_to_content"
 	UserPermissionViewForeignInvitations             UserPermission = "view_foreign_invitations"
+	UserPermissionViewForeignHitAndRuns              UserPermission = "view_foreign_hit_and_runs"
 	UserPermissionWriteUserStaffNote                 UserPermission = "write_user_staff_note"
 	UserPermissionEditUserStaffNotes                 UserPermission = "edit_user_staff_notes"
 	UserPermissionViewForeignUserStaffNotes          UserPermission = "view_foreign_user_staff_notes"

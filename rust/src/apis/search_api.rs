@@ -316,6 +316,7 @@ pub async fn search_torrents(
     torrent_snatched_by_id: Option<i32>,
     torrent_created_by_username: Option<&str>,
     torrent_snatched_by_username: Option<&str>,
+    torrent_hit_and_run_by_id: Option<i32>,
     artist_id: Option<i64>,
     collage_id: Option<i32>,
     series_id: Option<i64>,
@@ -380,6 +381,7 @@ pub async fn search_torrents(
         .query(&[("torrent_snatched_by_id", torrent_snatched_by_id)])
         .query(&[("torrent_created_by_username", torrent_created_by_username)])
         .query(&[("torrent_snatched_by_username", torrent_snatched_by_username)])
+        .query(&[("torrent_hit_and_run_by_id", torrent_hit_and_run_by_id)])
         .query(&[("artist_id", artist_id)])
         .query(&[("collage_id", collage_id)])
         .query(&[("series_id", series_id)])

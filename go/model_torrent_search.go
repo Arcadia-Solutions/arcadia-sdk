@@ -22,10 +22,12 @@ type TorrentSearch struct {
 	TitleGroupTags               *string              `json:"title_group_tags,omitempty"`
 	TorrentCreatedById           *int32               `json:"torrent_created_by_id,omitempty"`
 	// resolved into `torrent_created_by_id` by the search handler
-	TorrentCreatedByUsername *string    `json:"torrent_created_by_username,omitempty"`
-	TorrentLanguage          []Language `json:"torrent_language,omitempty"`
-	TorrentReported          *bool      `json:"torrent_reported,omitempty"`
-	TorrentSnatchedById      *int32     `json:"torrent_snatched_by_id,omitempty"`
+	TorrentCreatedByUsername *string `json:"torrent_created_by_username,omitempty"`
+	// only the torrents this user has a confirmed hit and run on
+	TorrentHitAndRunById *int32     `json:"torrent_hit_and_run_by_id,omitempty"`
+	TorrentLanguage      []Language `json:"torrent_language,omitempty"`
+	TorrentReported      *bool      `json:"torrent_reported,omitempty"`
+	TorrentSnatchedById  *int32     `json:"torrent_snatched_by_id,omitempty"`
 	// resolved into `torrent_snatched_by_id` by the search handler
 	TorrentSnatchedByUsername *string           `json:"torrent_snatched_by_username,omitempty"`
 	TorrentStaffChecked       *bool             `json:"torrent_staff_checked,omitempty"`

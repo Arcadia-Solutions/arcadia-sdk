@@ -6,6 +6,7 @@ type Notifications struct {
 	Collages                []NotificationCollage                `json:"collages"`
 	ForumSubCategoryThreads []NotificationForumSubCategoryThread `json:"forum_sub_category_threads"`
 	ForumThreadPosts        []NotificationForumThreadPost        `json:"forum_thread_posts"`
+	HitAndRuns              []NotificationHitAndRun              `json:"hit_and_runs"`
 	Mentions                []NotificationMention                `json:"mentions"`
 	ReseedRequests          []NotificationReseedRequest          `json:"reseed_requests"`
 	StaffPmMessages         []NotificationStaffPmMessage         `json:"staff_pm_messages"`

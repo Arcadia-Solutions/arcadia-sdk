@@ -9,6 +9,7 @@ pub struct NotificationCounts {
     pub conversations: i32,
     pub forum_sub_category_threads: i32,
     pub forum_thread_posts: i32,
+    pub hit_and_runs: i32,
     pub mentions: i32,
     pub reseed_requests: i32,
     pub staff_pm_messages: i32,

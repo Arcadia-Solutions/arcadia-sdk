@@ -38,6 +38,15 @@ func (c *Client) MarkAllNotificationsAsRead(ctx context.Context, kind Notificati
 	})
 }
 
+// MarkHitAndRunNotificationAsRead sends POST /api/notifications/hit-and-runs/{torrent_id}/read
+func (c *Client) MarkHitAndRunNotificationAsRead(ctx context.Context, torrentId int32) error {
+	return c.sendNoContent(ctx, request{
+		method:     http.MethodPost,
+		path:       "/api/notifications/hit-and-runs/{torrent_id}/read",
+		pathParams: []param{{"torrent_id", torrentId}},
+	})
+}
+
 // MarkReseedRequestNotificationsAsRead sends POST /api/notifications/reseed-requests/{torrent_id}/read
 func (c *Client) MarkReseedRequestNotificationsAsRead(ctx context.Context, torrentId int32) error {
 	return c.sendNoContent(ctx, request{

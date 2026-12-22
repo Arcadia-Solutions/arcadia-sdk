@@ -14,4 +14,5 @@ const (
 	NotificationKindCollages                NotificationKind = "collages"
 	NotificationKindTorrentRequestComments  NotificationKind = "torrent_request_comments"
 	NotificationKindTorrentDeletions        NotificationKind = "torrent_deletions"
+	NotificationKindHitAndRuns              NotificationKind = "hit_and_runs"
 )

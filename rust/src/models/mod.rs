@@ -1727,6 +1727,10 @@ pub mod notification_forum_thread_post;
 #[cfg(feature = "notification")]
 pub use self::notification_forum_thread_post::NotificationForumThreadPost;
 #[cfg(feature = "notification")]
+pub mod notification_hit_and_run;
+#[cfg(feature = "notification")]
+pub use self::notification_hit_and_run::NotificationHitAndRun;
+#[cfg(feature = "notification")]
 pub mod notification_kind;
 #[cfg(feature = "notification")]
 pub use self::notification_kind::NotificationKind;

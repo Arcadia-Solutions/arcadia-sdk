@@ -8,6 +8,7 @@ pub struct Notifications {
     pub collages: Vec<models::NotificationCollage>,
     pub forum_sub_category_threads: Vec<models::NotificationForumSubCategoryThread>,
     pub forum_thread_posts: Vec<models::NotificationForumThreadPost>,
+    pub hit_and_runs: Vec<models::NotificationHitAndRun>,
     pub mentions: Vec<models::NotificationMention>,
     pub reseed_requests: Vec<models::NotificationReseedRequest>,
     pub staff_pm_messages: Vec<models::NotificationStaffPmMessage>,

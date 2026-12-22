@@ -17,6 +17,9 @@ public sealed record Notifications
     [JsonPropertyName("forum_thread_posts")]
     public required List<NotificationForumThreadPost> ForumThreadPosts { get; init; }
 
+    [JsonPropertyName("hit_and_runs")]
+    public required List<NotificationHitAndRun> HitAndRuns { get; init; }
+
     [JsonPropertyName("mentions")]
     public required List<NotificationMention> Mentions { get; init; }
 

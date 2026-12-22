@@ -39,6 +39,9 @@ pub struct TorrentSearch {
     /// resolved into `torrent_created_by_id` by the search handler
     #[serde(skip_serializing_if = "Option::is_none")]
     pub torrent_created_by_username: Option<String>,
+    /// only the torrents this user has a confirmed hit and run on
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub torrent_hit_and_run_by_id: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub torrent_language: Option<Vec<models::Language>>,
     #[serde(skip_serializing_if = "Option::is_none")]

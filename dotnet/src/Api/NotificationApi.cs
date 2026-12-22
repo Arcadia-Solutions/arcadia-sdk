@@ -20,6 +20,12 @@ public sealed partial class ArcadiaClient
             PathParameters = [("kind", kind)],
         }, cancellationToken);
 
+    public Task MarkHitAndRunNotificationAsReadAsync(int torrentId, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/notifications/hit-and-runs/{torrent_id}/read")
+        {
+            PathParameters = [("torrent_id", torrentId)],
+        }, cancellationToken);
+
     public Task MarkReseedRequestNotificationsAsReadAsync(int torrentId, CancellationToken cancellationToken = default) =>
         SendWithoutResultAsync(new("POST", "/api/notifications/reseed-requests/{torrent_id}/read")
         {

@@ -42,6 +42,17 @@ pub struct ArcadiaSettings {
     /// Site-wide factor (percentage, 100 = unchanged) applied to the bonus points the uploader or current seeders receive when a torrent is snatched.
     pub global_snatch_bonus_points_reward_factor: i32,
     pub global_upload_factor: i32,
+    /// How long after the notification a pending hit and run is confirmed, unless the user seeds the torrent again.
+    pub hit_and_run_confirmation_after_hours: i32,
+    /// How long a user can stop seeding a torrent before reaching the seed time requirement, until they are notified of a pending hit and run.
+    pub hit_and_run_notification_after_hours: i32,
+    pub hit_and_run_warning_duration_days: i32,
+    /// Sent to the users warned for their hit and runs, required when there is a threshold.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hit_and_run_warning_message: Option<String>,
+    /// Amount of confirmed hit and runs at which a user is warned, each one only counts towards a single warning. Leave empty to never warn.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hit_and_run_warning_threshold: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub inactive_user_ban_after_days: Option<i32>,
     pub invitation_expiration_days: i32,
@@ -55,6 +66,9 @@ pub struct ArcadiaSettings {
     pub reseed_requestable_after_hours: i32,
     /// When enabled, a torrent seeded from several clients by the same user is rewarded once per client instead of once per torrent.
     pub reward_bonus_points_per_seeding_client: bool,
+    /// How long a snatched torrent must be seeded. Leave empty to disable the hit and runs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seed_time_requirement_hours: Option<i32>,
     pub shop_freeleech_token_base_price: i64,
     pub shop_freeleech_token_discount_tiers: Vec<models::FreeleechTokenDiscountTier>,
     pub shop_upload_base_price_per_gb: i64,

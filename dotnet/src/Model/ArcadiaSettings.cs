@@ -68,6 +68,17 @@ public sealed record ArcadiaSettings
     [JsonPropertyName("global_upload_factor")]
     public required int GlobalUploadFactor { get; init; }
 
+    /// <summary>How long after the notification a pending hit and run is confirmed, unless the user seeds the torrent again.</summary>
+    [JsonPropertyName("hit_and_run_confirmation_after_hours")]
+    public required int HitAndRunConfirmationAfterHours { get; init; }
+
+    /// <summary>How long a user can stop seeding a torrent before reaching the seed time requirement, until they are notified of a pending hit and run.</summary>
+    [JsonPropertyName("hit_and_run_notification_after_hours")]
+    public required int HitAndRunNotificationAfterHours { get; init; }
+
+    [JsonPropertyName("hit_and_run_warning_duration_days")]
+    public required int HitAndRunWarningDurationDays { get; init; }
+
     [JsonPropertyName("invitation_expiration_days")]
     public required int InvitationExpirationDays { get; init; }
 
@@ -155,11 +166,23 @@ public sealed record ArcadiaSettings
     [JsonPropertyName("custom_js_code")]
     public string? CustomJsCode { get; init; }
 
+    /// <summary>Sent to the users warned for their hit and runs, required when there is a threshold.</summary>
+    [JsonPropertyName("hit_and_run_warning_message")]
+    public string? HitAndRunWarningMessage { get; init; }
+
+    /// <summary>Amount of confirmed hit and runs at which a user is warned, each one only counts towards a single warning. Leave empty to never warn.</summary>
+    [JsonPropertyName("hit_and_run_warning_threshold")]
+    public int? HitAndRunWarningThreshold { get; init; }
+
     [JsonPropertyName("inactive_user_ban_after_days")]
     public int? InactiveUserBanAfterDays { get; init; }
 
     [JsonPropertyName("logo_subtitle")]
     public string? LogoSubtitle { get; init; }
+
+    /// <summary>How long a snatched torrent must be seeded. Leave empty to disable the hit and runs.</summary>
+    [JsonPropertyName("seed_time_requirement_hours")]
+    public int? SeedTimeRequirementHours { get; init; }
 
     [JsonPropertyName("snatched_torrent_bonus_points_transferred_to")]
     public SnatchedTorrentBonusPointsTransferredTo? SnatchedTorrentBonusPointsTransferredTo { get; init; }

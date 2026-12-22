@@ -205,6 +205,18 @@ charged when snatching a torrent. */
 current seeders receive when a torrent is snatched. */
     global_snatch_bonus_points_reward_factor: number;
     global_upload_factor: number;
+    /** How long after the notification a pending hit and run is confirmed, unless the user
+seeds the torrent again. */
+    hit_and_run_confirmation_after_hours: number;
+    /** How long a user can stop seeding a torrent before reaching the seed time requirement,
+until they are notified of a pending hit and run. */
+    hit_and_run_notification_after_hours: number;
+    hit_and_run_warning_duration_days: number;
+    /** Sent to the users warned for their hit and runs, required when there is a threshold. */
+    hit_and_run_warning_message?: string | null;
+    /** Amount of confirmed hit and runs at which a user is warned, each one only counts towards a
+single warning. Leave empty to never warn. */
+    hit_and_run_warning_threshold?: number | null;
     inactive_user_ban_after_days?: number | null;
     invitation_expiration_days: number;
     irc_webchat_default_channels: Array<string>;
@@ -217,6 +229,8 @@ current seeders receive when a torrent is snatched. */
     /** When enabled, a torrent seeded from several clients by the same user is rewarded once per
 client instead of once per torrent. */
     reward_bonus_points_per_seeding_client: boolean;
+    /** How long a snatched torrent must be seeded. Leave empty to disable the hit and runs. */
+    seed_time_requirement_hours?: number | null;
     shop_freeleech_token_base_price: number;
     shop_freeleech_token_discount_tiers: Array<FreeleechTokenDiscountTier>;
     shop_upload_base_price_per_gb: number;
@@ -2204,6 +2218,7 @@ export interface NotificationCounts {
     conversations: number;
     forum_sub_category_threads: number;
     forum_thread_posts: number;
+    hit_and_runs: number;
     mentions: number;
     reseed_requests: number;
     staff_pm_messages: number;
@@ -2232,8 +2247,22 @@ export interface NotificationForumThreadPost {
     read_status: boolean;
 }
 
+export interface NotificationHitAndRun {
+    /** when it was confirmed, or will be if the torrent is not seeded again until then */
+    confirmation_at: string;
+    /** false when it is still pending */
+    confirmed: boolean;
+    created_at: string;
+    /** in seconds */
+    missing_seed_time: number;
+    read_status: boolean;
+    title_group_id: number;
+    title_group_name: string;
+    torrent_id: number;
+}
+
 /** The notification tabs whose notifications can all be marked as read at once */
-export type NotificationKind = 'mentions' | 'forum_sub_category_threads' | 'forum_thread_posts' | 'title_group_comments' | 'title_group_torrents' | 'reseed_requests' | 'artist_title_groups' | 'collages' | 'torrent_request_comments' | 'torrent_deletions';
+export type NotificationKind = 'mentions' | 'forum_sub_category_threads' | 'forum_thread_posts' | 'title_group_comments' | 'title_group_torrents' | 'reseed_requests' | 'artist_title_groups' | 'collages' | 'torrent_request_comments' | 'torrent_deletions' | 'hit_and_runs';
 
 /** An @username in a forum post or a comment */
 export interface NotificationMention {
@@ -2318,6 +2347,7 @@ export interface Notifications {
     collages: Array<NotificationCollage>;
     forum_sub_category_threads: Array<NotificationForumSubCategoryThread>;
     forum_thread_posts: Array<NotificationForumThreadPost>;
+    hit_and_runs: Array<NotificationHitAndRun>;
     mentions: Array<NotificationMention>;
     reseed_requests: Array<NotificationReseedRequest>;
     staff_pm_messages: Array<NotificationStaffPmMessage>;
@@ -2996,6 +3026,8 @@ export type Platform = 'Windows' | 'DOS' | 'Linux' | 'MacOS' | 'IOS' | 'AppleBan
 
 export interface Profile {
     earned_badges: Array<UserEarnedBadgeWithDetails>;
+    /** the confirmed ones, not set when the hit and runs are disabled */
+    hit_and_runs?: number | null;
     last_five_snatched_torrents: Array<TitleGroupHierarchyLite>;
     last_five_uploaded_torrents: Array<TitleGroupHierarchyLite>;
     torrent_clients: Array<TorrentClient>;
@@ -3051,6 +3083,9 @@ export interface PublicPeer {
 
 export interface PublicProfile {
     earned_badges: Array<UserEarnedBadgeWithDetails>;
+    /** the confirmed ones, only sent to the user themselves and to the users who can see foreign
+hit and runs, not set when the hit and runs are disabled */
+    hit_and_runs?: number | null;
     /** only sent to the users who can see foreign invitations */
     invite_info?: InviteInfo | null;
     last_five_snatched_torrents: Array<TitleGroupHierarchyLite>;
@@ -4558,6 +4593,8 @@ export interface TorrentSearch {
     torrent_created_by_id?: number | null;
     /** resolved into `torrent_created_by_id` by the search handler */
     torrent_created_by_username?: string | null;
+    /** only the torrents this user has a confirmed hit and run on */
+    torrent_hit_and_run_by_id?: number | null;
     torrent_language?: Array<Language>;
     torrent_reported?: boolean | null;
     torrent_snatched_by_id?: number | null;
@@ -5260,7 +5297,7 @@ export interface UserLiteAvatar {
     warned: boolean;
 }
 
-export type UserPermission = 'upload_torrent' | 'download_torrent' | 'create_torrent_request' | 'immune_activity_pruning' | 'edit_title_group' | 'edit_title_group_comment' | 'edit_edition_group' | 'edit_torrent' | 'edit_artist' | 'delete_artist' | 'delete_title_group' | 'edit_collage' | 'delete_collage' | 'edit_series' | 'delete_series' | 'remove_title_group_from_series' | 'edit_torrent_request' | 'edit_forum_post' | 'edit_forum_thread' | 'pin_forum_thread' | 'lock_forum_thread' | 'edit_forum_sub_category' | 'edit_forum_category' | 'create_forum_category' | 'create_forum_sub_category' | 'create_forum_thread' | 'create_forum_post' | 'delete_forum_category' | 'delete_forum_sub_category' | 'delete_forum_thread' | 'delete_forum_post' | 'delete_title_group_comment' | 'delete_torrent_request_comment' | 'delete_torrent_request' | 'send_pm' | 'create_css_sheet' | 'edit_css_sheet' | 'read_staff_pm' | 'reply_staff_pm' | 'resolve_staff_pm' | 'unresolve_staff_pm' | 'manage_title_group_tags' | 'edit_title_group_tag' | 'delete_torrent' | 'request_reseed' | 'set_torrent_staff_checked' | 'get_user_application' | 'update_user_application' | 'warn_user' | 'ban_user' | 'remove_user_warning' | 'edit_user' | 'generate_reset_password_token' | 'disable_user_two_factor_authentication' | 'create_wiki_article' | 'edit_wiki_article' | 'link_similar_wiki_articles' | 'create_user_class' | 'edit_user_class' | 'delete_user_class' | 'set_and_view_user_permissions' | 'lock_user_class' | 'change_user_class' | 'edit_arcadia_settings' | 'create_donation' | 'edit_donation' | 'delete_donation' | 'search_donation' | 'search_users' | 'search_unauthorized_access' | 'search_user_edit_change_logs' | 'delete_user_edit_change_log' | 'view_torrent_peers_and_activities' | 'edit_torrent_up_down_factors' | 'delete_collage_entry' | 'delete_torrent_report' | 'see_foreign_torrent_clients' | 'set_user_custom_title' | 'merge_title_group' | 'delete_edition_group' | 'move_torrent_to_other_edition_group' | 'view_stats_details' | 'read_all_conversations' | 'create_user_badge' | 'edit_user_badge' | 'delete_user_badge' | 'view_invisible_user_badges' | 'create_user_badge_category' | 'edit_user_badge_category' | 'delete_user_badge_category' | 'award_user_badge' | 'revoke_user_badge' | 'manage_site_highlights' | 'manage_related_forum_thread' | 'create_forum_poll_vote' | 'use_maintenance_tools' | 'edit_torrent_trumpable' | 'link_similar_title_group' | 'unlink_similar_title_group' | 'send_mass_pm' | 'see_paranoia_hidden_user_info' | 'see_foreign_bonus_points_logs' | 'react_to_content' | 'view_foreign_invitations' | 'write_user_staff_note' | 'edit_user_staff_notes' | 'view_foreign_user_staff_notes' | 'view_registration_ips' | 'manage_advent_calendars' | 'manage_unfilled_requests' | 'rate_title_groups' | 'delete_title_group_rating';
+export type UserPermission = 'upload_torrent' | 'download_torrent' | 'create_torrent_request' | 'immune_activity_pruning' | 'edit_title_group' | 'edit_title_group_comment' | 'edit_edition_group' | 'edit_torrent' | 'edit_artist' | 'delete_artist' | 'delete_title_group' | 'edit_collage' | 'delete_collage' | 'edit_series' | 'delete_series' | 'remove_title_group_from_series' | 'edit_torrent_request' | 'edit_forum_post' | 'edit_forum_thread' | 'pin_forum_thread' | 'lock_forum_thread' | 'edit_forum_sub_category' | 'edit_forum_category' | 'create_forum_category' | 'create_forum_sub_category' | 'create_forum_thread' | 'create_forum_post' | 'delete_forum_category' | 'delete_forum_sub_category' | 'delete_forum_thread' | 'delete_forum_post' | 'delete_title_group_comment' | 'delete_torrent_request_comment' | 'delete_torrent_request' | 'send_pm' | 'create_css_sheet' | 'edit_css_sheet' | 'read_staff_pm' | 'reply_staff_pm' | 'resolve_staff_pm' | 'unresolve_staff_pm' | 'manage_title_group_tags' | 'edit_title_group_tag' | 'delete_torrent' | 'request_reseed' | 'set_torrent_staff_checked' | 'get_user_application' | 'update_user_application' | 'warn_user' | 'ban_user' | 'remove_user_warning' | 'edit_user' | 'generate_reset_password_token' | 'disable_user_two_factor_authentication' | 'create_wiki_article' | 'edit_wiki_article' | 'link_similar_wiki_articles' | 'create_user_class' | 'edit_user_class' | 'delete_user_class' | 'set_and_view_user_permissions' | 'lock_user_class' | 'change_user_class' | 'edit_arcadia_settings' | 'create_donation' | 'edit_donation' | 'delete_donation' | 'search_donation' | 'search_users' | 'search_unauthorized_access' | 'search_user_edit_change_logs' | 'delete_user_edit_change_log' | 'view_torrent_peers_and_activities' | 'edit_torrent_up_down_factors' | 'delete_collage_entry' | 'delete_torrent_report' | 'see_foreign_torrent_clients' | 'set_user_custom_title' | 'merge_title_group' | 'delete_edition_group' | 'move_torrent_to_other_edition_group' | 'view_stats_details' | 'read_all_conversations' | 'create_user_badge' | 'edit_user_badge' | 'delete_user_badge' | 'view_invisible_user_badges' | 'create_user_badge_category' | 'edit_user_badge_category' | 'delete_user_badge_category' | 'award_user_badge' | 'revoke_user_badge' | 'manage_site_highlights' | 'manage_related_forum_thread' | 'create_forum_poll_vote' | 'use_maintenance_tools' | 'edit_torrent_trumpable' | 'link_similar_title_group' | 'unlink_similar_title_group' | 'send_mass_pm' | 'see_paranoia_hidden_user_info' | 'see_foreign_bonus_points_logs' | 'react_to_content' | 'view_foreign_invitations' | 'view_foreign_hit_and_runs' | 'write_user_staff_note' | 'edit_user_staff_notes' | 'view_foreign_user_staff_notes' | 'view_registration_ips' | 'manage_advent_calendars' | 'manage_unfilled_requests' | 'rate_title_groups' | 'delete_title_group_rating';
 
 /** How the users of a search are matched against the searched permissions. */
 export type UserPermissionMatchMode = 'any' | 'all';

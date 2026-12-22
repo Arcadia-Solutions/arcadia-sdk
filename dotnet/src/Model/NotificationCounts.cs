@@ -23,6 +23,9 @@ public sealed record NotificationCounts
     [JsonPropertyName("forum_thread_posts")]
     public required int ForumThreadPosts { get; init; }
 
+    [JsonPropertyName("hit_and_runs")]
+    public required int HitAndRuns { get; init; }
+
     [JsonPropertyName("mentions")]
     public required int Mentions { get; init; }
 

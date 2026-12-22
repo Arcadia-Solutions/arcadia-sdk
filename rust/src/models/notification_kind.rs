@@ -26,6 +26,8 @@ pub enum NotificationKind {
     TorrentRequestComments,
     #[serde(rename = "torrent_deletions")]
     TorrentDeletions,
+    #[serde(rename = "hit_and_runs")]
+    HitAndRuns,
 }
 
 impl std::fmt::Display for NotificationKind {
@@ -41,6 +43,7 @@ impl std::fmt::Display for NotificationKind {
             Self::Collages => "collages",
             Self::TorrentRequestComments => "torrent_request_comments",
             Self::TorrentDeletions => "torrent_deletions",
+            Self::HitAndRuns => "hit_and_runs",
         })
     }
 }

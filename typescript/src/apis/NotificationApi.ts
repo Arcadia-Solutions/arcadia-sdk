@@ -13,6 +13,9 @@ export class NotificationApi extends BaseAPI {
     async markAllNotificationsAsRead(params: { kind: NotificationKind; }, init?: RequestInit): Promise<void> {
         await this.send('POST', '/api/notifications/{kind}/read-all', { path: { kind: params.kind }, }, init);
     }
+    async markHitAndRunNotificationAsRead(params: { torrent_id: number; }, init?: RequestInit): Promise<void> {
+        await this.send('POST', '/api/notifications/hit-and-runs/{torrent_id}/read', { path: { torrent_id: params.torrent_id }, }, init);
+    }
     async markReseedRequestNotificationsAsRead(params: { torrent_id: number; }, init?: RequestInit): Promise<void> {
         await this.send('POST', '/api/notifications/reseed-requests/{torrent_id}/read', { path: { torrent_id: params.torrent_id }, }, init);
     }

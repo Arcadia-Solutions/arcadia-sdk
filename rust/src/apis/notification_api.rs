@@ -30,6 +30,21 @@ pub async fn mark_all_notifications_as_read(
     super::send(builder).await.map(drop)
 }
 
+pub async fn mark_hit_and_run_notification_as_read(
+    configuration: &Configuration,
+    torrent_id: i32,
+) -> Result<(), Error> {
+    let builder = super::request(
+        configuration,
+        Method::POST,
+        &format!(
+            "/api/notifications/hit-and-runs/{torrent_id}/read",
+            torrent_id = torrent_id
+        ),
+    );
+    super::send(builder).await.map(drop)
+}
+
 pub async fn mark_reseed_request_notifications_as_read(
     configuration: &Configuration,
     torrent_id: i32,

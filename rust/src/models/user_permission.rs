@@ -213,6 +213,8 @@ pub enum UserPermission {
     ReactToContent,
     #[serde(rename = "view_foreign_invitations")]
     ViewForeignInvitations,
+    #[serde(rename = "view_foreign_hit_and_runs")]
+    ViewForeignHitAndRuns,
     #[serde(rename = "write_user_staff_note")]
     WriteUserStaffNote,
     #[serde(rename = "edit_user_staff_notes")]
@@ -338,6 +340,7 @@ impl std::fmt::Display for UserPermission {
             Self::SeeForeignBonusPointsLogs => "see_foreign_bonus_points_logs",
             Self::ReactToContent => "react_to_content",
             Self::ViewForeignInvitations => "view_foreign_invitations",
+            Self::ViewForeignHitAndRuns => "view_foreign_hit_and_runs",
             Self::WriteUserStaffNote => "write_user_staff_note",
             Self::EditUserStaffNotes => "edit_user_staff_notes",
             Self::ViewForeignUserStaffNotes => "view_foreign_user_staff_notes",

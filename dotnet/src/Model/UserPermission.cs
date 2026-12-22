@@ -211,6 +211,8 @@ public enum UserPermission
     ReactToContent,
     [JsonStringEnumMemberName("view_foreign_invitations")]
     ViewForeignInvitations,
+    [JsonStringEnumMemberName("view_foreign_hit_and_runs")]
+    ViewForeignHitAndRuns,
     [JsonStringEnumMemberName("write_user_staff_note")]
     WriteUserStaffNote,
     [JsonStringEnumMemberName("edit_user_staff_notes")]

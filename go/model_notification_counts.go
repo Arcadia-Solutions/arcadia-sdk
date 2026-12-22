@@ -8,6 +8,7 @@ type NotificationCounts struct {
 	Conversations           int32 `json:"conversations"`
 	ForumSubCategoryThreads int32 `json:"forum_sub_category_threads"`
 	ForumThreadPosts        int32 `json:"forum_thread_posts"`
+	HitAndRuns              int32 `json:"hit_and_runs"`
 	Mentions                int32 `json:"mentions"`
 	ReseedRequests          int32 `json:"reseed_requests"`
 	StaffPmMessages         int32 `json:"staff_pm_messages"`

@@ -62,6 +62,10 @@ public sealed record TorrentSearch
     [JsonPropertyName("torrent_created_by_username")]
     public string? TorrentCreatedByUsername { get; init; }
 
+    /// <summary>only the torrents this user has a confirmed hit and run on</summary>
+    [JsonPropertyName("torrent_hit_and_run_by_id")]
+    public int? TorrentHitAndRunById { get; init; }
+
     [JsonPropertyName("torrent_language")]
     public List<Language>? TorrentLanguage { get; init; }
 

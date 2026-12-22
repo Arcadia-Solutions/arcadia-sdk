@@ -19,4 +19,8 @@ public sealed record Profile
 
     [JsonPropertyName("user_warnings")]
     public required List<UserWarning> UserWarnings { get; init; }
+
+    /// <summary>the confirmed ones, not set when the hit and runs are disabled</summary>
+    [JsonPropertyName("hit_and_runs")]
+    public long? HitAndRuns { get; init; }
 }

@@ -202,7 +202,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
-    public Task<SearchTorrents200Response> SearchTorrentsAsync(bool titleGroupIncludeEmptyGroups, long page, long pageSize, TorrentSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, string? titleGroupName = null, List<ContentType>? titleGroupContentType = null, List<TitleGroupCategory>? titleGroupCategory = null, string? titleGroupTags = null, string? editionGroupName = null, List<Source>? editionGroupSource = null, List<BookFormat>? editionGroupBookFormat = null, string? editionGroupIsbn13 = null, List<VideoResolution>? torrentVideoResolution = null, List<Language>? torrentLanguage = null, bool? torrentReported = null, bool? torrentStaffChecked = null, bool? torrentTrumpable = null, int? torrentCreatedById = null, int? torrentSnatchedById = null, string? torrentCreatedByUsername = null, string? torrentSnatchedByUsername = null, long? artistId = null, int? collageId = null, long? seriesId = null, long? userIdBookmarks = null, string? orderByPublicRatingDomain = null, CancellationToken cancellationToken = default) =>
+    public Task<SearchTorrents200Response> SearchTorrentsAsync(bool titleGroupIncludeEmptyGroups, long page, long pageSize, TorrentSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, string? titleGroupName = null, List<ContentType>? titleGroupContentType = null, List<TitleGroupCategory>? titleGroupCategory = null, string? titleGroupTags = null, string? editionGroupName = null, List<Source>? editionGroupSource = null, List<BookFormat>? editionGroupBookFormat = null, string? editionGroupIsbn13 = null, List<VideoResolution>? torrentVideoResolution = null, List<Language>? torrentLanguage = null, bool? torrentReported = null, bool? torrentStaffChecked = null, bool? torrentTrumpable = null, int? torrentCreatedById = null, int? torrentSnatchedById = null, string? torrentCreatedByUsername = null, string? torrentSnatchedByUsername = null, int? torrentHitAndRunById = null, long? artistId = null, int? collageId = null, long? seriesId = null, long? userIdBookmarks = null, string? orderByPublicRatingDomain = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<SearchTorrents200Response>(new("GET", "/api/search/torrents/lite")
         {
             Query =
@@ -229,6 +229,7 @@ public sealed partial class ArcadiaClient
                 ("torrent_snatched_by_id", torrentSnatchedById),
                 ("torrent_created_by_username", torrentCreatedByUsername),
                 ("torrent_snatched_by_username", torrentSnatchedByUsername),
+                ("torrent_hit_and_run_by_id", torrentHitAndRunById),
                 ("artist_id", artistId),
                 ("collage_id", collageId),
                 ("series_id", seriesId),
