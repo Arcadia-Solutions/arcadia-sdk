@@ -2,6 +2,9 @@ namespace Arcadia.ApiClient;
 
 public sealed record SearchUsersQuery
 {
+    [JsonPropertyName("hide_banned")]
+    public required bool HideBanned { get; init; }
+
     [JsonPropertyName("order_by")]
     public required UserSearchOrderBy OrderBy { get; init; }
 

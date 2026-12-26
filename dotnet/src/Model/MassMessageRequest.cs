@@ -3,6 +3,9 @@ namespace Arcadia.ApiClient;
 /// <summary>A private message to send to every user matching the search filter.</summary>
 public sealed record MassMessageRequest
 {
+    [JsonPropertyName("hide_banned")]
+    public required bool HideBanned { get; init; }
+
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 

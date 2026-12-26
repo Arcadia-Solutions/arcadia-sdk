@@ -7,4 +7,10 @@ public sealed partial class ArcadiaClient
         {
             Body = userCreatedGift,
         }, cancellationToken);
+
+    public Task<CreateMassGift201Response> CreateMassGiftAsync(MassGiftRequest massGiftRequest, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateMassGift201Response>(new("POST", "/api/gifts/mass")
+        {
+            Body = massGiftRequest,
+        }, cancellationToken);
 }

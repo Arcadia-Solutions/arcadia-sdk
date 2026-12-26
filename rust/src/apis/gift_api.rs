@@ -10,3 +10,12 @@ pub async fn create_gift(
         super::request(configuration, Method::POST, "/api/gifts").json(&user_created_gift);
     super::send_json(builder).await
 }
+
+pub async fn create_mass_gift(
+    configuration: &Configuration,
+    mass_gift_request: models::MassGiftRequest,
+) -> Result<models::CreateMassGift201Response, Error> {
+    let builder =
+        super::request(configuration, Method::POST, "/api/gifts/mass").json(&mass_gift_request);
+    super::send_json(builder).await
+}

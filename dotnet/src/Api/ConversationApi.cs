@@ -20,6 +20,12 @@ public sealed partial class ArcadiaClient
             Body = massMessageRequest,
         }, cancellationToken);
 
+    public Task DeleteConversationsAsync(DeleteConversationsForm deleteConversationsForm, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("DELETE", "/api/conversations")
+        {
+            Body = deleteConversationsForm,
+        }, cancellationToken);
+
     public Task<GetConversation200Response> GetConversationAsync(long id, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetConversation200Response>(new("GET", "/api/conversations")
         {
@@ -27,5 +33,11 @@ public sealed partial class ArcadiaClient
             [
                 ("id", id),
             ],
+        }, cancellationToken);
+
+    public Task UpdateConversationsReadStatusAsync(UpdateConversationsReadStatusForm updateConversationsReadStatusForm, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("PUT", "/api/conversations/read-status")
+        {
+            Body = updateConversationsReadStatusForm,
         }, cancellationToken);
 }

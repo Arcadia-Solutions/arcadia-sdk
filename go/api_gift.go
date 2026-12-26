@@ -13,3 +13,12 @@ func (c *Client) CreateGift(ctx context.Context, userCreatedGift UserCreatedGift
 		body:   userCreatedGift,
 	})
 }
+
+// CreateMassGift sends POST /api/gifts/mass
+func (c *Client) CreateMassGift(ctx context.Context, massGiftRequest MassGiftRequest) (*CreateMassGift201Response, error) {
+	return sendJSON[*CreateMassGift201Response](ctx, c, request{
+		method: http.MethodPost,
+		path:   "/api/gifts/mass",
+		body:   massGiftRequest,
+	})
+}

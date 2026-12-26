@@ -28,4 +28,10 @@ public sealed record ConversationHierarchy
 
     [JsonPropertyName("subject")]
     public required string Subject { get; init; }
+
+    [JsonPropertyName("receiver_deleted_at")]
+    public DateTimeOffset? ReceiverDeletedAt { get; init; }
+
+    [JsonPropertyName("sender_deleted_at")]
+    public DateTimeOffset? SenderDeletedAt { get; init; }
 }

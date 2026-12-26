@@ -445,8 +445,10 @@ export interface ConversationHierarchy {
     locked: boolean;
     messages: Array<ConversationMessageHierarchy>;
     receiver: UserLiteAvatar;
+    receiver_deleted_at?: string | null;
     receiver_last_seen_at: string;
     sender: UserLiteAvatar;
+    sender_deleted_at?: string | null;
     sender_last_seen_at: string;
     subject: string;
 }
@@ -570,6 +572,11 @@ export interface CreateMassConversation200Response {
     side_effects: Array<SideEffect>;
 }
 
+export interface CreateMassGift201Response {
+    data: MassGiftResult;
+    side_effects: Array<SideEffect>;
+}
+
 export interface CreateMasterGroup200Response {
     data: MasterGroup;
     side_effects: Array<SideEffect>;
@@ -690,6 +697,10 @@ export interface DeleteCollageEntriesQuery {
 
 export interface DeleteCollageQuery {
     collage_id: number;
+}
+
+export interface DeleteConversationsForm {
+    conversation_ids: Array<number>;
 }
 
 export interface DeleteEditionGroupQuery {
@@ -2131,15 +2142,34 @@ export interface MarkTorrentDeletionsAsReadForm {
     torrent_ids: Array<number>;
 }
 
-/** A private message to send to every user matching the search filter. */
-export interface MassMessageRequest {
-    message: string;
+/** A gift to send to every user matching the search filter. The amounts are what each of them
+receives. */
+export interface MassGiftRequest {
+    hide_banned: boolean;
     permissions?: Array<UserPermission> | null;
     permissions_match?: UserPermissionMatchMode | null;
     registered_after?: string | null;
     registered_before?: string | null;
-    subject: string;
     username?: string | null;
+    bonus_points: number;
+    freeleech_tokens: number;
+    message: string;
+}
+
+export interface MassGiftResult {
+    gifts_sent: number;
+}
+
+/** A private message to send to every user matching the search filter. */
+export interface MassMessageRequest {
+    hide_banned: boolean;
+    permissions?: Array<UserPermission> | null;
+    permissions_match?: UserPermissionMatchMode | null;
+    registered_after?: string | null;
+    registered_before?: string | null;
+    username?: string | null;
+    message: string;
+    subject: string;
 }
 
 export interface MassMessageResult {
@@ -3615,15 +3645,16 @@ export interface SearchUsersLite200Response {
 }
 
 export interface SearchUsersQuery {
-    order_by: UserSearchOrderBy;
-    order_by_direction: OrderByDirection;
-    page: number;
-    page_size: number;
+    hide_banned: boolean;
     permissions?: Array<UserPermission> | null;
     permissions_match?: UserPermissionMatchMode | null;
     registered_after?: string | null;
     registered_before?: string | null;
     username?: string | null;
+    order_by: UserSearchOrderBy;
+    order_by_direction: OrderByDirection;
+    page: number;
+    page_size: number;
 }
 
 export interface SearchWikiArticles200Response {
@@ -4665,6 +4696,11 @@ export interface UnauthorizedAccess {
 
 export type UnauthorizedAccessSortByColumn = 'created_at' | 'missing_permission' | 'username' | 'path';
 
+export interface UpdateConversationsReadStatusForm {
+    conversation_ids: Array<number>;
+    read: boolean;
+}
+
 export interface UpdateUploadedTorrentsAnonymity {
     /** `true` marks every torrent uploaded by the user as anonymous, `false` marks them all as
 not anonymous. */
@@ -5328,6 +5364,17 @@ export interface UserResetPassword {
     new_password: string;
     new_password_verify: string;
     token: string;
+}
+
+/** The criteria selecting users, shared by the user search and the actions applied to every user
+matching it. */
+export interface UserSearchFilter {
+    hide_banned: boolean;
+    permissions?: Array<UserPermission> | null;
+    permissions_match?: UserPermissionMatchMode | null;
+    registered_after?: string | null;
+    registered_before?: string | null;
+    username?: string | null;
 }
 
 export type UserSearchOrderBy = 'username' | 'created_at' | 'uploaded' | 'downloaded' | 'torrents' | 'title_groups' | 'title_group_comments' | 'forum_posts' | 'forum_threads' | 'bonus_points' | 'seeding' | 'last_seen' | 'title_group_tags_applied' | 'class';

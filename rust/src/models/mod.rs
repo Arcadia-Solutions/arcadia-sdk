@@ -450,6 +450,10 @@ pub use self::create_invitation_200_response::CreateInvitation200Response;
 pub mod create_mass_conversation_200_response;
 #[cfg(feature = "conversation")]
 pub use self::create_mass_conversation_200_response::CreateMassConversation200Response;
+#[cfg(feature = "gift")]
+pub mod create_mass_gift_201_response;
+#[cfg(feature = "gift")]
+pub use self::create_mass_gift_201_response::CreateMassGift201Response;
 #[cfg(feature = "master-group")]
 pub mod create_master_group_200_response;
 #[cfg(feature = "master-group")]
@@ -542,6 +546,10 @@ pub use self::delete_collage_entries_query::DeleteCollageEntriesQuery;
 pub mod delete_collage_query;
 #[cfg(feature = "full")]
 pub use self::delete_collage_query::DeleteCollageQuery;
+#[cfg(feature = "conversation")]
+pub mod delete_conversations_form;
+#[cfg(feature = "conversation")]
+pub use self::delete_conversations_form::DeleteConversationsForm;
 #[cfg(feature = "full")]
 pub mod delete_edition_group_query;
 #[cfg(feature = "full")]
@@ -1674,6 +1682,14 @@ pub use self::login_response::LoginResponse;
 pub mod mark_torrent_deletions_as_read_form;
 #[cfg(feature = "notification")]
 pub use self::mark_torrent_deletions_as_read_form::MarkTorrentDeletionsAsReadForm;
+#[cfg(feature = "gift")]
+pub mod mass_gift_request;
+#[cfg(feature = "gift")]
+pub use self::mass_gift_request::MassGiftRequest;
+#[cfg(feature = "gift")]
+pub mod mass_gift_result;
+#[cfg(feature = "gift")]
+pub use self::mass_gift_result::MassGiftResult;
 #[cfg(feature = "conversation")]
 pub mod mass_message_request;
 #[cfg(feature = "conversation")]
@@ -3314,6 +3330,10 @@ pub use self::unauthorized_access::UnauthorizedAccess;
 pub mod unauthorized_access_sort_by_column;
 #[cfg(feature = "unauthorized-access")]
 pub use self::unauthorized_access_sort_by_column::UnauthorizedAccessSortByColumn;
+#[cfg(feature = "conversation")]
+pub mod update_conversations_read_status_form;
+#[cfg(feature = "conversation")]
+pub use self::update_conversations_read_status_form::UpdateConversationsReadStatusForm;
 #[cfg(feature = "user")]
 pub mod update_uploaded_torrents_anonymity;
 #[cfg(feature = "user")]
@@ -3688,6 +3708,7 @@ pub mod user_lite_avatar;
 pub use self::user_lite_avatar::UserLiteAvatar;
 #[cfg(any(
     feature = "conversation",
+    feature = "gift",
     feature = "search",
     feature = "unauthorized-access",
     feature = "user",
@@ -3696,15 +3717,16 @@ pub use self::user_lite_avatar::UserLiteAvatar;
 pub mod user_permission;
 #[cfg(any(
     feature = "conversation",
+    feature = "gift",
     feature = "search",
     feature = "unauthorized-access",
     feature = "user",
     feature = "user-class"
 ))]
 pub use self::user_permission::UserPermission;
-#[cfg(any(feature = "conversation", feature = "search"))]
+#[cfg(any(feature = "conversation", feature = "gift", feature = "search"))]
 pub mod user_permission_match_mode;
-#[cfg(any(feature = "conversation", feature = "search"))]
+#[cfg(any(feature = "conversation", feature = "gift", feature = "search"))]
 pub use self::user_permission_match_mode::UserPermissionMatchMode;
 #[cfg(feature = "user")]
 pub mod user_registration_ip;
@@ -3714,6 +3736,10 @@ pub use self::user_registration_ip::UserRegistrationIp;
 pub mod user_reset_password;
 #[cfg(feature = "auth")]
 pub use self::user_reset_password::UserResetPassword;
+#[cfg(feature = "full")]
+pub mod user_search_filter;
+#[cfg(feature = "full")]
+pub use self::user_search_filter::UserSearchFilter;
 #[cfg(feature = "search")]
 pub mod user_search_order_by;
 #[cfg(feature = "search")]

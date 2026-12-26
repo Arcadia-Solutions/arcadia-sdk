@@ -32,6 +32,15 @@ func (c *Client) CreateMassConversation(ctx context.Context, massMessageRequest 
 	})
 }
 
+// DeleteConversations sends DELETE /api/conversations
+func (c *Client) DeleteConversations(ctx context.Context, deleteConversationsForm DeleteConversationsForm) error {
+	return c.sendNoContent(ctx, request{
+		method: http.MethodDelete,
+		path:   "/api/conversations",
+		body:   deleteConversationsForm,
+	})
+}
+
 // GetConversationParams holds the query parameters of GetConversation
 type GetConversationParams struct {
 	Id int64
@@ -45,5 +54,14 @@ func (c *Client) GetConversation(ctx context.Context, params GetConversationPara
 		query: []param{
 			{"id", params.Id},
 		},
+	})
+}
+
+// UpdateConversationsReadStatus sends PUT /api/conversations/read-status
+func (c *Client) UpdateConversationsReadStatus(ctx context.Context, updateConversationsReadStatusForm UpdateConversationsReadStatusForm) error {
+	return c.sendNoContent(ctx, request{
+		method: http.MethodPut,
+		path:   "/api/conversations/read-status",
+		body:   updateConversationsReadStatusForm,
 	})
 }

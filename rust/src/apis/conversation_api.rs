@@ -29,6 +29,15 @@ pub async fn create_mass_conversation(
     super::send_json(builder).await
 }
 
+pub async fn delete_conversations(
+    configuration: &Configuration,
+    delete_conversations_form: models::DeleteConversationsForm,
+) -> Result<(), Error> {
+    let builder = super::request(configuration, Method::DELETE, "/api/conversations")
+        .json(&delete_conversations_form);
+    super::send(builder).await.map(drop)
+}
+
 pub async fn get_conversation(
     configuration: &Configuration,
     id: i64,
@@ -36,4 +45,13 @@ pub async fn get_conversation(
     let builder =
         super::request(configuration, Method::GET, "/api/conversations").query(&[("id", id)]);
     super::send_json(builder).await
+}
+
+pub async fn update_conversations_read_status(
+    configuration: &Configuration,
+    update_conversations_read_status_form: models::UpdateConversationsReadStatusForm,
+) -> Result<(), Error> {
+    let builder = super::request(configuration, Method::PUT, "/api/conversations/read-status")
+        .json(&update_conversations_read_status_form);
+    super::send(builder).await.map(drop)
 }
