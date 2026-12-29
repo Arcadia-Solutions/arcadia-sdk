@@ -1,8 +1,8 @@
 import { BaseAPI } from '../runtime.js';
-import type { CreateInvitation200Response, InvitationSearchOrderByColumn, OrderByDirection, SearchSentInvitations200Response, SentInvitation } from '../models/index.js';
+import type { CreateInvitation201Response, InvitationSearchOrderByColumn, OrderByDirection, SearchSentInvitations200Response, SentInvitation } from '../models/index.js';
 
 export class InvitationApi extends BaseAPI {
-    async createInvitation(params: { body: SentInvitation; }, init?: RequestInit): Promise<CreateInvitation200Response> {
+    async createInvitation(params: { body: SentInvitation; }, init?: RequestInit): Promise<CreateInvitation201Response> {
         const response = await this.send('POST', '/api/invitations', { body: params.body, }, init);
         return response.json();
     }

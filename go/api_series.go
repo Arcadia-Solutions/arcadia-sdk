@@ -6,8 +6,8 @@ import (
 )
 
 // AddTitleGroupToSeries sends POST /api/series/title-group
-func (c *Client) AddTitleGroupToSeries(ctx context.Context, addTitleGroupToSeriesRequest AddTitleGroupToSeriesRequest) (*AddTitleGroupToSeries200Response, error) {
-	return sendJSON[*AddTitleGroupToSeries200Response](ctx, c, request{
+func (c *Client) AddTitleGroupToSeries(ctx context.Context, addTitleGroupToSeriesRequest AddTitleGroupToSeriesRequest) error {
+	return c.sendNoContent(ctx, request{
 		method: http.MethodPost,
 		path:   "/api/series/title-group",
 		body:   addTitleGroupToSeriesRequest,

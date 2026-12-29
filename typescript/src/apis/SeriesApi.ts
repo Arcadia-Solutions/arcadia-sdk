@@ -1,10 +1,9 @@
 import { BaseAPI } from '../runtime.js';
-import type { AddTitleGroupToSeries200Response, AddTitleGroupToSeriesRequest, EditSeries200Response, EditedSeries, GetSeries200Response, RemoveTitleGroupFromSeriesRequest, UserCreatedSeries } from '../models/index.js';
+import type { AddTitleGroupToSeriesRequest, EditSeries200Response, EditedSeries, GetSeries200Response, RemoveTitleGroupFromSeriesRequest, UserCreatedSeries } from '../models/index.js';
 
 export class SeriesApi extends BaseAPI {
-    async addTitleGroupToSeries(params: { body: AddTitleGroupToSeriesRequest; }, init?: RequestInit): Promise<AddTitleGroupToSeries200Response> {
-        const response = await this.send('POST', '/api/series/title-group', { body: params.body, }, init);
-        return response.json();
+    async addTitleGroupToSeries(params: { body: AddTitleGroupToSeriesRequest; }, init?: RequestInit): Promise<void> {
+        await this.send('POST', '/api/series/title-group', { body: params.body, }, init);
     }
     async createSeries(params: { body: UserCreatedSeries; }, init?: RequestInit): Promise<EditSeries200Response> {
         const response = await this.send('POST', '/api/series', { body: params.body, }, init);

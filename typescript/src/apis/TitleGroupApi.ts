@@ -1,12 +1,12 @@
 import { BaseAPI } from '../runtime.js';
-import type { AddTitleGroupToSeries200Response, CreateTitleGroupComment200Response, CreateTitleGroupRating201Response, EditedTitleGroup, EditedTitleGroupComment, EditedTitleGroupRating, GetTitleGroup200Response, RefetchTitleGroupPublicRatings200Response, RefetchTitleGroupPublicRatingsRequest, SearchTitleGroupInfo200Response, SimilarTitleGroupsLink, UserCreatedTitleGroup, UserCreatedTitleGroupComment, UserCreatedTitleGroupRating } from '../models/index.js';
+import type { CreateTitleGroupComment201Response, CreateTitleGroupRating201Response, EditTitleGroup200Response, EditedTitleGroup, EditedTitleGroupComment, EditedTitleGroupRating, GetTitleGroup200Response, RefetchTitleGroupPublicRatings200Response, RefetchTitleGroupPublicRatingsRequest, SearchTitleGroupInfo200Response, SimilarTitleGroupsLink, UserCreatedTitleGroup, UserCreatedTitleGroupComment, UserCreatedTitleGroupRating } from '../models/index.js';
 
 export class TitleGroupApi extends BaseAPI {
-    async createTitleGroup(params: { body: UserCreatedTitleGroup; }, init?: RequestInit): Promise<AddTitleGroupToSeries200Response> {
+    async createTitleGroup(params: { body: UserCreatedTitleGroup; }, init?: RequestInit): Promise<EditTitleGroup200Response> {
         const response = await this.send('POST', '/api/title-groups', { body: params.body, }, init);
         return response.json();
     }
-    async createTitleGroupComment(params: { body: UserCreatedTitleGroupComment; }, init?: RequestInit): Promise<CreateTitleGroupComment200Response> {
+    async createTitleGroupComment(params: { body: UserCreatedTitleGroupComment; }, init?: RequestInit): Promise<CreateTitleGroupComment201Response> {
         const response = await this.send('POST', '/api/title-groups/comments', { body: params.body, }, init);
         return response.json();
     }
@@ -23,11 +23,11 @@ export class TitleGroupApi extends BaseAPI {
     async deleteTitleGroupRating(params: { id: number; }, init?: RequestInit): Promise<void> {
         await this.send('DELETE', '/api/title-groups/ratings/{id}', { path: { id: params.id }, }, init);
     }
-    async editTitleGroup(params: { body: EditedTitleGroup; }, init?: RequestInit): Promise<AddTitleGroupToSeries200Response> {
+    async editTitleGroup(params: { body: EditedTitleGroup; }, init?: RequestInit): Promise<EditTitleGroup200Response> {
         const response = await this.send('PUT', '/api/title-groups', { body: params.body, }, init);
         return response.json();
     }
-    async editTitleGroupComment(params: { id: number; body: EditedTitleGroupComment; }, init?: RequestInit): Promise<CreateTitleGroupComment200Response> {
+    async editTitleGroupComment(params: { id: number; body: EditedTitleGroupComment; }, init?: RequestInit): Promise<CreateTitleGroupComment201Response> {
         const response = await this.send('PUT', '/api/title-groups/comments/{id}', { path: { id: params.id }, body: params.body, }, init);
         return response.json();
     }

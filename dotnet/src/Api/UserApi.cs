@@ -234,8 +234,8 @@ public sealed partial class ArcadiaClient
             Body = userSettings,
         }, cancellationToken);
 
-    public Task<WarnUser200Response> WarnUserAsync(UserCreatedUserWarning userCreatedUserWarning, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<WarnUser200Response>(new("POST", "/api/users/warn")
+    public Task<WarnUser201Response> WarnUserAsync(UserCreatedUserWarning userCreatedUserWarning, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<WarnUser201Response>(new("POST", "/api/users/warn")
         {
             Body = userCreatedUserWarning,
         }, cancellationToken);

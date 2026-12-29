@@ -6,8 +6,8 @@ import (
 )
 
 // CreateTorrentRequest sends POST /api/torrent-requests
-func (c *Client) CreateTorrentRequest(ctx context.Context, userCreatedTorrentRequest UserCreatedTorrentRequest) (*CreateTorrentRequest200Response, error) {
-	return sendJSON[*CreateTorrentRequest200Response](ctx, c, request{
+func (c *Client) CreateTorrentRequest(ctx context.Context, userCreatedTorrentRequest UserCreatedTorrentRequest) (*CreateTorrentRequest201Response, error) {
+	return sendJSON[*CreateTorrentRequest201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/torrent-requests",
 		body:   userCreatedTorrentRequest,
@@ -24,8 +24,8 @@ func (c *Client) CreateTorrentRequestComment(ctx context.Context, userCreatedTor
 }
 
 // CreateTorrentRequestVote sends POST /api/torrent-requests/vote
-func (c *Client) CreateTorrentRequestVote(ctx context.Context, userCreatedTorrentRequestVote UserCreatedTorrentRequestVote) (*CreateTorrentRequestVote200Response, error) {
-	return sendJSON[*CreateTorrentRequestVote200Response](ctx, c, request{
+func (c *Client) CreateTorrentRequestVote(ctx context.Context, userCreatedTorrentRequestVote UserCreatedTorrentRequestVote) (*CreateTorrentRequestVote201Response, error) {
+	return sendJSON[*CreateTorrentRequestVote201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/torrent-requests/vote",
 		body:   userCreatedTorrentRequestVote,

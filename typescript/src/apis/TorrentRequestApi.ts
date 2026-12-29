@@ -1,8 +1,8 @@
 import { BaseAPI } from '../runtime.js';
-import type { CreateTorrentRequest200Response, CreateTorrentRequestComment201Response, CreateTorrentRequestVote200Response, FillTorrentRequest200Response, GetTorrentRequest200Response, TorrentRequestFill, TorrentRequestToDelete, TorrentRequestUnfill, UserCreatedTorrentRequest, UserCreatedTorrentRequestComment, UserCreatedTorrentRequestVote } from '../models/index.js';
+import type { CreateTorrentRequest201Response, CreateTorrentRequestComment201Response, CreateTorrentRequestVote201Response, FillTorrentRequest200Response, GetTorrentRequest200Response, TorrentRequestFill, TorrentRequestToDelete, TorrentRequestUnfill, UserCreatedTorrentRequest, UserCreatedTorrentRequestComment, UserCreatedTorrentRequestVote } from '../models/index.js';
 
 export class TorrentRequestApi extends BaseAPI {
-    async createTorrentRequest(params: { body: UserCreatedTorrentRequest; }, init?: RequestInit): Promise<CreateTorrentRequest200Response> {
+    async createTorrentRequest(params: { body: UserCreatedTorrentRequest; }, init?: RequestInit): Promise<CreateTorrentRequest201Response> {
         const response = await this.send('POST', '/api/torrent-requests', { body: params.body, }, init);
         return response.json();
     }
@@ -10,7 +10,7 @@ export class TorrentRequestApi extends BaseAPI {
         const response = await this.send('POST', '/api/torrent-requests/comment', { body: params.body, }, init);
         return response.json();
     }
-    async createTorrentRequestVote(params: { body: UserCreatedTorrentRequestVote; }, init?: RequestInit): Promise<CreateTorrentRequestVote200Response> {
+    async createTorrentRequestVote(params: { body: UserCreatedTorrentRequestVote; }, init?: RequestInit): Promise<CreateTorrentRequestVote201Response> {
         const response = await this.send('POST', '/api/torrent-requests/vote', { body: params.body, }, init);
         return response.json();
     }

@@ -2,8 +2,8 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<CreateTorrentRequest200Response> CreateTorrentRequestAsync(UserCreatedTorrentRequest userCreatedTorrentRequest, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateTorrentRequest200Response>(new("POST", "/api/torrent-requests")
+    public Task<CreateTorrentRequest201Response> CreateTorrentRequestAsync(UserCreatedTorrentRequest userCreatedTorrentRequest, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateTorrentRequest201Response>(new("POST", "/api/torrent-requests")
         {
             Body = userCreatedTorrentRequest,
         }, cancellationToken);
@@ -14,8 +14,8 @@ public sealed partial class ArcadiaClient
             Body = userCreatedTorrentRequestComment,
         }, cancellationToken);
 
-    public Task<CreateTorrentRequestVote200Response> CreateTorrentRequestVoteAsync(UserCreatedTorrentRequestVote userCreatedTorrentRequestVote, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateTorrentRequestVote200Response>(new("POST", "/api/torrent-requests/vote")
+    public Task<CreateTorrentRequestVote201Response> CreateTorrentRequestVoteAsync(UserCreatedTorrentRequestVote userCreatedTorrentRequestVote, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateTorrentRequestVote201Response>(new("POST", "/api/torrent-requests/vote")
         {
             Body = userCreatedTorrentRequestVote,
         }, cancellationToken);

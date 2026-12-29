@@ -2,8 +2,8 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<CreateInvitation200Response> CreateInvitationAsync(SentInvitation sentInvitation, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateInvitation200Response>(new("POST", "/api/invitations")
+    public Task<CreateInvitation201Response> CreateInvitationAsync(SentInvitation sentInvitation, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateInvitation201Response>(new("POST", "/api/invitations")
         {
             Body = sentInvitation,
         }, cancellationToken);

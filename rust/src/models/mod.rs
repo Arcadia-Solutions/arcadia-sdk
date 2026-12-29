@@ -1,7 +1,3 @@
-#[cfg(any(feature = "series", feature = "title-group"))]
-pub mod add_title_group_to_series_200_response;
-#[cfg(any(feature = "series", feature = "title-group"))]
-pub use self::add_title_group_to_series_200_response::AddTitleGroupToSeries200Response;
 #[cfg(feature = "series")]
 pub mod add_title_group_to_series_request;
 #[cfg(feature = "series")]
@@ -345,7 +341,6 @@ pub use self::content_reaction::ContentReaction;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -360,7 +355,6 @@ pub mod content_type;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -411,21 +405,21 @@ pub mod create_api_key_201_response;
 #[cfg(feature = "user")]
 pub use self::create_api_key_201_response::CreateApiKey201Response;
 #[cfg(feature = "affiliated-artist")]
-pub mod create_artist_affiliation_200_response;
+pub mod create_artist_affiliation_201_response;
 #[cfg(feature = "affiliated-artist")]
-pub use self::create_artist_affiliation_200_response::CreateArtistAffiliation200Response;
+pub use self::create_artist_affiliation_201_response::CreateArtistAffiliation201Response;
 #[cfg(feature = "artist")]
 pub mod create_artists_201_response;
 #[cfg(feature = "artist")]
 pub use self::create_artists_201_response::CreateArtists201Response;
 #[cfg(feature = "conversation")]
-pub mod create_conversation_200_response;
+pub mod create_conversation_201_response;
 #[cfg(feature = "conversation")]
-pub use self::create_conversation_200_response::CreateConversation200Response;
+pub use self::create_conversation_201_response::CreateConversation201Response;
 #[cfg(feature = "conversation")]
-pub mod create_conversation_message_200_response;
+pub mod create_conversation_message_201_response;
 #[cfg(feature = "conversation")]
-pub use self::create_conversation_message_200_response::CreateConversationMessage200Response;
+pub use self::create_conversation_message_201_response::CreateConversationMessage201Response;
 #[cfg(feature = "forum")]
 pub mod create_forum_poll_201_response;
 #[cfg(feature = "forum")]
@@ -435,17 +429,17 @@ pub mod create_forum_poll_vote_201_response;
 #[cfg(feature = "forum")]
 pub use self::create_forum_poll_vote_201_response::CreateForumPollVote201Response;
 #[cfg(feature = "forum")]
-pub mod create_forum_thread_200_response;
+pub mod create_forum_thread_201_response;
 #[cfg(feature = "forum")]
-pub use self::create_forum_thread_200_response::CreateForumThread200Response;
+pub use self::create_forum_thread_201_response::CreateForumThread201Response;
 #[cfg(feature = "gift")]
-pub mod create_gift_200_response;
+pub mod create_gift_201_response;
 #[cfg(feature = "gift")]
-pub use self::create_gift_200_response::CreateGift200Response;
+pub use self::create_gift_201_response::CreateGift201Response;
 #[cfg(feature = "invitation")]
-pub mod create_invitation_200_response;
+pub mod create_invitation_201_response;
 #[cfg(feature = "invitation")]
-pub use self::create_invitation_200_response::CreateInvitation200Response;
+pub use self::create_invitation_201_response::CreateInvitation201Response;
 #[cfg(feature = "conversation")]
 pub mod create_mass_conversation_200_response;
 #[cfg(feature = "conversation")]
@@ -455,9 +449,9 @@ pub mod create_mass_gift_201_response;
 #[cfg(feature = "gift")]
 pub use self::create_mass_gift_201_response::CreateMassGift201Response;
 #[cfg(feature = "master-group")]
-pub mod create_master_group_200_response;
+pub mod create_master_group_201_response;
 #[cfg(feature = "master-group")]
-pub use self::create_master_group_200_response::CreateMasterGroup200Response;
+pub use self::create_master_group_201_response::CreateMasterGroup201Response;
 #[cfg(feature = "user")]
 pub mod create_password_reset_token_201_response;
 #[cfg(feature = "user")]
@@ -483,9 +477,9 @@ pub mod create_staff_pm_message_201_response;
 #[cfg(feature = "staff-pm")]
 pub use self::create_staff_pm_message_201_response::CreateStaffPmMessage201Response;
 #[cfg(feature = "title-group")]
-pub mod create_title_group_comment_200_response;
+pub mod create_title_group_comment_201_response;
 #[cfg(feature = "title-group")]
-pub use self::create_title_group_comment_200_response::CreateTitleGroupComment200Response;
+pub use self::create_title_group_comment_201_response::CreateTitleGroupComment201Response;
 #[cfg(feature = "title-group")]
 pub mod create_title_group_rating_201_response;
 #[cfg(feature = "title-group")]
@@ -495,17 +489,17 @@ pub mod create_torrent_report_200_response;
 #[cfg(feature = "torrent")]
 pub use self::create_torrent_report_200_response::CreateTorrentReport200Response;
 #[cfg(feature = "torrent-request")]
-pub mod create_torrent_request_200_response;
+pub mod create_torrent_request_201_response;
 #[cfg(feature = "torrent-request")]
-pub use self::create_torrent_request_200_response::CreateTorrentRequest200Response;
+pub use self::create_torrent_request_201_response::CreateTorrentRequest201Response;
 #[cfg(feature = "torrent-request")]
 pub mod create_torrent_request_comment_201_response;
 #[cfg(feature = "torrent-request")]
 pub use self::create_torrent_request_comment_201_response::CreateTorrentRequestComment201Response;
 #[cfg(feature = "torrent-request")]
-pub mod create_torrent_request_vote_200_response;
+pub mod create_torrent_request_vote_201_response;
 #[cfg(feature = "torrent-request")]
-pub use self::create_torrent_request_vote_200_response::CreateTorrentRequestVote200Response;
+pub use self::create_torrent_request_vote_201_response::CreateTorrentRequestVote201Response;
 #[cfg(feature = "user")]
 pub mod create_two_factor_authentication_secret_200_response;
 #[cfg(feature = "user")]
@@ -682,6 +676,10 @@ pub use self::edit_series_200_response::EditSeries200Response;
 pub mod edit_site_highlight;
 #[cfg(feature = "site-highlights")]
 pub use self::edit_site_highlight::EditSiteHighlight;
+#[cfg(feature = "title-group")]
+pub mod edit_title_group_200_response;
+#[cfg(feature = "title-group")]
+pub use self::edit_title_group_200_response::EditTitleGroup200Response;
 #[cfg(feature = "title-group-tag")]
 pub mod edit_title_group_tag_200_response;
 #[cfg(feature = "title-group-tag")]
@@ -1591,7 +1589,6 @@ pub use self::irc_auth_response::IrcAuthResponse;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -1606,7 +1603,6 @@ pub mod language;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2119,7 +2115,6 @@ pub use self::pin_forum_thread::PinForumThread;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2132,7 +2127,6 @@ pub mod platform;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2164,7 +2158,6 @@ pub use self::public_profile::PublicProfile;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2176,7 +2169,6 @@ pub mod public_rating;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2221,9 +2213,9 @@ pub mod register;
 #[cfg(feature = "auth")]
 pub use self::register::Register;
 #[cfg(feature = "auth")]
-pub mod register_200_response;
+pub mod register_201_response;
 #[cfg(feature = "auth")]
-pub use self::register_200_response::Register200Response;
+pub use self::register_201_response::Register201Response;
 #[cfg(feature = "auth")]
 pub mod registered_user;
 #[cfg(feature = "auth")]
@@ -2738,17 +2730,9 @@ pub use self::stats_interval::StatsInterval;
 pub mod subscription_order_by_column;
 #[cfg(feature = "subscription")]
 pub use self::subscription_order_by_column::SubscriptionOrderByColumn;
-#[cfg(any(
-    feature = "series",
-    feature = "title-group",
-    feature = "torrent-request"
-))]
+#[cfg(any(feature = "title-group", feature = "torrent-request"))]
 pub mod title_group;
-#[cfg(any(
-    feature = "series",
-    feature = "title-group",
-    feature = "torrent-request"
-))]
+#[cfg(any(feature = "title-group", feature = "torrent-request"))]
 pub use self::title_group::TitleGroup;
 #[cfg(feature = "title-group")]
 pub mod title_group_and_associated_data;
@@ -2775,7 +2759,6 @@ pub use self::title_group_bookmark::TitleGroupBookmark;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -2789,7 +2772,6 @@ pub mod title_group_category;
     feature = "home",
     feature = "maintenance-tools",
     feature = "search",
-    feature = "series",
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
@@ -3835,9 +3817,9 @@ pub mod video_resolution;
 ))]
 pub use self::video_resolution::VideoResolution;
 #[cfg(feature = "user")]
-pub mod warn_user_200_response;
+pub mod warn_user_201_response;
 #[cfg(feature = "user")]
-pub use self::warn_user_200_response::WarnUser200Response;
+pub use self::warn_user_201_response::WarnUser201Response;
 #[cfg(feature = "wiki")]
 pub mod wiki_article;
 #[cfg(feature = "wiki")]

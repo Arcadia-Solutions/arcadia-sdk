@@ -1,8 +1,8 @@
 import { BaseAPI } from '../runtime.js';
-import type { CreateArtistAffiliation200Response, RemoveAffiliatedArtistsForm, UserCreatedAffiliatedArtist } from '../models/index.js';
+import type { CreateArtistAffiliation201Response, RemoveAffiliatedArtistsForm, UserCreatedAffiliatedArtist } from '../models/index.js';
 
 export class AffiliatedArtistApi extends BaseAPI {
-    async createArtistAffiliation(params: { body: Array<UserCreatedAffiliatedArtist>; }, init?: RequestInit): Promise<CreateArtistAffiliation200Response> {
+    async createArtistAffiliation(params: { body: Array<UserCreatedAffiliatedArtist>; }, init?: RequestInit): Promise<CreateArtistAffiliation201Response> {
         const response = await this.send('POST', '/api/affiliated-artists', { body: params.body, }, init);
         return response.json();
     }

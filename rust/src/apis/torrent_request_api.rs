@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_torrent_request(
     configuration: &Configuration,
     user_created_torrent_request: models::UserCreatedTorrentRequest,
-) -> Result<models::CreateTorrentRequest200Response, Error> {
+) -> Result<models::CreateTorrentRequest201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/torrent-requests")
         .json(&user_created_torrent_request);
     super::send_json(builder).await
@@ -23,7 +23,7 @@ pub async fn create_torrent_request_comment(
 pub async fn create_torrent_request_vote(
     configuration: &Configuration,
     user_created_torrent_request_vote: models::UserCreatedTorrentRequestVote,
-) -> Result<models::CreateTorrentRequestVote200Response, Error> {
+) -> Result<models::CreateTorrentRequestVote201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/torrent-requests/vote")
         .json(&user_created_torrent_request_vote);
     super::send_json(builder).await

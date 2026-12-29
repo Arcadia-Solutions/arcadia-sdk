@@ -36,7 +36,7 @@ pub async fn refresh_token(
 pub async fn register(
     configuration: &Configuration,
     register: models::Register,
-) -> Result<models::Register200Response, Error> {
+) -> Result<models::Register201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/auth/register").json(&register);
     super::send_json(builder).await
 }

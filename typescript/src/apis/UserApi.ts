@@ -1,5 +1,5 @@
 import { BaseAPI } from '../runtime.js';
-import type { BonusPointsLogOrderByColumn, CheckUserRegistrationIp200Response, CreateAPIKey201Response, CreatePasswordResetToken201Response, CreateTwoFactorAuthenticationSecret200Response, CreateUserStaffNote201Response, DisableTwoFactorAuthentication, EditedUser, EditedUserStaffNote, EnableTwoFactorAuthentication, EnableTwoFactorAuthentication200Response, GetAPIKeys200Response, GetMe200Response, GetTorrentActivitiesOverview200Response, GetUser200Response, GetUserPermissions200Response, GetUserRegistrationIp200Response, GetUserSettings200Response, GetUserStaffNotes200Response, GetUserTorrentActivities200Response, IpCheck, Login200Response, OrderByDirection, ResetIRCPassword200Response, ResetPasskey200Response, SearchBonusPointsLogs200Response, SeedersPerTorrent, TorrentActivityOrderByColumn, UpdateUploadedTorrentsAnonymity, UpdateUserCustomTitle, UpdatedUserPermissions, UserChangedPassword, UserClassChange, UserClassLockStatus, UserCreatedAPIKey, UserCreatedStaffNote, UserCreatedUserWarning, UserSettings, UserTorrentsArchiveKind, WarnUser200Response } from '../models/index.js';
+import type { BonusPointsLogOrderByColumn, CheckUserRegistrationIp200Response, CreateAPIKey201Response, CreatePasswordResetToken201Response, CreateTwoFactorAuthenticationSecret200Response, CreateUserStaffNote201Response, DisableTwoFactorAuthentication, EditedUser, EditedUserStaffNote, EnableTwoFactorAuthentication, EnableTwoFactorAuthentication200Response, GetAPIKeys200Response, GetMe200Response, GetTorrentActivitiesOverview200Response, GetUser200Response, GetUserPermissions200Response, GetUserRegistrationIp200Response, GetUserSettings200Response, GetUserStaffNotes200Response, GetUserTorrentActivities200Response, IpCheck, Login200Response, OrderByDirection, ResetIRCPassword200Response, ResetPasskey200Response, SearchBonusPointsLogs200Response, SeedersPerTorrent, TorrentActivityOrderByColumn, UpdateUploadedTorrentsAnonymity, UpdateUserCustomTitle, UpdatedUserPermissions, UserChangedPassword, UserClassChange, UserClassLockStatus, UserCreatedAPIKey, UserCreatedStaffNote, UserCreatedUserWarning, UserSettings, UserTorrentsArchiveKind, WarnUser201Response } from '../models/index.js';
 
 export class UserApi extends BaseAPI {
     async changeUserClass(params: { id: number; body: UserClassChange; }, init?: RequestInit): Promise<void> {
@@ -130,7 +130,7 @@ export class UserApi extends BaseAPI {
     async updateUserSettings(params: { body: UserSettings; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/users/settings', { body: params.body, }, init);
     }
-    async warnUser(params: { body: UserCreatedUserWarning; }, init?: RequestInit): Promise<WarnUser200Response> {
+    async warnUser(params: { body: UserCreatedUserWarning; }, init?: RequestInit): Promise<WarnUser201Response> {
         const response = await this.send('POST', '/api/users/warn', { body: params.body, }, init);
         return response.json();
     }

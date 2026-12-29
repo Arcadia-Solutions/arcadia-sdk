@@ -6,8 +6,8 @@ import (
 )
 
 // CreateInvitation sends POST /api/invitations
-func (c *Client) CreateInvitation(ctx context.Context, sentInvitation SentInvitation) (*CreateInvitation200Response, error) {
-	return sendJSON[*CreateInvitation200Response](ctx, c, request{
+func (c *Client) CreateInvitation(ctx context.Context, sentInvitation SentInvitation) (*CreateInvitation201Response, error) {
+	return sendJSON[*CreateInvitation201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/invitations",
 		body:   sentInvitation,

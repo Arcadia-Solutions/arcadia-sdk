@@ -72,7 +72,7 @@ pub async fn create_forum_sub_category(
 pub async fn create_forum_thread(
     configuration: &Configuration,
     user_created_forum_thread: models::UserCreatedForumThread,
-) -> Result<models::CreateForumThread200Response, Error> {
+) -> Result<models::CreateForumThread201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/forum/thread")
         .json(&user_created_forum_thread);
     super::send_json(builder).await

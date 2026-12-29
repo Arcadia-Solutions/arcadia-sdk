@@ -44,8 +44,8 @@ public sealed partial class ArcadiaClient
             Body = userCreatedForumSubCategory,
         }, cancellationToken);
 
-    public Task<CreateForumThread200Response> CreateForumThreadAsync(UserCreatedForumThread userCreatedForumThread, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateForumThread200Response>(new("POST", "/api/forum/thread")
+    public Task<CreateForumThread201Response> CreateForumThreadAsync(UserCreatedForumThread userCreatedForumThread, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateForumThread201Response>(new("POST", "/api/forum/thread")
         {
             Body = userCreatedForumThread,
         }, cancellationToken);

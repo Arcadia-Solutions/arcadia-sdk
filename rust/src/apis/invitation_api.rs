@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_invitation(
     configuration: &Configuration,
     sent_invitation: models::SentInvitation,
-) -> Result<models::CreateInvitation200Response, Error> {
+) -> Result<models::CreateInvitation201Response, Error> {
     let builder =
         super::request(configuration, Method::POST, "/api/invitations").json(&sent_invitation);
     super::send_json(builder).await

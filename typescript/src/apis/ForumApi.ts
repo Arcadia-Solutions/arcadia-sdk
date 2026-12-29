@@ -1,5 +1,5 @@
 import { BaseAPI } from '../runtime.js';
-import type { CreateForumPoll201Response, CreateForumPollVote201Response, CreateForumThread200Response, EditForumCategory200Response, EditForumPost200Response, EditForumSubCategory200Response, EditForumThread200Response, EditedForumCategory, EditedForumPost, EditedForumSubCategory, EditedForumThread, ForumSubCategoryAllowedPoster, ForumSubCategoryThreadsOrderByColumn, GetForum200Response, GetForumCategory200Response, GetForumPostReactionUsers200Response, GetForumSubCategoryAllowedPosters200Response, GetForumSubCategoryThreads200Response, GetForumThread200Response, GetForumThreadPosts200Response, OrderByDirection, PinForumThread, ReorderForumCategories, ReorderForumSubCategories, UserCreatedForumCategory, UserCreatedForumPoll, UserCreatedForumPollVote, UserCreatedForumPost, UserCreatedForumPostReaction, UserCreatedForumSubCategory, UserCreatedForumThread } from '../models/index.js';
+import type { CreateForumPoll201Response, CreateForumPollVote201Response, CreateForumThread201Response, EditForumCategory200Response, EditForumPost200Response, EditForumSubCategory200Response, EditForumThread200Response, EditedForumCategory, EditedForumPost, EditedForumSubCategory, EditedForumThread, ForumSubCategoryAllowedPoster, ForumSubCategoryThreadsOrderByColumn, GetForum200Response, GetForumCategory200Response, GetForumPostReactionUsers200Response, GetForumSubCategoryAllowedPosters200Response, GetForumSubCategoryThreads200Response, GetForumThread200Response, GetForumThreadPosts200Response, OrderByDirection, PinForumThread, ReorderForumCategories, ReorderForumSubCategories, UserCreatedForumCategory, UserCreatedForumPoll, UserCreatedForumPollVote, UserCreatedForumPost, UserCreatedForumPostReaction, UserCreatedForumSubCategory, UserCreatedForumThread } from '../models/index.js';
 
 export class ForumApi extends BaseAPI {
     async addForumSubCategoryAllowedPoster(params: { body: ForumSubCategoryAllowedPoster; }, init?: RequestInit): Promise<void> {
@@ -28,7 +28,7 @@ export class ForumApi extends BaseAPI {
         const response = await this.send('POST', '/api/forum/sub-category', { body: params.body, }, init);
         return response.json();
     }
-    async createForumThread(params: { body: UserCreatedForumThread; }, init?: RequestInit): Promise<CreateForumThread200Response> {
+    async createForumThread(params: { body: UserCreatedForumThread; }, init?: RequestInit): Promise<CreateForumThread201Response> {
         const response = await this.send('POST', '/api/forum/thread', { body: params.body, }, init);
         return response.json();
     }

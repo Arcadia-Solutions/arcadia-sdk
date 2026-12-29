@@ -394,8 +394,8 @@ func (c *Client) UpdateUserSettings(ctx context.Context, userSettings UserSettin
 }
 
 // WarnUser sends POST /api/users/warn
-func (c *Client) WarnUser(ctx context.Context, userCreatedUserWarning UserCreatedUserWarning) (*WarnUser200Response, error) {
-	return sendJSON[*WarnUser200Response](ctx, c, request{
+func (c *Client) WarnUser(ctx context.Context, userCreatedUserWarning UserCreatedUserWarning) (*WarnUser201Response, error) {
+	return sendJSON[*WarnUser201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/users/warn",
 		body:   userCreatedUserWarning,

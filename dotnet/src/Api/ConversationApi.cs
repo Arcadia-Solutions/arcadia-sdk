@@ -2,14 +2,14 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<CreateConversation200Response> CreateConversationAsync(UserCreatedConversation userCreatedConversation, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateConversation200Response>(new("POST", "/api/conversations")
+    public Task<CreateConversation201Response> CreateConversationAsync(UserCreatedConversation userCreatedConversation, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateConversation201Response>(new("POST", "/api/conversations")
         {
             Body = userCreatedConversation,
         }, cancellationToken);
 
-    public Task<CreateConversationMessage200Response> CreateConversationMessageAsync(UserCreatedConversationMessage userCreatedConversationMessage, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateConversationMessage200Response>(new("POST", "/api/conversations/messages")
+    public Task<CreateConversationMessage201Response> CreateConversationMessageAsync(UserCreatedConversationMessage userCreatedConversationMessage, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateConversationMessage201Response>(new("POST", "/api/conversations/messages")
         {
             Body = userCreatedConversationMessage,
         }, cancellationToken);

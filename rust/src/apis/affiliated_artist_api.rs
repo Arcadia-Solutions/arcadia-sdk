@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_artist_affiliation(
     configuration: &Configuration,
     user_created_affiliated_artist: Vec<models::UserCreatedAffiliatedArtist>,
-) -> Result<models::CreateArtistAffiliation200Response, Error> {
+) -> Result<models::CreateArtistAffiliation201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/affiliated-artists")
         .json(&user_created_affiliated_artist);
     super::send_json(builder).await

@@ -10,11 +10,6 @@ export interface APIKey {
 /** The groups of endpoints an API key can be allowed to reach. */
 export type APIKeyScope = 'user' | 'torrents' | 'requests' | 'forum' | 'wiki';
 
-export interface AddTitleGroupToSeries200Response {
-    data: TitleGroup;
-    side_effects: Array<SideEffect>;
-}
-
 export interface AddTitleGroupToSeriesRequest {
     series_id: number;
     title_group_id: number;
@@ -522,7 +517,7 @@ export interface CreateAdventCalendar200Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateArtistAffiliation200Response {
+export interface CreateArtistAffiliation201Response {
     data: Array<AffiliatedArtistHierarchy>;
     side_effects: Array<SideEffect>;
 }
@@ -532,12 +527,12 @@ export interface CreateArtists201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateConversation200Response {
+export interface CreateConversation201Response {
     data: Conversation;
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateConversationMessage200Response {
+export interface CreateConversationMessage201Response {
     data: ConversationMessage;
     side_effects: Array<SideEffect>;
 }
@@ -552,17 +547,17 @@ export interface CreateForumPollVote201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateForumThread200Response {
+export interface CreateForumThread201Response {
     data: ForumThread;
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateGift200Response {
+export interface CreateGift201Response {
     data: Gift;
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateInvitation200Response {
+export interface CreateInvitation201Response {
     data: Invitation;
     side_effects: Array<SideEffect>;
 }
@@ -577,7 +572,7 @@ export interface CreateMassGift201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateMasterGroup200Response {
+export interface CreateMasterGroup201Response {
     data: MasterGroup;
     side_effects: Array<SideEffect>;
 }
@@ -617,7 +612,7 @@ export interface CreateStaffPMMessage201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateTitleGroupComment200Response {
+export interface CreateTitleGroupComment201Response {
     data: TitleGroupComment;
     side_effects: Array<SideEffect>;
 }
@@ -632,7 +627,7 @@ export interface CreateTorrentReport200Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateTorrentRequest200Response {
+export interface CreateTorrentRequest201Response {
     data: TorrentRequest;
     side_effects: Array<SideEffect>;
 }
@@ -642,7 +637,7 @@ export interface CreateTorrentRequestComment201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateTorrentRequestVote200Response {
+export interface CreateTorrentRequestVote201Response {
     data: TorrentRequestVote;
     side_effects: Array<SideEffect>;
 }
@@ -868,6 +863,11 @@ export interface EditSiteHighlight {
     item_type?: SiteHighlightItemType | null;
     position?: number | null;
     remove_previous_related_thread: boolean;
+}
+
+export interface EditTitleGroup200Response {
+    data: TitleGroup;
+    side_effects: Array<SideEffect>;
 }
 
 export interface EditTitleGroupTag200Response {
@@ -3231,7 +3231,7 @@ export interface Register {
     username: string;
 }
 
-export interface Register200Response {
+export interface Register201Response {
     data: RegisteredUser;
     side_effects: Array<SideEffect>;
 }
@@ -5487,7 +5487,7 @@ export type VideoCodec = 'mpeg1' | 'mpeg2' | 'XviD' | 'DivX' | 'h264' | 'h265' |
 
 export type VideoResolution = 'NTSC' | 'PAL' | 'Other' | '360p' | '480p' | '480i' | '576i' | '576p' | '720p' | '1080p' | '1080i' | '1440p' | '2160p' | '4320p';
 
-export interface WarnUser200Response {
+export interface WarnUser201Response {
     data: UserWarning;
     side_effects: Array<SideEffect>;
 }

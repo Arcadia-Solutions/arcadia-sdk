@@ -2,14 +2,14 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<AddTitleGroupToSeries200Response> CreateTitleGroupAsync(UserCreatedTitleGroup userCreatedTitleGroup, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<AddTitleGroupToSeries200Response>(new("POST", "/api/title-groups")
+    public Task<EditTitleGroup200Response> CreateTitleGroupAsync(UserCreatedTitleGroup userCreatedTitleGroup, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<EditTitleGroup200Response>(new("POST", "/api/title-groups")
         {
             Body = userCreatedTitleGroup,
         }, cancellationToken);
 
-    public Task<CreateTitleGroupComment200Response> CreateTitleGroupCommentAsync(UserCreatedTitleGroupComment userCreatedTitleGroupComment, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateTitleGroupComment200Response>(new("POST", "/api/title-groups/comments")
+    public Task<CreateTitleGroupComment201Response> CreateTitleGroupCommentAsync(UserCreatedTitleGroupComment userCreatedTitleGroupComment, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateTitleGroupComment201Response>(new("POST", "/api/title-groups/comments")
         {
             Body = userCreatedTitleGroupComment,
         }, cancellationToken);
@@ -41,14 +41,14 @@ public sealed partial class ArcadiaClient
             PathParameters = [("id", id)],
         }, cancellationToken);
 
-    public Task<AddTitleGroupToSeries200Response> EditTitleGroupAsync(EditedTitleGroup editedTitleGroup, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<AddTitleGroupToSeries200Response>(new("PUT", "/api/title-groups")
+    public Task<EditTitleGroup200Response> EditTitleGroupAsync(EditedTitleGroup editedTitleGroup, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<EditTitleGroup200Response>(new("PUT", "/api/title-groups")
         {
             Body = editedTitleGroup,
         }, cancellationToken);
 
-    public Task<CreateTitleGroupComment200Response> EditTitleGroupCommentAsync(long id, EditedTitleGroupComment editedTitleGroupComment, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<CreateTitleGroupComment200Response>(new("PUT", "/api/title-groups/comments/{id}")
+    public Task<CreateTitleGroupComment201Response> EditTitleGroupCommentAsync(long id, EditedTitleGroupComment editedTitleGroupComment, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<CreateTitleGroupComment201Response>(new("PUT", "/api/title-groups/comments/{id}")
         {
             PathParameters = [("id", id)],
             Body = editedTitleGroupComment,

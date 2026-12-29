@@ -69,8 +69,8 @@ func (c *Client) CreateForumSubCategory(ctx context.Context, userCreatedForumSub
 }
 
 // CreateForumThread sends POST /api/forum/thread
-func (c *Client) CreateForumThread(ctx context.Context, userCreatedForumThread UserCreatedForumThread) (*CreateForumThread200Response, error) {
-	return sendJSON[*CreateForumThread200Response](ctx, c, request{
+func (c *Client) CreateForumThread(ctx context.Context, userCreatedForumThread UserCreatedForumThread) (*CreateForumThread201Response, error) {
+	return sendJSON[*CreateForumThread201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/forum/thread",
 		body:   userCreatedForumThread,

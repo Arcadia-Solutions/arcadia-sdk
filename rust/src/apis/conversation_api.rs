@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_conversation(
     configuration: &Configuration,
     user_created_conversation: models::UserCreatedConversation,
-) -> Result<models::CreateConversation200Response, Error> {
+) -> Result<models::CreateConversation201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/conversations")
         .json(&user_created_conversation);
     super::send_json(builder).await
@@ -14,7 +14,7 @@ pub async fn create_conversation(
 pub async fn create_conversation_message(
     configuration: &Configuration,
     user_created_conversation_message: models::UserCreatedConversationMessage,
-) -> Result<models::CreateConversationMessage200Response, Error> {
+) -> Result<models::CreateConversationMessage201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/conversations/messages")
         .json(&user_created_conversation_message);
     super::send_json(builder).await

@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_title_group(
     configuration: &Configuration,
     user_created_title_group: models::UserCreatedTitleGroup,
-) -> Result<models::AddTitleGroupToSeries200Response, Error> {
+) -> Result<models::EditTitleGroup200Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/title-groups")
         .json(&user_created_title_group);
     super::send_json(builder).await
@@ -14,7 +14,7 @@ pub async fn create_title_group(
 pub async fn create_title_group_comment(
     configuration: &Configuration,
     user_created_title_group_comment: models::UserCreatedTitleGroupComment,
-) -> Result<models::CreateTitleGroupComment200Response, Error> {
+) -> Result<models::CreateTitleGroupComment201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/title-groups/comments")
         .json(&user_created_title_group_comment);
     super::send_json(builder).await
@@ -65,7 +65,7 @@ pub async fn delete_title_group_rating(
 pub async fn edit_title_group(
     configuration: &Configuration,
     edited_title_group: models::EditedTitleGroup,
-) -> Result<models::AddTitleGroupToSeries200Response, Error> {
+) -> Result<models::EditTitleGroup200Response, Error> {
     let builder =
         super::request(configuration, Method::PUT, "/api/title-groups").json(&edited_title_group);
     super::send_json(builder).await
@@ -75,7 +75,7 @@ pub async fn edit_title_group_comment(
     configuration: &Configuration,
     id: i64,
     edited_title_group_comment: models::EditedTitleGroupComment,
-) -> Result<models::CreateTitleGroupComment200Response, Error> {
+) -> Result<models::CreateTitleGroupComment201Response, Error> {
     let builder = super::request(
         configuration,
         Method::PUT,

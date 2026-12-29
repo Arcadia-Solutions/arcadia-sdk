@@ -5,7 +5,7 @@ use reqwest::Method;
 pub async fn create_gift(
     configuration: &Configuration,
     user_created_gift: models::UserCreatedGift,
-) -> Result<models::CreateGift200Response, Error> {
+) -> Result<models::CreateGift201Response, Error> {
     let builder =
         super::request(configuration, Method::POST, "/api/gifts").json(&user_created_gift);
     super::send_json(builder).await

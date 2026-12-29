@@ -1,12 +1,12 @@
 import { BaseAPI } from '../runtime.js';
-import type { CreateConversation200Response, CreateConversationMessage200Response, CreateMassConversation200Response, DeleteConversationsForm, GetConversation200Response, MassMessageRequest, UpdateConversationsReadStatusForm, UserCreatedConversation, UserCreatedConversationMessage } from '../models/index.js';
+import type { CreateConversation201Response, CreateConversationMessage201Response, CreateMassConversation200Response, DeleteConversationsForm, GetConversation200Response, MassMessageRequest, UpdateConversationsReadStatusForm, UserCreatedConversation, UserCreatedConversationMessage } from '../models/index.js';
 
 export class ConversationApi extends BaseAPI {
-    async createConversation(params: { body: UserCreatedConversation; }, init?: RequestInit): Promise<CreateConversation200Response> {
+    async createConversation(params: { body: UserCreatedConversation; }, init?: RequestInit): Promise<CreateConversation201Response> {
         const response = await this.send('POST', '/api/conversations', { body: params.body, }, init);
         return response.json();
     }
-    async createConversationMessage(params: { body: UserCreatedConversationMessage; }, init?: RequestInit): Promise<CreateConversationMessage200Response> {
+    async createConversationMessage(params: { body: UserCreatedConversationMessage; }, init?: RequestInit): Promise<CreateConversationMessage201Response> {
         const response = await this.send('POST', '/api/conversations/messages', { body: params.body, }, init);
         return response.json();
     }

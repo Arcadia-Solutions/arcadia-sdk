@@ -6,8 +6,8 @@ import (
 )
 
 // CreateTitleGroup sends POST /api/title-groups
-func (c *Client) CreateTitleGroup(ctx context.Context, userCreatedTitleGroup UserCreatedTitleGroup) (*AddTitleGroupToSeries200Response, error) {
-	return sendJSON[*AddTitleGroupToSeries200Response](ctx, c, request{
+func (c *Client) CreateTitleGroup(ctx context.Context, userCreatedTitleGroup UserCreatedTitleGroup) (*EditTitleGroup200Response, error) {
+	return sendJSON[*EditTitleGroup200Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/title-groups",
 		body:   userCreatedTitleGroup,
@@ -15,8 +15,8 @@ func (c *Client) CreateTitleGroup(ctx context.Context, userCreatedTitleGroup Use
 }
 
 // CreateTitleGroupComment sends POST /api/title-groups/comments
-func (c *Client) CreateTitleGroupComment(ctx context.Context, userCreatedTitleGroupComment UserCreatedTitleGroupComment) (*CreateTitleGroupComment200Response, error) {
-	return sendJSON[*CreateTitleGroupComment200Response](ctx, c, request{
+func (c *Client) CreateTitleGroupComment(ctx context.Context, userCreatedTitleGroupComment UserCreatedTitleGroupComment) (*CreateTitleGroupComment201Response, error) {
+	return sendJSON[*CreateTitleGroupComment201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/title-groups/comments",
 		body:   userCreatedTitleGroupComment,
@@ -67,8 +67,8 @@ func (c *Client) DeleteTitleGroupRating(ctx context.Context, id int64) error {
 }
 
 // EditTitleGroup sends PUT /api/title-groups
-func (c *Client) EditTitleGroup(ctx context.Context, editedTitleGroup EditedTitleGroup) (*AddTitleGroupToSeries200Response, error) {
-	return sendJSON[*AddTitleGroupToSeries200Response](ctx, c, request{
+func (c *Client) EditTitleGroup(ctx context.Context, editedTitleGroup EditedTitleGroup) (*EditTitleGroup200Response, error) {
+	return sendJSON[*EditTitleGroup200Response](ctx, c, request{
 		method: http.MethodPut,
 		path:   "/api/title-groups",
 		body:   editedTitleGroup,
@@ -76,8 +76,8 @@ func (c *Client) EditTitleGroup(ctx context.Context, editedTitleGroup EditedTitl
 }
 
 // EditTitleGroupComment sends PUT /api/title-groups/comments/{id}
-func (c *Client) EditTitleGroupComment(ctx context.Context, id int64, editedTitleGroupComment EditedTitleGroupComment) (*CreateTitleGroupComment200Response, error) {
-	return sendJSON[*CreateTitleGroupComment200Response](ctx, c, request{
+func (c *Client) EditTitleGroupComment(ctx context.Context, id int64, editedTitleGroupComment EditedTitleGroupComment) (*CreateTitleGroupComment201Response, error) {
+	return sendJSON[*CreateTitleGroupComment201Response](ctx, c, request{
 		method:     http.MethodPut,
 		path:       "/api/title-groups/comments/{id}",
 		pathParams: []param{{"id", id}},

@@ -6,8 +6,8 @@ import (
 )
 
 // CreateConversation sends POST /api/conversations
-func (c *Client) CreateConversation(ctx context.Context, userCreatedConversation UserCreatedConversation) (*CreateConversation200Response, error) {
-	return sendJSON[*CreateConversation200Response](ctx, c, request{
+func (c *Client) CreateConversation(ctx context.Context, userCreatedConversation UserCreatedConversation) (*CreateConversation201Response, error) {
+	return sendJSON[*CreateConversation201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/conversations",
 		body:   userCreatedConversation,
@@ -15,8 +15,8 @@ func (c *Client) CreateConversation(ctx context.Context, userCreatedConversation
 }
 
 // CreateConversationMessage sends POST /api/conversations/messages
-func (c *Client) CreateConversationMessage(ctx context.Context, userCreatedConversationMessage UserCreatedConversationMessage) (*CreateConversationMessage200Response, error) {
-	return sendJSON[*CreateConversationMessage200Response](ctx, c, request{
+func (c *Client) CreateConversationMessage(ctx context.Context, userCreatedConversationMessage UserCreatedConversationMessage) (*CreateConversationMessage201Response, error) {
+	return sendJSON[*CreateConversationMessage201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/conversations/messages",
 		body:   userCreatedConversationMessage,

@@ -430,7 +430,7 @@ pub async fn update_user_settings(
 pub async fn warn_user(
     configuration: &Configuration,
     user_created_user_warning: models::UserCreatedUserWarning,
-) -> Result<models::WarnUser200Response, Error> {
+) -> Result<models::WarnUser201Response, Error> {
     let builder = super::request(configuration, Method::POST, "/api/users/warn")
         .json(&user_created_user_warning);
     super::send_json(builder).await

@@ -6,8 +6,8 @@ import (
 )
 
 // CreateGift sends POST /api/gifts
-func (c *Client) CreateGift(ctx context.Context, userCreatedGift UserCreatedGift) (*CreateGift200Response, error) {
-	return sendJSON[*CreateGift200Response](ctx, c, request{
+func (c *Client) CreateGift(ctx context.Context, userCreatedGift UserCreatedGift) (*CreateGift201Response, error) {
+	return sendJSON[*CreateGift201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/gifts",
 		body:   userCreatedGift,

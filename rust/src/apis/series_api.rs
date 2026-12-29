@@ -5,10 +5,10 @@ use reqwest::Method;
 pub async fn add_title_group_to_series(
     configuration: &Configuration,
     add_title_group_to_series_request: models::AddTitleGroupToSeriesRequest,
-) -> Result<models::AddTitleGroupToSeries200Response, Error> {
+) -> Result<(), Error> {
     let builder = super::request(configuration, Method::POST, "/api/series/title-group")
         .json(&add_title_group_to_series_request);
-    super::send_json(builder).await
+    super::send(builder).await.map(drop)
 }
 
 pub async fn create_series(

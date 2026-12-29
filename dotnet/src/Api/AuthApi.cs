@@ -23,8 +23,8 @@ public sealed partial class ArcadiaClient
             Body = refreshToken,
         }, cancellationToken);
 
-    public Task<Register200Response> RegisterAsync(Register register, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<Register200Response>(new("POST", "/api/auth/register")
+    public Task<Register201Response> RegisterAsync(Register register, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<Register201Response>(new("POST", "/api/auth/register")
         {
             Body = register,
         }, cancellationToken);

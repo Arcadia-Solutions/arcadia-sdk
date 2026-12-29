@@ -6,8 +6,8 @@ import (
 )
 
 // CreateArtistAffiliation sends POST /api/affiliated-artists
-func (c *Client) CreateArtistAffiliation(ctx context.Context, userCreatedAffiliatedArtist []UserCreatedAffiliatedArtist) (*CreateArtistAffiliation200Response, error) {
-	return sendJSON[*CreateArtistAffiliation200Response](ctx, c, request{
+func (c *Client) CreateArtistAffiliation(ctx context.Context, userCreatedAffiliatedArtist []UserCreatedAffiliatedArtist) (*CreateArtistAffiliation201Response, error) {
+	return sendJSON[*CreateArtistAffiliation201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/affiliated-artists",
 		body:   userCreatedAffiliatedArtist,

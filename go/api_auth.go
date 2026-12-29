@@ -41,8 +41,8 @@ func (c *Client) RefreshToken(ctx context.Context, refreshToken RefreshToken) (*
 }
 
 // Register sends POST /api/auth/register
-func (c *Client) Register(ctx context.Context, register Register) (*Register200Response, error) {
-	return sendJSON[*Register200Response](ctx, c, request{
+func (c *Client) Register(ctx context.Context, register Register) (*Register201Response, error) {
+	return sendJSON[*Register201Response](ctx, c, request{
 		method: http.MethodPost,
 		path:   "/api/auth/register",
 		body:   register,

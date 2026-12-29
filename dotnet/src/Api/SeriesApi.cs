@@ -2,8 +2,8 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
-    public Task<AddTitleGroupToSeries200Response> AddTitleGroupToSeriesAsync(AddTitleGroupToSeriesRequest addTitleGroupToSeriesRequest, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<AddTitleGroupToSeries200Response>(new("POST", "/api/series/title-group")
+    public Task AddTitleGroupToSeriesAsync(AddTitleGroupToSeriesRequest addTitleGroupToSeriesRequest, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/series/title-group")
         {
             Body = addTitleGroupToSeriesRequest,
         }, cancellationToken);
