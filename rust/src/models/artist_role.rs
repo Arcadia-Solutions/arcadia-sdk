@@ -53,6 +53,22 @@ pub enum ArtistRole {
     Narrator,
     #[serde(rename = "translator")]
     Translator,
+    #[serde(rename = "executive_producer")]
+    ExecutiveProducer,
+    #[serde(rename = "co_executive_producer")]
+    CoExecutiveProducer,
+    #[serde(rename = "co_producer")]
+    CoProducer,
+    #[serde(rename = "series_director")]
+    SeriesDirector,
+    #[serde(rename = "screenplay")]
+    Screenplay,
+    #[serde(rename = "teleplay")]
+    Teleplay,
+    #[serde(rename = "story")]
+    Story,
+    #[serde(rename = "series_composition")]
+    SeriesComposition,
 }
 
 impl std::fmt::Display for ArtistRole {
@@ -82,6 +98,14 @@ impl std::fmt::Display for ArtistRole {
             Self::Contributor => "contributor",
             Self::Narrator => "narrator",
             Self::Translator => "translator",
+            Self::ExecutiveProducer => "executive_producer",
+            Self::CoExecutiveProducer => "co_executive_producer",
+            Self::CoProducer => "co_producer",
+            Self::SeriesDirector => "series_director",
+            Self::Screenplay => "screenplay",
+            Self::Teleplay => "teleplay",
+            Self::Story => "story",
+            Self::SeriesComposition => "series_composition",
         })
     }
 }

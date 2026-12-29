@@ -284,7 +284,7 @@ export interface ArtistLite {
     pictures: Array<string>;
 }
 
-export type ArtistRole = 'main' | 'guest' | 'producer' | 'director' | 'cinematographer' | 'actor' | 'writer' | 'composer' | 'remixer' | 'conductor' | 'dj_compiler' | 'arranger' | 'host' | 'author' | 'illustrator' | 'editor' | 'developer' | 'designer' | 'creator' | 'performer' | 'presenter' | 'contributor' | 'narrator' | 'translator';
+export type ArtistRole = 'main' | 'guest' | 'producer' | 'director' | 'cinematographer' | 'actor' | 'writer' | 'composer' | 'remixer' | 'conductor' | 'dj_compiler' | 'arranger' | 'host' | 'author' | 'illustrator' | 'editor' | 'developer' | 'designer' | 'creator' | 'performer' | 'presenter' | 'contributor' | 'narrator' | 'translator' | 'executive_producer' | 'co_executive_producer' | 'co_producer' | 'series_director' | 'screenplay' | 'teleplay' | 'story' | 'series_composition';
 
 export type ArtistSearchOrderByColumn = 'name' | 'created_at' | 'title_groups_amount';
 
@@ -3725,9 +3725,18 @@ export interface ShopPricing {
     upload_discount_tiers?: Array<UploadDiscountTier> | null;
 }
 
-export interface SideEffect {
+export type SideEffect = SideEffectOneOf | SideEffectOneOf1;
+
+export interface SideEffectOneOf {
     amount: number;
     type: 'bonus_points';
+}
+
+/** A text to show to the user. Any handler can send one by inserting it in the extensions of
+its response. */
+export interface SideEffectOneOf1 {
+    message: string;
+    type: 'custom_message';
 }
 
 export interface SimilarTitleGroupLite {

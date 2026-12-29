@@ -51,4 +51,20 @@ public enum ArtistRole
     Narrator,
     [JsonStringEnumMemberName("translator")]
     Translator,
+    [JsonStringEnumMemberName("executive_producer")]
+    ExecutiveProducer,
+    [JsonStringEnumMemberName("co_executive_producer")]
+    CoExecutiveProducer,
+    [JsonStringEnumMemberName("co_producer")]
+    CoProducer,
+    [JsonStringEnumMemberName("series_director")]
+    SeriesDirector,
+    [JsonStringEnumMemberName("screenplay")]
+    Screenplay,
+    [JsonStringEnumMemberName("teleplay")]
+    Teleplay,
+    [JsonStringEnumMemberName("story")]
+    Story,
+    [JsonStringEnumMemberName("series_composition")]
+    SeriesComposition,
 }

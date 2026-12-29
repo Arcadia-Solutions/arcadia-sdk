@@ -1,16 +1,15 @@
+use crate::models;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct SideEffect {
-    pub amount: i64,
-    pub r#type: Type,
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum SideEffect {
+    SideEffectOneOf(Box<models::SideEffectOneOf>),
+    SideEffectOneOf1(Box<models::SideEffectOneOf1>),
 }
 
-#[derive(
-    Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize,
-)]
-pub enum Type {
-    #[default]
-    #[serde(rename = "bonus_points")]
-    BonusPoints,
+impl Default for SideEffect {
+    fn default() -> Self {
+        Self::SideEffectOneOf(Default::default())
+    }
 }
