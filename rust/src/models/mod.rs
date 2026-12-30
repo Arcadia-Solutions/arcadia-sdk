@@ -74,6 +74,7 @@ pub use self::affiliated_artist_hierarchy::AffiliatedArtistHierarchy;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod affiliated_artist_lite;
@@ -83,6 +84,7 @@ pub mod affiliated_artist_lite;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::affiliated_artist_lite::AffiliatedArtistLite;
@@ -265,6 +267,7 @@ pub use self::bonus_points_log_order_by_column::BonusPointsLogOrderByColumn;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -279,6 +282,7 @@ pub mod book_format;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -808,6 +812,7 @@ pub use self::edition_group_attributes::EditionGroupAttributes;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details;
@@ -819,6 +824,7 @@ pub mod edition_group_details;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details::EditionGroupDetails;
@@ -830,6 +836,7 @@ pub use self::edition_group_details::EditionGroupDetails;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of;
@@ -841,6 +848,7 @@ pub mod edition_group_details_one_of;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of::EditionGroupDetailsOneOf;
@@ -852,6 +860,7 @@ pub use self::edition_group_details_one_of::EditionGroupDetailsOneOf;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_1;
@@ -863,6 +872,7 @@ pub mod edition_group_details_one_of_1;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_1::EditionGroupDetailsOneOf1;
@@ -874,6 +884,7 @@ pub use self::edition_group_details_one_of_1::EditionGroupDetailsOneOf1;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_2;
@@ -885,6 +896,7 @@ pub mod edition_group_details_one_of_2;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_2::EditionGroupDetailsOneOf2;
@@ -896,6 +908,7 @@ pub use self::edition_group_details_one_of_2::EditionGroupDetailsOneOf2;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_3;
@@ -907,6 +920,7 @@ pub mod edition_group_details_one_of_3;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_3::EditionGroupDetailsOneOf3;
@@ -918,6 +932,7 @@ pub use self::edition_group_details_one_of_3::EditionGroupDetailsOneOf3;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_4;
@@ -929,6 +944,7 @@ pub mod edition_group_details_one_of_4;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_4::EditionGroupDetailsOneOf4;
@@ -940,6 +956,7 @@ pub use self::edition_group_details_one_of_4::EditionGroupDetailsOneOf4;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_5;
@@ -951,6 +968,7 @@ pub mod edition_group_details_one_of_5;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_5::EditionGroupDetailsOneOf5;
@@ -962,6 +980,7 @@ pub use self::edition_group_details_one_of_5::EditionGroupDetailsOneOf5;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_6;
@@ -973,6 +992,7 @@ pub mod edition_group_details_one_of_6;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_6::EditionGroupDetailsOneOf6;
@@ -984,6 +1004,7 @@ pub use self::edition_group_details_one_of_6::EditionGroupDetailsOneOf6;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_7;
@@ -995,6 +1016,7 @@ pub mod edition_group_details_one_of_7;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_7::EditionGroupDetailsOneOf7;
@@ -1006,6 +1028,7 @@ pub use self::edition_group_details_one_of_7::EditionGroupDetailsOneOf7;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_details_one_of_8;
@@ -1017,6 +1040,7 @@ pub mod edition_group_details_one_of_8;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_details_one_of_8::EditionGroupDetailsOneOf8;
@@ -1030,6 +1054,7 @@ pub use self::edition_group_hierarchy::EditionGroupHierarchy;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod edition_group_hierarchy_lite;
@@ -1039,6 +1064,7 @@ pub mod edition_group_hierarchy_lite;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::edition_group_hierarchy_lite::EditionGroupHierarchyLite;
@@ -1448,10 +1474,14 @@ pub use self::get_title_group_bookmark_200_response::GetTitleGroupBookmark200Res
 pub mod get_title_group_comments_subscriptions_200_response;
 #[cfg(feature = "subscription")]
 pub use self::get_title_group_comments_subscriptions_200_response::GetTitleGroupCommentsSubscriptions200Response;
+#[cfg(feature = "artist")]
+pub mod get_top_artists_200_response;
+#[cfg(feature = "artist")]
+pub use self::get_top_artists_200_response::GetTopArtists200Response;
 #[cfg(feature = "torrent")]
-pub mod get_top_torrent_200_response;
+pub mod get_top_title_groups_200_response;
 #[cfg(feature = "torrent")]
-pub use self::get_top_torrent_200_response::GetTopTorrent200Response;
+pub use self::get_top_title_groups_200_response::GetTopTitleGroups200Response;
 #[cfg(feature = "torrent")]
 pub mod get_torrent_activities_200_response;
 #[cfg(feature = "torrent")]
@@ -2020,14 +2050,6 @@ pub use self::paginated_results_torrent_activity_and_user::PaginatedResultsTorre
 pub mod paginated_results_torrent_activity_and_user_results_inner;
 #[cfg(feature = "torrent")]
 pub use self::paginated_results_torrent_activity_and_user_results_inner::PaginatedResultsTorrentActivityAndUserResultsInner;
-#[cfg(feature = "torrent")]
-pub mod paginated_results_torrent_hierarchy_lite;
-#[cfg(feature = "torrent")]
-pub use self::paginated_results_torrent_hierarchy_lite::PaginatedResultsTorrentHierarchyLite;
-#[cfg(feature = "torrent")]
-pub mod paginated_results_torrent_hierarchy_lite_results_inner;
-#[cfg(feature = "torrent")]
-pub use self::paginated_results_torrent_hierarchy_lite_results_inner::PaginatedResultsTorrentHierarchyLiteResultsInner;
 #[cfg(feature = "search")]
 pub mod paginated_results_torrent_request_comment_with_location;
 #[cfg(feature = "search")]
@@ -2118,6 +2140,7 @@ pub use self::pin_forum_thread::PinForumThread;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2130,6 +2153,7 @@ pub mod platform;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2161,6 +2185,7 @@ pub use self::public_profile::PublicProfile;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2172,6 +2197,7 @@ pub mod public_rating;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2503,6 +2529,7 @@ pub use self::series_enriched::SeriesEnriched;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2514,6 +2541,7 @@ pub mod series_lite;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user"
 ))]
@@ -2855,6 +2883,7 @@ pub use self::snatched_torrent_bonus_points_transferred_to::SnatchedTorrentBonus
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -2869,6 +2898,7 @@ pub mod source;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -2906,6 +2936,10 @@ pub use self::stats_interval::StatsInterval;
 pub mod subscription_order_by_column;
 #[cfg(feature = "subscription")]
 pub use self::subscription_order_by_column::SubscriptionOrderByColumn;
+#[cfg(any(feature = "artist", feature = "torrent"))]
+pub mod tag_match_mode;
+#[cfg(any(feature = "artist", feature = "torrent"))]
+pub use self::tag_match_mode::TagMatchMode;
 #[cfg(any(feature = "title-group", feature = "torrent-request"))]
 pub mod title_group;
 #[cfg(any(feature = "title-group", feature = "torrent-request"))]
@@ -2938,6 +2972,7 @@ pub use self::title_group_bookmark::TitleGroupBookmark;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -2951,6 +2986,7 @@ pub mod title_group_category;
     feature = "subscription",
     feature = "title-group",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "torrent-request",
     feature = "user",
     feature = "user-badge"
@@ -2985,6 +3021,7 @@ pub use self::title_group_comment_with_location::TitleGroupCommentWithLocation;
     feature = "maintenance-tools",
     feature = "search",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod title_group_hierarchy_lite;
@@ -2993,6 +3030,7 @@ pub mod title_group_hierarchy_lite;
     feature = "maintenance-tools",
     feature = "search",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::title_group_hierarchy_lite::TitleGroupHierarchyLite;
@@ -3058,6 +3096,18 @@ pub mod title_groups_per_release_year_data_point;
     feature = "stats"
 ))]
 pub use self::title_groups_per_release_year_data_point::TitleGroupsPerReleaseYearDataPoint;
+#[cfg(feature = "artist")]
+pub mod top_artist;
+#[cfg(feature = "artist")]
+pub use self::top_artist::TopArtist;
+#[cfg(any(feature = "artist", feature = "torrent"))]
+pub mod top_period;
+#[cfg(any(feature = "artist", feature = "torrent"))]
+pub use self::top_period::TopPeriod;
+#[cfg(feature = "torrent")]
+pub mod top_title_group;
+#[cfg(feature = "torrent")]
+pub use self::top_title_group::TopTitleGroup;
 #[cfg(feature = "torrent")]
 pub mod torrent;
 #[cfg(feature = "torrent")]
@@ -3120,6 +3170,7 @@ pub use self::torrent_hierarchy::TorrentHierarchy;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub mod torrent_hierarchy_lite;
@@ -3129,6 +3180,7 @@ pub mod torrent_hierarchy_lite;
     feature = "search",
     feature = "subscription",
     feature = "title-group-tag",
+    feature = "torrent",
     feature = "user"
 ))]
 pub use self::torrent_hierarchy_lite::TorrentHierarchyLite;

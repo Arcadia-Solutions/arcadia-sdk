@@ -32,3 +32,43 @@ pub async fn get_artist(
     let builder = super::request(configuration, Method::GET, "/api/artists").query(&[("id", id)]);
     super::send_json(builder).await
 }
+
+pub async fn get_top_artists(
+    configuration: &Configuration,
+    period: models::TopPeriod,
+    tag_match_mode: models::TagMatchMode,
+    tags: Option<Vec<String>>,
+) -> Result<models::GetTopArtists200Response, Error> {
+    let builder = super::request(configuration, Method::GET, "/api/artists/top")
+        .query(&[("period", period)])
+        .query(
+            &tags
+                .iter()
+                .flatten()
+                .map(|value| ("tags[]", value))
+                .collect::<Vec<_>>(),
+        )
+        .query(&[("tag_match_mode", tag_match_mode)]);
+    super::send_json(builder).await
+}
+
+pub async fn get_top_artists_of_custom_period(
+    configuration: &Configuration,
+    from: chrono::NaiveDate,
+    to: chrono::NaiveDate,
+    tag_match_mode: models::TagMatchMode,
+    tags: Option<Vec<String>>,
+) -> Result<models::GetTopArtists200Response, Error> {
+    let builder = super::request(configuration, Method::GET, "/api/artists/top/custom-period")
+        .query(&[("from", from)])
+        .query(&[("to", to)])
+        .query(
+            &tags
+                .iter()
+                .flatten()
+                .map(|value| ("tags[]", value))
+                .collect::<Vec<_>>(),
+        )
+        .query(&[("tag_match_mode", tag_match_mode)]);
+    super::send_json(builder).await
+}

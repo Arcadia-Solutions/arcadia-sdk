@@ -139,20 +139,44 @@ func (c *Client) EditTorrentFactors(ctx context.Context, editTorrentUpDownFactor
 	})
 }
 
-// GetTopTorrentParams holds the query parameters of GetTopTorrent
-type GetTopTorrentParams struct {
-	Period string
-	Amount int64
+// GetTopTitleGroupsParams holds the query parameters of GetTopTitleGroups
+type GetTopTitleGroupsParams struct {
+	Period       TopPeriod
+	Tags         []string // the tags of the title groups whose snatches are counted. Absent when they are not filtered by tags, as an empty list can't be written in a url
+	TagMatchMode TagMatchMode
 }
 
-// GetTopTorrent sends GET /api/torrents/top
-func (c *Client) GetTopTorrent(ctx context.Context, params GetTopTorrentParams) (*GetTopTorrent200Response, error) {
-	return sendJSON[*GetTopTorrent200Response](ctx, c, request{
+// GetTopTitleGroups sends GET /api/torrents/top
+func (c *Client) GetTopTitleGroups(ctx context.Context, params GetTopTitleGroupsParams) (*GetTopTitleGroups200Response, error) {
+	return sendJSON[*GetTopTitleGroups200Response](ctx, c, request{
 		method: http.MethodGet,
 		path:   "/api/torrents/top",
 		query: []param{
 			{"period", params.Period},
-			{"amount", params.Amount},
+			{"tags[]", params.Tags},
+			{"tag_match_mode", params.TagMatchMode},
+		},
+	})
+}
+
+// GetTopTitleGroupsOfCustomPeriodParams holds the query parameters of GetTopTitleGroupsOfCustomPeriod
+type GetTopTitleGroupsOfCustomPeriodParams struct {
+	From         string   // in UTC
+	To           string   // in UTC, this day is part of the period
+	Tags         []string // the tags of the title groups whose snatches are counted. Absent when they are not filtered by tags, as an empty list can't be written in a url
+	TagMatchMode TagMatchMode
+}
+
+// GetTopTitleGroupsOfCustomPeriod sends GET /api/torrents/top/custom-period
+func (c *Client) GetTopTitleGroupsOfCustomPeriod(ctx context.Context, params GetTopTitleGroupsOfCustomPeriodParams) (*GetTopTitleGroups200Response, error) {
+	return sendJSON[*GetTopTitleGroups200Response](ctx, c, request{
+		method: http.MethodGet,
+		path:   "/api/torrents/top/custom-period",
+		query: []param{
+			{"from", params.From},
+			{"to", params.To},
+			{"tags[]", params.Tags},
+			{"tag_match_mode", params.TagMatchMode},
 		},
 	})
 }

@@ -78,13 +78,26 @@ public sealed partial class ArcadiaClient
             Body = editTorrentUpDownFactors,
         }, cancellationToken);
 
-    public Task<GetTopTorrent200Response> GetTopTorrentAsync(string period, long amount, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<GetTopTorrent200Response>(new("GET", "/api/torrents/top")
+    public Task<GetTopTitleGroups200Response> GetTopTitleGroupsAsync(TopPeriod period, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetTopTitleGroups200Response>(new("GET", "/api/torrents/top")
         {
             Query =
             [
                 ("period", period),
-                ("amount", amount),
+                ("tag_match_mode", tagMatchMode),
+                ("tags[]", tags),
+            ],
+        }, cancellationToken);
+
+    public Task<GetTopTitleGroups200Response> GetTopTitleGroupsOfCustomPeriodAsync(DateOnly from, DateOnly to, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetTopTitleGroups200Response>(new("GET", "/api/torrents/top/custom-period")
+        {
+            Query =
+            [
+                ("from", from),
+                ("to", to),
+                ("tag_match_mode", tagMatchMode),
+                ("tags[]", tags),
             ],
         }, cancellationToken);
 

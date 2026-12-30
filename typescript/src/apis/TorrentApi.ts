@@ -1,5 +1,5 @@
 import { BaseAPI } from '../runtime.js';
-import type { AudioBitrateSampling, AudioCodec, CreateTorrentReport200Response, EditTorrent200Response, EditTorrentUpDownFactors, EditedTorrent, GetTopTorrent200Response, GetTorrentActivities200Response, GetTorrentPeers200Response, GetTorrentTitleGroupId200Response, GetUploadInformation200Response, MoveTorrentToEditionGroup, OrderByDirection, SetTorrentStaffChecked, TorrentActivityOfTorrentOrderByColumn, TorrentToDelete, UserCreatedTorrentReport, VideoCodec, VideoResolution } from '../models/index.js';
+import type { AudioBitrateSampling, AudioCodec, CreateTorrentReport200Response, EditTorrent200Response, EditTorrentUpDownFactors, EditedTorrent, GetTopTitleGroups200Response, GetTorrentActivities200Response, GetTorrentPeers200Response, GetTorrentTitleGroupId200Response, GetUploadInformation200Response, MoveTorrentToEditionGroup, OrderByDirection, SetTorrentStaffChecked, TagMatchMode, TopPeriod, TorrentActivityOfTorrentOrderByColumn, TorrentToDelete, UserCreatedTorrentReport, VideoCodec, VideoResolution } from '../models/index.js';
 
 export class TorrentApi extends BaseAPI {
     async createTorrent(params: { bonus_points_snatch_cost: number; container: string; edition_group_id: number; extras: string; features: string; languages: string; logs: Array<string>; release_name: string; subtitle_languages: string; torrent_file: Blob; uploaded_as_anonymous: boolean; audio_bitrate?: number | null; audio_bitrate_sampling?: AudioBitrateSampling | null; audio_channels?: string | null; audio_codec?: AudioCodec | null; description?: string | null; duration?: number | null; extra_text?: string | null; mediainfo?: string | null; release_group?: string | null; trumpable?: string | null; version?: string | null; video_codec?: VideoCodec | null; video_resolution?: VideoResolution | null; video_resolution_other_x?: number | null; video_resolution_other_y?: number | null; }, init?: RequestInit): Promise<EditTorrent200Response> {
@@ -26,8 +26,12 @@ export class TorrentApi extends BaseAPI {
     async editTorrentFactors(params: { body: EditTorrentUpDownFactors; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/torrents/up-down-factors', { body: params.body, }, init);
     }
-    async getTopTorrent(params: { period: string; amount: number; }, init?: RequestInit): Promise<GetTopTorrent200Response> {
-        const response = await this.send('GET', '/api/torrents/top', { query: { period: params.period, amount: params.amount }, }, init);
+    async getTopTitleGroups(params: { period: TopPeriod; tag_match_mode: TagMatchMode; tags?: Array<string>; }, init?: RequestInit): Promise<GetTopTitleGroups200Response> {
+        const response = await this.send('GET', '/api/torrents/top', { query: { period: params.period, tags: params.tags, tag_match_mode: params.tag_match_mode }, }, init);
+        return response.json();
+    }
+    async getTopTitleGroupsOfCustomPeriod(params: { from: string; to: string; tag_match_mode: TagMatchMode; tags?: Array<string>; }, init?: RequestInit): Promise<GetTopTitleGroups200Response> {
+        const response = await this.send('GET', '/api/torrents/top/custom-period', { query: { from: params.from, to: params.to, tags: params.tags, tag_match_mode: params.tag_match_mode }, }, init);
         return response.json();
     }
     async getTorrentActivities(params: { torrent_id: number; page: number; page_size: number; order_by_column: TorrentActivityOfTorrentOrderByColumn; order_by_direction: OrderByDirection; }, init?: RequestInit): Promise<GetTorrentActivities200Response> {

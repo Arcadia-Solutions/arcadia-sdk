@@ -31,4 +31,27 @@ public sealed partial class ArcadiaClient
                 ("id", id),
             ],
         }, cancellationToken);
+
+    public Task<GetTopArtists200Response> GetTopArtistsAsync(TopPeriod period, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetTopArtists200Response>(new("GET", "/api/artists/top")
+        {
+            Query =
+            [
+                ("period", period),
+                ("tag_match_mode", tagMatchMode),
+                ("tags[]", tags),
+            ],
+        }, cancellationToken);
+
+    public Task<GetTopArtists200Response> GetTopArtistsOfCustomPeriodAsync(DateOnly from, DateOnly to, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetTopArtists200Response>(new("GET", "/api/artists/top/custom-period")
+        {
+            Query =
+            [
+                ("from", from),
+                ("to", to),
+                ("tag_match_mode", tagMatchMode),
+                ("tags[]", tags),
+            ],
+        }, cancellationToken);
 }

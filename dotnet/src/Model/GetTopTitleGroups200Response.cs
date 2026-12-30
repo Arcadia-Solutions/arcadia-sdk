@@ -1,9 +1,9 @@
 namespace Arcadia.ApiClient;
 
-public sealed record GetTopTorrent200Response
+public sealed record GetTopTitleGroups200Response
 {
     [JsonPropertyName("data")]
-    public required PaginatedResultsTorrentHierarchyLite Data { get; init; }
+    public required List<TopTitleGroup> Data { get; init; }
 
     [JsonPropertyName("side_effects")]
     public required List<SideEffect> SideEffects { get; init; }

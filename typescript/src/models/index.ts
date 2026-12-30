@@ -1849,8 +1849,13 @@ export interface GetTitleGroupCommentsSubscriptions200Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface GetTopTorrent200Response {
-    data: PaginatedResultsTorrentHierarchyLite;
+export interface GetTopArtists200Response {
+    data: Array<TopArtist>;
+    side_effects: Array<SideEffect>;
+}
+
+export interface GetTopTitleGroups200Response {
+    data: Array<TopTitleGroup>;
     side_effects: Array<SideEffect>;
 }
 
@@ -2875,45 +2880,6 @@ export interface PaginatedResultsTorrentActivityAndUserResultsInner {
     user: UserLite;
 }
 
-export interface PaginatedResultsTorrentHierarchyLite {
-    page: number;
-    page_size: number;
-    results: Array<PaginatedResultsTorrentHierarchyLiteResultsInner>;
-    total_items: number;
-}
-
-export interface PaginatedResultsTorrentHierarchyLiteResultsInner {
-    bonus_points_snatch_cost: number;
-    container: string;
-    created_at: string;
-    created_by?: UserLite | null;
-    download_factor: number;
-    edition_group_id: number;
-    extra_text?: string | null;
-    extras: Array<Extras>;
-    features: Array<Features>;
-    grabbed: number;
-    id: number;
-    leechers: number;
-    log_checksum?: LogChecksum | null;
-    log_score?: number | null;
-    media: TorrentMedia;
-    peer_status?: PeerStatus | null;
-    release_group?: string | null;
-    release_name?: string | null;
-    reports: Array<TorrentReport>;
-    seeders: number;
-    size: number;
-    staff_checked: boolean;
-    times_completed: number;
-    trumpable?: string | null;
-    upload_factor: number;
-    upload_method: string;
-    /** `created_by` is only filled for the uploader themselves and for the users allowed to see
-the information hidden by the paranoia settings, this tells them the upload is anonymous. */
-    uploaded_as_anonymous: boolean;
-}
-
 export interface PaginatedResultsTorrentRequestCommentWithLocation {
     page: number;
     page_size: number;
@@ -3855,6 +3821,8 @@ export type StatsInterval = 'hour' | 'day' | 'week' | 'month' | 'year';
 /** `name` is the name or title of the subscribed item */
 export type SubscriptionOrderByColumn = 'name' | 'subscribed_at';
 
+export type TagMatchMode = 'all' | 'any';
+
 export interface TitleGroup {
     category?: TitleGroupCategory | null;
     content_type: ContentType;
@@ -4146,6 +4114,24 @@ export interface TitleGroupsPerReleaseYearDataPoint {
     count: number;
     /** null when the title group has no release date */
     year?: number | null;
+}
+
+export interface TopArtist {
+    id: number;
+    name: string;
+    picture?: string | null;
+    /** in the period of the top */
+    snatches: number;
+}
+
+/** The periods end now, `last_day` is the last 24 hours */
+export type TopPeriod = 'last_day' | 'last_week' | 'last_month' | 'last_year' | 'all_time';
+
+export interface TopTitleGroup {
+    /** in the period of the top */
+    snatches: number;
+    /** without its edition groups */
+    title_group: TitleGroupHierarchyLite;
 }
 
 export interface Torrent {
