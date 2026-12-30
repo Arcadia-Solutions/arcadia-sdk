@@ -41,6 +41,19 @@ pub async fn register(
     super::send_json(builder).await
 }
 
+pub async fn request_password_reset(
+    configuration: &Configuration,
+    user_requested_password_reset: models::UserRequestedPasswordReset,
+) -> Result<(), Error> {
+    let builder = super::request(
+        configuration,
+        Method::POST,
+        "/api/auth/request-password-reset",
+    )
+    .json(&user_requested_password_reset);
+    super::send(builder).await.map(drop)
+}
+
 pub async fn reset_password(
     configuration: &Configuration,
     user_reset_password: models::UserResetPassword,

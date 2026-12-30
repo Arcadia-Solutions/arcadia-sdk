@@ -1,5 +1,5 @@
 import { BaseAPI } from '../runtime.js';
-import type { IRCAuthCallback200Response, IrcAuthRequest, Login, Login200Response, RefreshToken, Register, Register201Response, UserResetPassword } from '../models/index.js';
+import type { IRCAuthCallback200Response, IrcAuthRequest, Login, Login200Response, RefreshToken, Register, Register201Response, UserRequestedPasswordReset, UserResetPassword } from '../models/index.js';
 
 export class AuthApi extends BaseAPI {
     async iRCAuthCallback(params: { body: IrcAuthRequest; }, init?: RequestInit): Promise<IRCAuthCallback200Response> {
@@ -20,6 +20,9 @@ export class AuthApi extends BaseAPI {
     async register(params: { body: Register; }, init?: RequestInit): Promise<Register201Response> {
         const response = await this.send('POST', '/api/auth/register', { body: params.body, }, init);
         return response.json();
+    }
+    async requestPasswordReset(params: { body: UserRequestedPasswordReset; }, init?: RequestInit): Promise<void> {
+        await this.send('POST', '/api/auth/request-password-reset', { body: params.body, }, init);
     }
     async resetPassword(params: { body: UserResetPassword; }, init?: RequestInit): Promise<void> {
         await this.send('POST', '/api/auth/reset-password', { body: params.body, }, init);

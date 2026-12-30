@@ -29,6 +29,12 @@ public sealed partial class ArcadiaClient
             Body = register,
         }, cancellationToken);
 
+    public Task RequestPasswordResetAsync(UserRequestedPasswordReset userRequestedPasswordReset, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/auth/request-password-reset")
+        {
+            Body = userRequestedPasswordReset,
+        }, cancellationToken);
+
     public Task ResetPasswordAsync(UserResetPassword userResetPassword, CancellationToken cancellationToken = default) =>
         SendWithoutResultAsync(new("POST", "/api/auth/reset-password")
         {

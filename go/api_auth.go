@@ -49,6 +49,15 @@ func (c *Client) Register(ctx context.Context, register Register) (*Register201R
 	})
 }
 
+// RequestPasswordReset sends POST /api/auth/request-password-reset
+func (c *Client) RequestPasswordReset(ctx context.Context, userRequestedPasswordReset UserRequestedPasswordReset) error {
+	return c.sendNoContent(ctx, request{
+		method: http.MethodPost,
+		path:   "/api/auth/request-password-reset",
+		body:   userRequestedPasswordReset,
+	})
+}
+
 // ResetPassword sends POST /api/auth/reset-password
 func (c *Client) ResetPassword(ctx context.Context, userResetPassword UserResetPassword) error {
 	return c.sendNoContent(ctx, request{

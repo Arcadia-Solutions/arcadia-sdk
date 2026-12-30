@@ -3891,6 +3891,10 @@ pub mod user_registration_ip;
 #[cfg(feature = "user")]
 pub use self::user_registration_ip::UserRegistrationIp;
 #[cfg(feature = "auth")]
+pub mod user_requested_password_reset;
+#[cfg(feature = "auth")]
+pub use self::user_requested_password_reset::UserRequestedPasswordReset;
+#[cfg(feature = "auth")]
 pub mod user_reset_password;
 #[cfg(feature = "auth")]
 pub use self::user_reset_password::UserResetPassword;

@@ -5369,6 +5369,10 @@ export interface UserRegistrationIp {
     registered_from_ip: string;
 }
 
+export interface UserRequestedPasswordReset {
+    email: string;
+}
+
 export interface UserResetPassword {
     new_password: string;
     new_password_verify: string;
