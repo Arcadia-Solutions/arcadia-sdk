@@ -988,7 +988,6 @@ export interface EditedSeries {
     description: string;
     id: number;
     name: string;
-    tags: Array<string>;
 }
 
 export interface EditedTitleGroup {
@@ -3459,7 +3458,6 @@ export interface SearchSeriesQuery {
     order_by_direction: OrderByDirection;
     page: number;
     page_size: number;
-    tags?: Array<string> | null;
 }
 
 export interface SearchSubscriptionsQuery {
@@ -3645,13 +3643,13 @@ export interface Series {
     description: string;
     id: number;
     name: string;
-    tags: Array<string>;
     updated_at: string;
 }
 
 export interface SeriesEnriched {
     related_threads: Array<RelatedForumThread>;
     series: Series;
+    tags: { [key: string]: number; };
     title_group_stats: TitleGroupStatsResponse;
 }
 
@@ -3674,7 +3672,6 @@ export interface SeriesSearchResult {
     created_by_id: number;
     id: number;
     name: string;
-    tags: Array<string>;
     title_groups_amount: number;
 }
 
@@ -5116,7 +5113,6 @@ export interface UserCreatedSeries {
     covers: Array<string>;
     description: string;
     name: string;
-    tags: Array<string>;
 }
 
 export interface UserCreatedStaffNote {

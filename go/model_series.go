@@ -10,6 +10,5 @@ type Series struct {
 	Description string    `json:"description"`
 	Id          int64     `json:"id"`
 	Name        string    `json:"name"`
-	Tags        []string  `json:"tags"`
 	UpdatedAt   time.Time `json:"updated_at"`
 }

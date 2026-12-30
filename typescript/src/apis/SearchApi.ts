@@ -30,8 +30,8 @@ export class SearchApi extends BaseAPI {
         const response = await this.send('GET', '/api/search/forum/posts', { query: { created_by_id: params.created_by_id, page: params.page, page_size: params.page_size }, }, init);
         return response.json();
     }
-    async searchSeries(params: { order_by_column: SeriesSearchOrderByColumn; order_by_direction: OrderByDirection; page: number; page_size: number; name?: string | null; tags?: Array<string> | null; }, init?: RequestInit): Promise<SearchSeries200Response> {
-        const response = await this.send('GET', '/api/search/series', { query: { name: params.name, tags: params.tags, order_by_column: params.order_by_column, order_by_direction: params.order_by_direction, page: params.page, page_size: params.page_size }, }, init);
+    async searchSeries(params: { order_by_column: SeriesSearchOrderByColumn; order_by_direction: OrderByDirection; page: number; page_size: number; name?: string | null; }, init?: RequestInit): Promise<SearchSeries200Response> {
+        const response = await this.send('GET', '/api/search/series', { query: { name: params.name, order_by_column: params.order_by_column, order_by_direction: params.order_by_direction, page: params.page, page_size: params.page_size }, }, init);
         return response.json();
     }
     async searchSeriesLite(params: { name: string; }, init?: RequestInit): Promise<SearchSeriesLite200Response> {

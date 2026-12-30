@@ -17,9 +17,6 @@ public sealed record SeriesSearchResult
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    [JsonPropertyName("tags")]
-    public required List<string> Tags { get; init; }
-
     [JsonPropertyName("title_groups_amount")]
     public required long TitleGroupsAmount { get; init; }
 

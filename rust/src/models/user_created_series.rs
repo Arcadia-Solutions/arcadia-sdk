@@ -6,5 +6,4 @@ pub struct UserCreatedSeries {
     pub covers: Vec<String>,
     pub description: String,
     pub name: String,
-    pub tags: Vec<String>,
 }

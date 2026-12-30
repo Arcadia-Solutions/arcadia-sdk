@@ -9,6 +9,5 @@ type SeriesSearchResult struct {
 	CreatedById       int32     `json:"created_by_id"`
 	Id                int64     `json:"id"`
 	Name              string    `json:"name"`
-	Tags              []string  `json:"tags"`
 	TitleGroupsAmount int64     `json:"title_groups_amount"`
 }

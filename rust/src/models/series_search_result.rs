@@ -9,6 +9,5 @@ pub struct SeriesSearchResult {
     pub created_by_id: i32,
     pub id: i64,
     pub name: String,
-    pub tags: Vec<String>,
     pub title_groups_amount: i64,
 }

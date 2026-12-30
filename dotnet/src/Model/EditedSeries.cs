@@ -16,7 +16,4 @@ public sealed record EditedSeries
 
     [JsonPropertyName("name")]
     public required string Name { get; init; }
-
-    [JsonPropertyName("tags")]
-    public required List<string> Tags { get; init; }
 }

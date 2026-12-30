@@ -10,6 +10,5 @@ pub struct Series {
     pub description: String,
     pub id: i64,
     pub name: String,
-    pub tags: Vec<String>,
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
 }

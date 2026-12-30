@@ -162,7 +162,6 @@ func (c *Client) SearchForumPosts(ctx context.Context, params SearchForumPostsPa
 // SearchSeriesParams holds the query parameters of SearchSeries
 type SearchSeriesParams struct {
 	Name             *string
-	Tags             []string
 	OrderByColumn    SeriesSearchOrderByColumn
 	OrderByDirection OrderByDirection
 	Page             int32
@@ -176,7 +175,6 @@ func (c *Client) SearchSeries(ctx context.Context, params SearchSeriesParams) (*
 		path:   "/api/search/series",
 		query: []param{
 			{"name", params.Name},
-			{"tags[]", params.Tags},
 			{"order_by_column", params.OrderByColumn},
 			{"order_by_direction", params.OrderByDirection},
 			{"page", params.Page},

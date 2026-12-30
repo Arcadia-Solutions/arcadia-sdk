@@ -20,9 +20,6 @@ public sealed record Series
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    [JsonPropertyName("tags")]
-    public required List<string> Tags { get; init; }
-
     [JsonPropertyName("updated_at")]
     public required DateTimeOffset UpdatedAt { get; init; }
 

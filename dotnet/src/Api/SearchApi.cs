@@ -86,7 +86,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
-    public Task<SearchSeries200Response> SearchSeriesAsync(SeriesSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, int page, int pageSize, string? name = null, List<string>? tags = null, CancellationToken cancellationToken = default) =>
+    public Task<SearchSeries200Response> SearchSeriesAsync(SeriesSearchOrderByColumn orderByColumn, OrderByDirection orderByDirection, int page, int pageSize, string? name = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<SearchSeries200Response>(new("GET", "/api/search/series")
         {
             Query =
@@ -96,7 +96,6 @@ public sealed partial class ArcadiaClient
                 ("page", page),
                 ("page_size", pageSize),
                 ("name", name),
-                ("tags[]", tags),
             ],
         }, cancellationToken);
 

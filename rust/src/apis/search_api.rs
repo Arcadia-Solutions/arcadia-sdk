@@ -120,17 +120,9 @@ pub async fn search_series(
     page: i32,
     page_size: i32,
     name: Option<&str>,
-    tags: Option<Vec<String>>,
 ) -> Result<models::SearchSeries200Response, Error> {
     let builder = super::request(configuration, Method::GET, "/api/search/series")
         .query(&[("name", name)])
-        .query(
-            &tags
-                .iter()
-                .flatten()
-                .map(|value| ("tags[]", value))
-                .collect::<Vec<_>>(),
-        )
         .query(&[("order_by_column", order_by_column)])
         .query(&[("order_by_direction", order_by_direction)])
         .query(&[("page", page)])

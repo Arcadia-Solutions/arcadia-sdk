@@ -5,5 +5,4 @@ type UserCreatedSeries struct {
 	Covers      []string `json:"covers"`
 	Description string   `json:"description"`
 	Name        string   `json:"name"`
-	Tags        []string `json:"tags"`
 }

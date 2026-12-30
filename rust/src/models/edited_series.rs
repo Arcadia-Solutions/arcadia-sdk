@@ -7,5 +7,4 @@ pub struct EditedSeries {
     pub description: String,
     pub id: i64,
     pub name: String,
-    pub tags: Vec<String>,
 }
