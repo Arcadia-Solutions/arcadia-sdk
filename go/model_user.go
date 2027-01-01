@@ -32,7 +32,6 @@ type User struct {
 	Leeching                       int32            `json:"leeching"`
 	MaxSnatchesPerDay              *int32           `json:"max_snatches_per_day,omitempty"`
 	Passkey                        string           `json:"passkey"`
-	PasswordHash                   string           `json:"password_hash"`
 	Permissions                    []UserPermission `json:"permissions"`
 	RealDownloaded                 int64            `json:"real_downloaded"`
 	RealUploaded                   int64            `json:"real_uploaded"`

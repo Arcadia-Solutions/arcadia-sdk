@@ -36,7 +36,6 @@ pub struct User {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_snatches_per_day: Option<i32>,
     pub passkey: String,
-    pub password_hash: String,
     pub permissions: Vec<models::UserPermission>,
     pub real_downloaded: i64,
     pub real_uploaded: i64,

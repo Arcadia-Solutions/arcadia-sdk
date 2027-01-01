@@ -77,9 +77,6 @@ public sealed record User
     [JsonPropertyName("passkey")]
     public required string Passkey { get; init; }
 
-    [JsonPropertyName("password_hash")]
-    public required string PasswordHash { get; init; }
-
     [JsonPropertyName("permissions")]
     public required List<UserPermission> Permissions { get; init; }
 

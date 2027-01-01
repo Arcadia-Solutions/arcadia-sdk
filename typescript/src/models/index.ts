@@ -4773,7 +4773,6 @@ export interface User {
     leeching: number;
     max_snatches_per_day?: number | null;
     passkey: string;
-    password_hash: string;
     permissions: Array<UserPermission>;
     real_downloaded: number;
     real_uploaded: number;
