@@ -9,6 +9,7 @@ export class UserApi extends BaseAPI {
         const response = await this.send('PUT', '/api/users/password', { body: params.body, }, init);
         return response.json();
     }
+    /** The result of the check is not stored */
     async checkUserRegistrationIp(params: { id: number; }, init?: RequestInit): Promise<CheckUserRegistrationIp200Response> {
         const response = await this.send('GET', '/api/users/{id}/registration-ip/check', { path: { id: params.id }, }, init);
         return response.json();
@@ -25,6 +26,7 @@ export class UserApi extends BaseAPI {
         const response = await this.send('POST', '/api/users/{id}/password-reset-token', { path: { id: params.id }, }, init);
         return response.json();
     }
+    /** Returns a new secret, only saved once confirmed with a code of the TOTP app */
     async createTwoFactorAuthenticationSecret(init?: RequestInit): Promise<CreateTwoFactorAuthenticationSecret200Response> {
         const response = await this.send('POST', '/api/users/two-factor-authentication', { }, init);
         return response.json();
@@ -61,6 +63,7 @@ export class UserApi extends BaseAPI {
         const response = await this.send('PUT', '/api/users/two-factor-authentication', { body: params.body, }, init);
         return response.json();
     }
+    /** The API keys of the current user */
     async getAPIKeys(init?: RequestInit): Promise<GetAPIKeys200Response> {
         const response = await this.send('GET', '/api/users/api-keys', { }, init);
         return response.json();
@@ -81,6 +84,7 @@ export class UserApi extends BaseAPI {
         const response = await this.send('GET', '/api/users/{id}/permissions', { path: { id: params.id }, }, init);
         return response.json();
     }
+    /** The registration ip of the user and its stored check */
     async getUserRegistrationIp(params: { id: number; }, init?: RequestInit): Promise<GetUserRegistrationIp200Response> {
         const response = await this.send('GET', '/api/users/{id}/registration-ip', { path: { id: params.id }, }, init);
         return response.json();

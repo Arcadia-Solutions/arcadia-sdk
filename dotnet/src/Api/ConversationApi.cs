@@ -2,6 +2,7 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
+    /// <summary>Creates the conversation with its first message</summary>
     public Task<CreateConversation201Response> CreateConversationAsync(UserCreatedConversation userCreatedConversation, CancellationToken cancellationToken = default) =>
         SendJsonAsync<CreateConversation201Response>(new("POST", "/api/conversations")
         {

@@ -2,6 +2,7 @@ use super::{Error, configuration::Configuration};
 use crate::models;
 use reqwest::Method;
 
+/// Checks and stores the registration ips that were never checked
 pub async fn check_missing_registration_ips(
     configuration: &Configuration,
 ) -> Result<models::CheckMissingRegistrationIps200Response, Error> {
@@ -13,6 +14,7 @@ pub async fn check_missing_registration_ips(
     super::send_json(builder).await
 }
 
+/// Deletes the title groups without any undeleted torrent nor torrent request
 pub async fn delete_empty_title_groups(
     configuration: &Configuration,
     delete_empty_title_groups_request: models::DeleteEmptyTitleGroupsRequest,
@@ -26,6 +28,7 @@ pub async fn delete_empty_title_groups(
     super::send_json(builder).await
 }
 
+/// Creates the missing ratings of every title group's external links, they are fetched in the background
 pub async fn fetch_missing_public_ratings(
     configuration: &Configuration,
 ) -> Result<models::FetchMissingPublicRatings200Response, Error> {
@@ -37,6 +40,7 @@ pub async fn fetch_missing_public_ratings(
     super::send_json(builder).await
 }
 
+/// The title groups without any undeleted torrent nor torrent request
 pub async fn get_empty_title_groups(
     configuration: &Configuration,
     created_after: Option<chrono::DateTime<chrono::FixedOffset>>,

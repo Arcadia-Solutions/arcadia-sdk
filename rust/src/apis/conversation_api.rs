@@ -2,6 +2,7 @@ use super::{Error, configuration::Configuration};
 use crate::models;
 use reqwest::Method;
 
+/// Creates the conversation with its first message
 pub async fn create_conversation(
     configuration: &Configuration,
     user_created_conversation: models::UserCreatedConversation,

@@ -73,7 +73,7 @@ func (c *Client) GetCollage(ctx context.Context, params GetCollageParams) (*GetC
 	})
 }
 
-// InsertsEntriesIntoACollage sends POST /api/collages/entries
+// InsertsEntriesIntoACollage Returns the collages the entries were added to
 func (c *Client) InsertsEntriesIntoACollage(ctx context.Context, userCreatedCollageEntry []UserCreatedCollageEntry) (*InsertsEntriesIntoACollage201Response, error) {
 	return sendJSON[*InsertsEntriesIntoACollage201Response](ctx, c, request{
 		method: http.MethodPost,

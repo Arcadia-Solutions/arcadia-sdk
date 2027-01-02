@@ -154,7 +154,7 @@ func (c *Client) MergeTitleGroups(ctx context.Context, params MergeTitleGroupsPa
 	})
 }
 
-// RefetchTitleGroupPublicRatings sends POST /api/title-groups/public-ratings/refetch
+// RefetchTitleGroupPublicRatings Asks the providers for the ratings, and returns the title group's ratings and the failures of the providers
 func (c *Client) RefetchTitleGroupPublicRatings(ctx context.Context, refetchTitleGroupPublicRatingsRequest RefetchTitleGroupPublicRatingsRequest) (*RefetchTitleGroupPublicRatings200Response, error) {
 	return sendJSON[*RefetchTitleGroupPublicRatings200Response](ctx, c, request{
 		method: http.MethodPost,

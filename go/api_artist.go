@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-// CreateArtists sends POST /api/artists
+// CreateArtists Returns the artists in the same order as the ones sent. An artist that already exists is returned as it is, which can be seen with its `created_at` attribute.
 func (c *Client) CreateArtists(ctx context.Context, userCreatedArtist []UserCreatedArtist) (*CreateArtists201Response, error) {
 	return sendJSON[*CreateArtists201Response](ctx, c, request{
 		method: http.MethodPost,
@@ -62,7 +62,7 @@ type GetTopArtistsParams struct {
 	TagMatchMode TagMatchMode
 }
 
-// GetTopArtists sends GET /api/artists/top
+// GetTopArtists The artists whose title groups were snatched the most in the period, cached when they are not filtered by tags
 func (c *Client) GetTopArtists(ctx context.Context, params GetTopArtistsParams) (*GetTopArtists200Response, error) {
 	return sendJSON[*GetTopArtists200Response](ctx, c, request{
 		method: http.MethodGet,
@@ -83,7 +83,7 @@ type GetTopArtistsOfCustomPeriodParams struct {
 	TagMatchMode TagMatchMode
 }
 
-// GetTopArtistsOfCustomPeriod sends GET /api/artists/top/custom-period
+// GetTopArtistsOfCustomPeriod The artists whose title groups were snatched the most between the two dates
 func (c *Client) GetTopArtistsOfCustomPeriod(ctx context.Context, params GetTopArtistsOfCustomPeriodParams) (*GetTopArtists200Response, error) {
 	return sendJSON[*GetTopArtists200Response](ctx, c, request{
 		method: http.MethodGet,

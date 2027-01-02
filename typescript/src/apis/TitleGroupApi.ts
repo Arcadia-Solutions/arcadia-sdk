@@ -49,6 +49,7 @@ export class TitleGroupApi extends BaseAPI {
     async mergeTitleGroups(params: { source_title_group_id: number; target_title_group_id: number; }, init?: RequestInit): Promise<void> {
         await this.send('POST', '/api/title-groups/merge', { query: { source_title_group_id: params.source_title_group_id, target_title_group_id: params.target_title_group_id }, }, init);
     }
+    /** Asks the providers for the ratings, and returns the title group\'s ratings and the failures of the providers */
     async refetchTitleGroupPublicRatings(params: { body: RefetchTitleGroupPublicRatingsRequest; }, init?: RequestInit): Promise<RefetchTitleGroupPublicRatings200Response> {
         const response = await this.send('POST', '/api/title-groups/public-ratings/refetch', { body: params.body, }, init);
         return response.json();

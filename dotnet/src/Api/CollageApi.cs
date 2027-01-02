@@ -42,6 +42,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>Returns the collages the entries were added to</summary>
     public Task<InsertsEntriesIntoACollage201Response> InsertsEntriesIntoACollageAsync(List<UserCreatedCollageEntry> userCreatedCollageEntry, CancellationToken cancellationToken = default) =>
         SendJsonAsync<InsertsEntriesIntoACollage201Response>(new("POST", "/api/collages/entries")
         {

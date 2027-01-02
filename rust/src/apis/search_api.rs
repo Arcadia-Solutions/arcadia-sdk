@@ -435,7 +435,7 @@ pub async fn search_users(
 pub async fn search_users_lite(
     configuration: &Configuration,
     username: &str,
-) -> Result<models::SearchUsersLite200Response, Error> {
+) -> Result<models::GetForumSubCategoryAllowedPosters200Response, Error> {
     let builder = super::request(configuration, Method::GET, "/api/search/users/lite")
         .query(&[("username", username)]);
     super::send_json(builder).await

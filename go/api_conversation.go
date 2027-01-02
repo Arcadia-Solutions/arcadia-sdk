@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-// CreateConversation sends POST /api/conversations
+// CreateConversation Creates the conversation with its first message
 func (c *Client) CreateConversation(ctx context.Context, userCreatedConversation UserCreatedConversation) (*CreateConversation201Response, error) {
 	return sendJSON[*CreateConversation201Response](ctx, c, request{
 		method: http.MethodPost,

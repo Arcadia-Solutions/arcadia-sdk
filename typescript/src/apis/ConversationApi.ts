@@ -2,6 +2,7 @@ import { BaseAPI } from '../runtime.js';
 import type { CreateConversation201Response, CreateConversationMessage201Response, CreateMassConversation200Response, DeleteConversationsForm, GetConversation200Response, MassMessageRequest, UpdateConversationsReadStatusForm, UserCreatedConversation, UserCreatedConversationMessage } from '../models/index.js';
 
 export class ConversationApi extends BaseAPI {
+    /** Creates the conversation with its first message */
     async createConversation(params: { body: UserCreatedConversation; }, init?: RequestInit): Promise<CreateConversation201Response> {
         const response = await this.send('POST', '/api/conversations', { body: params.body, }, init);
         return response.json();

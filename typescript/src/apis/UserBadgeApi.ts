@@ -17,10 +17,12 @@ export class UserBadgeApi extends BaseAPI {
         const response = await this.send('PUT', '/api/user-badges', { body: params.body, }, init);
         return response.json();
     }
+    /** The secret badges are hidden from the viewers lacking the `view_invisible_user_badges` permission */
     async listUserBadges(init?: RequestInit): Promise<ListUserBadges200Response> {
         const response = await this.send('GET', '/api/user-badges', { }, init);
         return response.json();
     }
+    /** The user and every badge they earned, most recently earned first */
     async listUserEarnedBadges(params: { user_id: number; }, init?: RequestInit): Promise<ListUserEarnedBadges200Response> {
         const response = await this.send('GET', '/api/user-badges/earned', { query: { user_id: params.user_id }, }, init);
         return response.json();

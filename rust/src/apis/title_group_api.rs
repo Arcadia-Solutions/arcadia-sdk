@@ -137,6 +137,7 @@ pub async fn merge_title_groups(
     super::send(builder).await.map(drop)
 }
 
+/// Asks the providers for the ratings, and returns the title group's ratings and the failures of the providers
 pub async fn refetch_title_group_public_ratings(
     configuration: &Configuration,
     refetch_title_group_public_ratings_request: models::RefetchTitleGroupPublicRatingsRequest,

@@ -26,9 +26,11 @@ public sealed partial class ArcadiaClient
             Body = editedUserBadge,
         }, cancellationToken);
 
+    /// <summary>The secret badges are hidden from the viewers lacking the `view_invisible_user_badges` permission</summary>
     public Task<ListUserBadges200Response> ListUserBadgesAsync(CancellationToken cancellationToken = default) =>
         SendJsonAsync<ListUserBadges200Response>(new("GET", "/api/user-badges"), cancellationToken);
 
+    /// <summary>The user and every badge they earned, most recently earned first</summary>
     public Task<ListUserEarnedBadges200Response> ListUserEarnedBadgesAsync(int userId, CancellationToken cancellationToken = default) =>
         SendJsonAsync<ListUserEarnedBadges200Response>(new("GET", "/api/user-badges/earned")
         {

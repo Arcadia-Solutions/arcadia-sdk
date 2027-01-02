@@ -1755,7 +1755,7 @@ export interface GetForumStats200Response {
 }
 
 export interface GetForumSubCategoryAllowedPosters200Response {
-    data: Array<UserLiteAvatar>;
+    data: Array<UserLite>;
     side_effects: Array<SideEffect>;
 }
 
@@ -3620,11 +3620,6 @@ export interface SearchUserTorrentRequestComments200Response {
 
 export interface SearchUsers200Response {
     data: PaginatedResultsUserSearchResult;
-    side_effects: Array<SideEffect>;
-}
-
-export interface SearchUsersLite200Response {
-    data: Array<UserLite>;
     side_effects: Array<SideEffect>;
 }
 

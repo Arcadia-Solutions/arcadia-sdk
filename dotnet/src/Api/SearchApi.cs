@@ -265,8 +265,8 @@ public sealed partial class ArcadiaClient
             Body = searchUsersQuery,
         }, cancellationToken);
 
-    public Task<SearchUsersLite200Response> SearchUsersLiteAsync(string username, CancellationToken cancellationToken = default) =>
-        SendJsonAsync<SearchUsersLite200Response>(new("GET", "/api/search/users/lite")
+    public Task<GetForumSubCategoryAllowedPosters200Response> SearchUsersLiteAsync(string username, CancellationToken cancellationToken = default) =>
+        SendJsonAsync<GetForumSubCategoryAllowedPosters200Response>(new("GET", "/api/search/users/lite")
         {
             Query =
             [

@@ -37,7 +37,7 @@ type GetTorrentStatsParams struct {
 	GroupBy  TorrentStatsGroupBy
 }
 
-// GetTorrentStats sends GET /api/stats/torrents
+// GetTorrentStats Only returns the deleted torrents and the title groups per release year when no grouping is selected
 func (c *Client) GetTorrentStats(ctx context.Context, params GetTorrentStatsParams) (*GetTorrentStats200Response, error) {
 	return sendJSON[*GetTorrentStats200Response](ctx, c, request{
 		method: http.MethodGet,

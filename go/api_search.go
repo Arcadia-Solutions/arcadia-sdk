@@ -496,8 +496,8 @@ type SearchUsersLiteParams struct {
 }
 
 // SearchUsersLite sends GET /api/search/users/lite
-func (c *Client) SearchUsersLite(ctx context.Context, params SearchUsersLiteParams) (*SearchUsersLite200Response, error) {
-	return sendJSON[*SearchUsersLite200Response](ctx, c, request{
+func (c *Client) SearchUsersLite(ctx context.Context, params SearchUsersLiteParams) (*GetForumSubCategoryAllowedPosters200Response, error) {
+	return sendJSON[*GetForumSubCategoryAllowedPosters200Response](ctx, c, request{
 		method: http.MethodGet,
 		path:   "/api/search/users/lite",
 		query: []param{

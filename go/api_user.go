@@ -24,7 +24,7 @@ func (c *Client) ChangeUserPassword(ctx context.Context, userChangedPassword Use
 	})
 }
 
-// CheckUserRegistrationIp sends GET /api/users/{id}/registration-ip/check
+// CheckUserRegistrationIp The result of the check is not stored
 func (c *Client) CheckUserRegistrationIp(ctx context.Context, id int32) (*CheckUserRegistrationIp200Response, error) {
 	return sendJSON[*CheckUserRegistrationIp200Response](ctx, c, request{
 		method:     http.MethodGet,
@@ -59,7 +59,7 @@ func (c *Client) CreatePasswordResetToken(ctx context.Context, id int32) (*Creat
 	})
 }
 
-// CreateTwoFactorAuthenticationSecret sends POST /api/users/two-factor-authentication
+// CreateTwoFactorAuthenticationSecret Returns a new secret, only saved once confirmed with a code of the TOTP app
 func (c *Client) CreateTwoFactorAuthenticationSecret(ctx context.Context) (*CreateTwoFactorAuthenticationSecret200Response, error) {
 	return sendJSON[*CreateTwoFactorAuthenticationSecret200Response](ctx, c, request{
 		method: http.MethodPost,
@@ -167,7 +167,7 @@ func (c *Client) EnableTwoFactorAuthentication(ctx context.Context, enableTwoFac
 	})
 }
 
-// GetAPIKeys sends GET /api/users/api-keys
+// GetAPIKeys The API keys of the current user
 func (c *Client) GetAPIKeys(ctx context.Context) (*GetAPIKeys200Response, error) {
 	return sendJSON[*GetAPIKeys200Response](ctx, c, request{
 		method: http.MethodGet,
@@ -226,7 +226,7 @@ func (c *Client) GetUserPermissions(ctx context.Context, id int32) (*GetUserPerm
 	})
 }
 
-// GetUserRegistrationIp sends GET /api/users/{id}/registration-ip
+// GetUserRegistrationIp The registration ip of the user and its stored check
 func (c *Client) GetUserRegistrationIp(ctx context.Context, id int32) (*GetUserRegistrationIp200Response, error) {
 	return sendJSON[*GetUserRegistrationIp200Response](ctx, c, request{
 		method:     http.MethodGet,

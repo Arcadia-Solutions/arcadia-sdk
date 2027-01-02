@@ -20,6 +20,7 @@ export class CollageApi extends BaseAPI {
         const response = await this.send('GET', '/api/collages', { query: { id: params.id }, }, init);
         return response.json();
     }
+    /** Returns the collages the entries were added to */
     async insertsEntriesIntoACollage(params: { body: Array<UserCreatedCollageEntry>; }, init?: RequestInit): Promise<InsertsEntriesIntoACollage201Response> {
         const response = await this.send('POST', '/api/collages/entries', { body: params.body, }, init);
         return response.json();

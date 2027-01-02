@@ -38,6 +38,7 @@ pub async fn edit_user_badge(
     super::send_json(builder).await
 }
 
+/// The secret badges are hidden from the viewers lacking the `view_invisible_user_badges` permission
 pub async fn list_user_badges(
     configuration: &Configuration,
 ) -> Result<models::ListUserBadges200Response, Error> {
@@ -45,6 +46,7 @@ pub async fn list_user_badges(
     super::send_json(builder).await
 }
 
+/// The user and every badge they earned, most recently earned first
 pub async fn list_user_earned_badges(
     configuration: &Configuration,
     user_id: i32,

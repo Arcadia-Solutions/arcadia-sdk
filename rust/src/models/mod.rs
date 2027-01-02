@@ -1398,9 +1398,9 @@ pub use self::get_forum_post_reaction_users_200_response::GetForumPostReactionUs
 pub mod get_forum_stats_200_response;
 #[cfg(feature = "stats")]
 pub use self::get_forum_stats_200_response::GetForumStats200Response;
-#[cfg(feature = "forum")]
+#[cfg(any(feature = "forum", feature = "search"))]
 pub mod get_forum_sub_category_allowed_posters_200_response;
-#[cfg(feature = "forum")]
+#[cfg(any(feature = "forum", feature = "search"))]
 pub use self::get_forum_sub_category_allowed_posters_200_response::GetForumSubCategoryAllowedPosters200Response;
 #[cfg(feature = "full")]
 pub mod get_forum_sub_category_allowed_posters_query;
@@ -2506,10 +2506,6 @@ pub use self::search_user_torrent_request_comments_200_response::SearchUserTorre
 pub mod search_users_200_response;
 #[cfg(feature = "search")]
 pub use self::search_users_200_response::SearchUsers200Response;
-#[cfg(feature = "search")]
-pub mod search_users_lite_200_response;
-#[cfg(feature = "search")]
-pub use self::search_users_lite_200_response::SearchUsersLite200Response;
 #[cfg(feature = "search")]
 pub mod search_users_query;
 #[cfg(feature = "search")]

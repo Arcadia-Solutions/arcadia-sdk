@@ -15,6 +15,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>Only returns the deleted torrents and the title groups per release year when no grouping is selected</summary>
     public Task<GetTorrentStats200Response> GetTorrentStatsAsync(DateOnly from, DateOnly to, StatsInterval interval, TorrentStatsGroupBy groupBy, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTorrentStats200Response>(new("GET", "/api/stats/torrents")
         {

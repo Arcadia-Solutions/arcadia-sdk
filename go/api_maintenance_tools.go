@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// CheckMissingRegistrationIps sends POST /api/maintenance-tools/check-missing-registration-ips
+// CheckMissingRegistrationIps Checks and stores the registration ips that were never checked
 func (c *Client) CheckMissingRegistrationIps(ctx context.Context) (*CheckMissingRegistrationIps200Response, error) {
 	return sendJSON[*CheckMissingRegistrationIps200Response](ctx, c, request{
 		method: http.MethodPost,
@@ -14,7 +14,7 @@ func (c *Client) CheckMissingRegistrationIps(ctx context.Context) (*CheckMissing
 	})
 }
 
-// DeleteEmptyTitleGroups sends POST /api/maintenance-tools/delete-empty-title-groups
+// DeleteEmptyTitleGroups Deletes the title groups without any undeleted torrent nor torrent request
 func (c *Client) DeleteEmptyTitleGroups(ctx context.Context, deleteEmptyTitleGroupsRequest DeleteEmptyTitleGroupsRequest) (*DeleteEmptyTitleGroups200Response, error) {
 	return sendJSON[*DeleteEmptyTitleGroups200Response](ctx, c, request{
 		method: http.MethodPost,
@@ -23,7 +23,7 @@ func (c *Client) DeleteEmptyTitleGroups(ctx context.Context, deleteEmptyTitleGro
 	})
 }
 
-// FetchMissingPublicRatings sends POST /api/maintenance-tools/fetch-missing-public-ratings
+// FetchMissingPublicRatings Creates the missing ratings of every title group's external links, they are fetched in the background
 func (c *Client) FetchMissingPublicRatings(ctx context.Context) (*FetchMissingPublicRatings200Response, error) {
 	return sendJSON[*FetchMissingPublicRatings200Response](ctx, c, request{
 		method: http.MethodPost,
@@ -38,7 +38,7 @@ type GetEmptyTitleGroupsParams struct {
 	CountOnly     *bool      // Only return the amount, `title_groups` is then empty
 }
 
-// GetEmptyTitleGroups sends GET /api/maintenance-tools/empty-title-groups
+// GetEmptyTitleGroups The title groups without any undeleted torrent nor torrent request
 func (c *Client) GetEmptyTitleGroups(ctx context.Context, params GetEmptyTitleGroupsParams) (*GetEmptyTitleGroups200Response, error) {
 	return sendJSON[*GetEmptyTitleGroups200Response](ctx, c, request{
 		method: http.MethodGet,

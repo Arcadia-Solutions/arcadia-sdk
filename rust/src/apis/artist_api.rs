@@ -2,6 +2,7 @@ use super::{Error, configuration::Configuration};
 use crate::models;
 use reqwest::Method;
 
+/// Returns the artists in the same order as the ones sent. An artist that already exists is returned as it is, which can be seen with its `created_at` attribute.
 pub async fn create_artists(
     configuration: &Configuration,
     user_created_artist: Vec<models::UserCreatedArtist>,
@@ -33,6 +34,7 @@ pub async fn get_artist(
     super::send_json(builder).await
 }
 
+/// The artists whose title groups were snatched the most in the period, cached when they are not filtered by tags
 pub async fn get_top_artists(
     configuration: &Configuration,
     period: models::TopPeriod,
@@ -52,6 +54,7 @@ pub async fn get_top_artists(
     super::send_json(builder).await
 }
 
+/// The artists whose title groups were snatched the most between the two dates
 pub async fn get_top_artists_of_custom_period(
     configuration: &Configuration,
     from: chrono::NaiveDate,

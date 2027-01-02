@@ -149,6 +149,7 @@ pub async fn edit_torrent_factors(
     super::send(builder).await.map(drop)
 }
 
+/// The title groups whose torrents were snatched the most in the period, cached when they are not filtered by tags
 pub async fn get_top_title_groups(
     configuration: &Configuration,
     period: models::TopPeriod,
@@ -168,6 +169,7 @@ pub async fn get_top_title_groups(
     super::send_json(builder).await
 }
 
+/// The title groups whose torrents were snatched the most between the two dates
 pub async fn get_top_title_groups_of_custom_period(
     configuration: &Configuration,
     from: chrono::NaiveDate,
@@ -193,6 +195,7 @@ pub async fn get_top_title_groups_of_custom_period(
     super::send_json(builder).await
 }
 
+/// The activities of every user on the torrent
 pub async fn get_torrent_activities(
     configuration: &Configuration,
     torrent_id: i32,

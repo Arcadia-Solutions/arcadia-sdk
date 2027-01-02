@@ -19,6 +19,7 @@ pub async fn get_forum_stats(
     super::send_json(builder).await
 }
 
+/// Only returns the deleted torrents and the title groups per release year when no grouping is selected
 pub async fn get_torrent_stats(
     configuration: &Configuration,
     from: chrono::NaiveDate,

@@ -146,7 +146,7 @@ type GetTopTitleGroupsParams struct {
 	TagMatchMode TagMatchMode
 }
 
-// GetTopTitleGroups sends GET /api/torrents/top
+// GetTopTitleGroups The title groups whose torrents were snatched the most in the period, cached when they are not filtered by tags
 func (c *Client) GetTopTitleGroups(ctx context.Context, params GetTopTitleGroupsParams) (*GetTopTitleGroups200Response, error) {
 	return sendJSON[*GetTopTitleGroups200Response](ctx, c, request{
 		method: http.MethodGet,
@@ -167,7 +167,7 @@ type GetTopTitleGroupsOfCustomPeriodParams struct {
 	TagMatchMode TagMatchMode
 }
 
-// GetTopTitleGroupsOfCustomPeriod sends GET /api/torrents/top/custom-period
+// GetTopTitleGroupsOfCustomPeriod The title groups whose torrents were snatched the most between the two dates
 func (c *Client) GetTopTitleGroupsOfCustomPeriod(ctx context.Context, params GetTopTitleGroupsOfCustomPeriodParams) (*GetTopTitleGroups200Response, error) {
 	return sendJSON[*GetTopTitleGroups200Response](ctx, c, request{
 		method: http.MethodGet,
@@ -190,7 +190,7 @@ type GetTorrentActivitiesParams struct {
 	OrderByDirection OrderByDirection
 }
 
-// GetTorrentActivities sends GET /api/torrents/activities
+// GetTorrentActivities The activities of every user on the torrent
 func (c *Client) GetTorrentActivities(ctx context.Context, params GetTorrentActivitiesParams) (*GetTorrentActivities200Response, error) {
 	return sendJSON[*GetTorrentActivities200Response](ctx, c, request{
 		method: http.MethodGet,

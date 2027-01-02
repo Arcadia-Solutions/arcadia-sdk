@@ -25,6 +25,7 @@ pub async fn change_user_password(
     super::send_json(builder).await
 }
 
+/// The result of the check is not stored
 pub async fn check_user_registration_ip(
     configuration: &Configuration,
     id: i32,
@@ -65,6 +66,7 @@ pub async fn create_password_reset_token(
     super::send_json(builder).await
 }
 
+/// Returns a new secret, only saved once confirmed with a code of the TOTP app
 pub async fn create_two_factor_authentication_secret(
     configuration: &Configuration,
 ) -> Result<models::CreateTwoFactorAuthenticationSecret200Response, Error> {
@@ -204,6 +206,7 @@ pub async fn enable_two_factor_authentication(
     super::send_json(builder).await
 }
 
+/// The API keys of the current user
 pub async fn get_api_keys(
     configuration: &Configuration,
 ) -> Result<models::GetApiKeys200Response, Error> {
@@ -251,6 +254,7 @@ pub async fn get_user_permissions(
     super::send_json(builder).await
 }
 
+/// The registration ip of the user and its stored check
 pub async fn get_user_registration_ip(
     configuration: &Configuration,
     id: i32,

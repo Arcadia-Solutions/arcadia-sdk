@@ -41,7 +41,7 @@ func (c *Client) EditUserBadge(ctx context.Context, editedUserBadge EditedUserBa
 	})
 }
 
-// ListUserBadges sends GET /api/user-badges
+// ListUserBadges The secret badges are hidden from the viewers lacking the `view_invisible_user_badges` permission
 func (c *Client) ListUserBadges(ctx context.Context) (*ListUserBadges200Response, error) {
 	return sendJSON[*ListUserBadges200Response](ctx, c, request{
 		method: http.MethodGet,
@@ -54,7 +54,7 @@ type ListUserEarnedBadgesParams struct {
 	UserId int32
 }
 
-// ListUserEarnedBadges sends GET /api/user-badges/earned
+// ListUserEarnedBadges The user and every badge they earned, most recently earned first
 func (c *Client) ListUserEarnedBadges(ctx context.Context, params ListUserEarnedBadgesParams) (*ListUserEarnedBadges200Response, error) {
 	return sendJSON[*ListUserEarnedBadges200Response](ctx, c, request{
 		method: http.MethodGet,

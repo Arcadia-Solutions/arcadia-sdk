@@ -2,6 +2,7 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
+    /// <summary>Returns the artists in the same order as the ones sent. An artist that already exists is returned as it is, which can be seen with its `created_at` attribute.</summary>
     public Task<CreateArtists201Response> CreateArtistsAsync(List<UserCreatedArtist> userCreatedArtist, CancellationToken cancellationToken = default) =>
         SendJsonAsync<CreateArtists201Response>(new("POST", "/api/artists")
         {
@@ -32,6 +33,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>The artists whose title groups were snatched the most in the period, cached when they are not filtered by tags</summary>
     public Task<GetTopArtists200Response> GetTopArtistsAsync(TopPeriod period, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTopArtists200Response>(new("GET", "/api/artists/top")
         {
@@ -43,6 +45,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>The artists whose title groups were snatched the most between the two dates</summary>
     public Task<GetTopArtists200Response> GetTopArtistsOfCustomPeriodAsync(DateOnly from, DateOnly to, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTopArtists200Response>(new("GET", "/api/artists/top/custom-period")
         {

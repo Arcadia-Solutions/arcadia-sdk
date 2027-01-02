@@ -95,6 +95,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>Asks the providers for the ratings, and returns the title group's ratings and the failures of the providers</summary>
     public Task<RefetchTitleGroupPublicRatings200Response> RefetchTitleGroupPublicRatingsAsync(RefetchTitleGroupPublicRatingsRequest refetchTitleGroupPublicRatingsRequest, CancellationToken cancellationToken = default) =>
         SendJsonAsync<RefetchTitleGroupPublicRatings200Response>(new("POST", "/api/title-groups/public-ratings/refetch")
         {

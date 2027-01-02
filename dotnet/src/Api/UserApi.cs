@@ -15,6 +15,7 @@ public sealed partial class ArcadiaClient
             Body = userChangedPassword,
         }, cancellationToken);
 
+    /// <summary>The result of the check is not stored</summary>
     public Task<CheckUserRegistrationIp200Response> CheckUserRegistrationIpAsync(int id, CancellationToken cancellationToken = default) =>
         SendJsonAsync<CheckUserRegistrationIp200Response>(new("GET", "/api/users/{id}/registration-ip/check")
         {
@@ -36,6 +37,7 @@ public sealed partial class ArcadiaClient
             PathParameters = [("id", id)],
         }, cancellationToken);
 
+    /// <summary>Returns a new secret, only saved once confirmed with a code of the TOTP app</summary>
     public Task<CreateTwoFactorAuthenticationSecret200Response> CreateTwoFactorAuthenticationSecretAsync(CancellationToken cancellationToken = default) =>
         SendJsonAsync<CreateTwoFactorAuthenticationSecret200Response>(new("POST", "/api/users/two-factor-authentication"), cancellationToken);
 
@@ -105,6 +107,7 @@ public sealed partial class ArcadiaClient
             Body = enableTwoFactorAuthentication,
         }, cancellationToken);
 
+    /// <summary>The API keys of the current user</summary>
     public Task<GetAPIKeys200Response> GetAPIKeysAsync(CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetAPIKeys200Response>(new("GET", "/api/users/api-keys"), cancellationToken);
 
@@ -136,6 +139,7 @@ public sealed partial class ArcadiaClient
             PathParameters = [("id", id)],
         }, cancellationToken);
 
+    /// <summary>The registration ip of the user and its stored check</summary>
     public Task<GetUserRegistrationIp200Response> GetUserRegistrationIpAsync(int id, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetUserRegistrationIp200Response>(new("GET", "/api/users/{id}/registration-ip")
         {

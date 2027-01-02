@@ -44,6 +44,7 @@ pub async fn get_collage(
     super::send_json(builder).await
 }
 
+/// Returns the collages the entries were added to
 pub async fn inserts_entries_into_a_collage(
     configuration: &Configuration,
     user_created_collage_entry: Vec<models::UserCreatedCollageEntry>,

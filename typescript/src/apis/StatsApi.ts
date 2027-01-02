@@ -6,6 +6,7 @@ export class StatsApi extends BaseAPI {
         const response = await this.send('GET', '/api/stats/forum', { query: { from: params.from, to: params.to, interval: params.interval, group_by: params.group_by, metric: params.metric }, }, init);
         return response.json();
     }
+    /** Only returns the deleted torrents and the title groups per release year when no grouping is selected */
     async getTorrentStats(params: { from: string; to: string; interval: StatsInterval; group_by: TorrentStatsGroupBy; }, init?: RequestInit): Promise<GetTorrentStats200Response> {
         const response = await this.send('GET', '/api/stats/torrents', { query: { from: params.from, to: params.to, interval: params.interval, group_by: params.group_by }, }, init);
         return response.json();

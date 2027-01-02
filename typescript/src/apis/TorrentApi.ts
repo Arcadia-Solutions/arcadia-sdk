@@ -26,14 +26,17 @@ export class TorrentApi extends BaseAPI {
     async editTorrentFactors(params: { body: EditTorrentUpDownFactors; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/torrents/up-down-factors', { body: params.body, }, init);
     }
+    /** The title groups whose torrents were snatched the most in the period, cached when they are not filtered by tags */
     async getTopTitleGroups(params: { period: TopPeriod; tag_match_mode: TagMatchMode; tags?: Array<string>; }, init?: RequestInit): Promise<GetTopTitleGroups200Response> {
         const response = await this.send('GET', '/api/torrents/top', { query: { period: params.period, tags: params.tags, tag_match_mode: params.tag_match_mode }, }, init);
         return response.json();
     }
+    /** The title groups whose torrents were snatched the most between the two dates */
     async getTopTitleGroupsOfCustomPeriod(params: { from: string; to: string; tag_match_mode: TagMatchMode; tags?: Array<string>; }, init?: RequestInit): Promise<GetTopTitleGroups200Response> {
         const response = await this.send('GET', '/api/torrents/top/custom-period', { query: { from: params.from, to: params.to, tags: params.tags, tag_match_mode: params.tag_match_mode }, }, init);
         return response.json();
     }
+    /** The activities of every user on the torrent */
     async getTorrentActivities(params: { torrent_id: number; page: number; page_size: number; order_by_column: TorrentActivityOfTorrentOrderByColumn; order_by_direction: OrderByDirection; }, init?: RequestInit): Promise<GetTorrentActivities200Response> {
         const response = await this.send('GET', '/api/torrents/activities', { query: { torrent_id: params.torrent_id, page: params.page, page_size: params.page_size, order_by_column: params.order_by_column, order_by_direction: params.order_by_direction }, }, init);
         return response.json();

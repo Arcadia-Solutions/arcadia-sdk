@@ -78,6 +78,7 @@ public sealed partial class ArcadiaClient
             Body = editTorrentUpDownFactors,
         }, cancellationToken);
 
+    /// <summary>The title groups whose torrents were snatched the most in the period, cached when they are not filtered by tags</summary>
     public Task<GetTopTitleGroups200Response> GetTopTitleGroupsAsync(TopPeriod period, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTopTitleGroups200Response>(new("GET", "/api/torrents/top")
         {
@@ -89,6 +90,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>The title groups whose torrents were snatched the most between the two dates</summary>
     public Task<GetTopTitleGroups200Response> GetTopTitleGroupsOfCustomPeriodAsync(DateOnly from, DateOnly to, TagMatchMode tagMatchMode, List<string>? tags = null, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTopTitleGroups200Response>(new("GET", "/api/torrents/top/custom-period")
         {
@@ -101,6 +103,7 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    /// <summary>The activities of every user on the torrent</summary>
     public Task<GetTorrentActivities200Response> GetTorrentActivitiesAsync(int torrentId, int page, int pageSize, TorrentActivityOfTorrentOrderByColumn orderByColumn, OrderByDirection orderByDirection, CancellationToken cancellationToken = default) =>
         SendJsonAsync<GetTorrentActivities200Response>(new("GET", "/api/torrents/activities")
         {
