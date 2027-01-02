@@ -1,7 +1,10 @@
 import { BaseAPI } from '../runtime.js';
-import type { IRCAuthCallback200Response, IrcAuthRequest, Login, Login200Response, RefreshToken, Register, Register201Response, UserRequestedPasswordReset, UserResetPassword } from '../models/index.js';
+import type { IRCAuthCallback200Response, IrcAuthRequest, Login, Login200Response, RefreshToken, Register, Register201Response, UserConfirmedEmail, UserRequestedPasswordReset, UserResetPassword } from '../models/index.js';
 
 export class AuthApi extends BaseAPI {
+    async confirmEmail(params: { body: UserConfirmedEmail; }, init?: RequestInit): Promise<void> {
+        await this.send('POST', '/api/auth/confirm-email', { body: params.body, }, init);
+    }
     async iRCAuthCallback(params: { body: IrcAuthRequest; }, init?: RequestInit): Promise<IRCAuthCallback200Response> {
         const response = await this.send('POST', '/api/auth/irc', { body: params.body, }, init);
         return response.json();

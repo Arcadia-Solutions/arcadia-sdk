@@ -345,6 +345,14 @@ func (c *Client) SearchBonusPointsLogs(ctx context.Context, params SearchBonusPo
 	})
 }
 
+// SendEmailConfirmationLink sends POST /api/users/email-confirmation
+func (c *Client) SendEmailConfirmationLink(ctx context.Context) error {
+	return c.sendNoContent(ctx, request{
+		method: http.MethodPost,
+		path:   "/api/users/email-confirmation",
+	})
+}
+
 // SetUserCustomTitle sends PUT /api/users/{id}/custom-title
 func (c *Client) SetUserCustomTitle(ctx context.Context, id int32, updateUserCustomTitle UpdateUserCustomTitle) error {
 	return c.sendNoContent(ctx, request{

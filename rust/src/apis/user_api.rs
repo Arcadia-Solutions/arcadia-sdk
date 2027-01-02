@@ -363,6 +363,11 @@ pub async fn search_bonus_points_logs(
     super::send_json(builder).await
 }
 
+pub async fn send_email_confirmation_link(configuration: &Configuration) -> Result<(), Error> {
+    let builder = super::request(configuration, Method::POST, "/api/users/email-confirmation");
+    super::send(builder).await.map(drop)
+}
+
 pub async fn set_user_custom_title(
     configuration: &Configuration,
     id: i32,

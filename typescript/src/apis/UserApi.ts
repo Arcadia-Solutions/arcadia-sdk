@@ -115,6 +115,9 @@ export class UserApi extends BaseAPI {
         const response = await this.send('GET', '/api/users/bonus-points-logs', { query: { page: params.page, page_size: params.page_size, order_by_column: params.order_by_column, order_by_direction: params.order_by_direction, from_date: params.from_date, to_date: params.to_date, actions: params.actions, user_id: params.user_id }, }, init);
         return response.json();
     }
+    async sendEmailConfirmationLink(init?: RequestInit): Promise<void> {
+        await this.send('POST', '/api/users/email-confirmation', { }, init);
+    }
     async setUserCustomTitle(params: { id: number; body: UpdateUserCustomTitle; }, init?: RequestInit): Promise<void> {
         await this.send('PUT', '/api/users/{id}/custom-title', { path: { id: params.id }, body: params.body, }, init);
     }

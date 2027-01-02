@@ -3664,6 +3664,10 @@ pub use self::user_class_change::UserClassChange;
 pub mod user_class_lock_status;
 #[cfg(feature = "user")]
 pub use self::user_class_lock_status::UserClassLockStatus;
+#[cfg(feature = "auth")]
+pub mod user_confirmed_email;
+#[cfg(feature = "auth")]
+pub use self::user_confirmed_email::UserConfirmedEmail;
 #[cfg(feature = "advent-calendars")]
 pub mod user_created_advent_calendar;
 #[cfg(feature = "advent-calendars")]

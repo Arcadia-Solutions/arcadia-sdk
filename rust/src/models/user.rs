@@ -21,6 +21,7 @@ pub struct User {
     pub downloaded: i64,
     pub edition_groups: i32,
     pub email: String,
+    pub email_confirmed: bool,
     pub forum_posts: i32,
     pub forum_threads: i32,
     pub freeleech_tokens: i32,

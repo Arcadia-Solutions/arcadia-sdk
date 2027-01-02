@@ -2,6 +2,15 @@ use super::{Error, configuration::Configuration};
 use crate::models;
 use reqwest::Method;
 
+pub async fn confirm_email(
+    configuration: &Configuration,
+    user_confirmed_email: models::UserConfirmedEmail,
+) -> Result<(), Error> {
+    let builder = super::request(configuration, Method::POST, "/api/auth/confirm-email")
+        .json(&user_confirmed_email);
+    super::send(builder).await.map(drop)
+}
+
 pub async fn i_rc_auth_callback(
     configuration: &Configuration,
     irc_auth_request: models::IrcAuthRequest,

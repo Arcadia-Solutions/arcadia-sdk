@@ -201,6 +201,9 @@ public sealed partial class ArcadiaClient
             ],
         }, cancellationToken);
 
+    public Task SendEmailConfirmationLinkAsync(CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/users/email-confirmation"), cancellationToken);
+
     public Task SetUserCustomTitleAsync(int id, UpdateUserCustomTitle updateUserCustomTitle, CancellationToken cancellationToken = default) =>
         SendWithoutResultAsync(new("PUT", "/api/users/{id}/custom-title")
         {

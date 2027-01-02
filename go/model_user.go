@@ -19,6 +19,7 @@ type User struct {
 	Downloaded                     int64            `json:"downloaded"`
 	EditionGroups                  int32            `json:"edition_groups"`
 	Email                          string           `json:"email"`
+	EmailConfirmed                 bool             `json:"email_confirmed"`
 	ForumPosts                     int32            `json:"forum_posts"`
 	ForumThreads                   int32            `json:"forum_threads"`
 	FreeleechTokens                int32            `json:"freeleech_tokens"`

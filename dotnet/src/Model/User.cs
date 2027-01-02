@@ -44,6 +44,9 @@ public sealed record User
     [JsonPropertyName("email")]
     public required string Email { get; init; }
 
+    [JsonPropertyName("email_confirmed")]
+    public required bool EmailConfirmed { get; init; }
+
     [JsonPropertyName("forum_posts")]
     public required int ForumPosts { get; init; }
 

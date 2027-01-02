@@ -5,6 +5,15 @@ import (
 	"net/http"
 )
 
+// ConfirmEmail sends POST /api/auth/confirm-email
+func (c *Client) ConfirmEmail(ctx context.Context, userConfirmedEmail UserConfirmedEmail) error {
+	return c.sendNoContent(ctx, request{
+		method: http.MethodPost,
+		path:   "/api/auth/confirm-email",
+		body:   userConfirmedEmail,
+	})
+}
+
 // IRCAuthCallback sends POST /api/auth/irc
 func (c *Client) IRCAuthCallback(ctx context.Context, ircAuthRequest IrcAuthRequest) (*IRCAuthCallback200Response, error) {
 	return sendJSON[*IRCAuthCallback200Response](ctx, c, request{

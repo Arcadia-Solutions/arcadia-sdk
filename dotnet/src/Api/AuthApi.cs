@@ -2,6 +2,12 @@ namespace Arcadia.ApiClient;
 
 public sealed partial class ArcadiaClient
 {
+    public Task ConfirmEmailAsync(UserConfirmedEmail userConfirmedEmail, CancellationToken cancellationToken = default) =>
+        SendWithoutResultAsync(new("POST", "/api/auth/confirm-email")
+        {
+            Body = userConfirmedEmail,
+        }, cancellationToken);
+
     public Task<IRCAuthCallback200Response> IRCAuthCallbackAsync(IrcAuthRequest ircAuthRequest, CancellationToken cancellationToken = default) =>
         SendJsonAsync<IRCAuthCallback200Response>(new("POST", "/api/auth/irc")
         {
