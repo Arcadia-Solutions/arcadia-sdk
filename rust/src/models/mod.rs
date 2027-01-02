@@ -452,10 +452,6 @@ pub use self::create_mass_conversation_200_response::CreateMassConversation200Re
 pub mod create_mass_gift_201_response;
 #[cfg(feature = "gift")]
 pub use self::create_mass_gift_201_response::CreateMassGift201Response;
-#[cfg(feature = "master-group")]
-pub mod create_master_group_201_response;
-#[cfg(feature = "master-group")]
-pub use self::create_master_group_201_response::CreateMasterGroup201Response;
 #[cfg(feature = "user")]
 pub mod create_password_reset_token_201_response;
 #[cfg(feature = "user")]
@@ -672,6 +668,10 @@ pub use self::edit_forum_sub_category_200_response::EditForumSubCategory200Respo
 pub mod edit_forum_thread_200_response;
 #[cfg(feature = "forum")]
 pub use self::edit_forum_thread_200_response::EditForumThread200Response;
+#[cfg(feature = "master-group")]
+pub mod edit_master_group_200_response;
+#[cfg(feature = "master-group")]
+pub use self::edit_master_group_200_response::EditMasterGroup200Response;
 #[cfg(feature = "series")]
 pub mod edit_series_200_response;
 #[cfg(feature = "series")]
@@ -744,6 +744,10 @@ pub use self::edited_forum_sub_category::EditedForumSubCategory;
 pub mod edited_forum_thread;
 #[cfg(feature = "forum")]
 pub use self::edited_forum_thread::EditedForumThread;
+#[cfg(feature = "master-group")]
+pub mod edited_master_group;
+#[cfg(feature = "master-group")]
+pub use self::edited_master_group::EditedMasterGroup;
 #[cfg(feature = "series")]
 pub mod edited_series;
 #[cfg(feature = "series")]
@@ -1642,6 +1646,10 @@ pub mod language;
     feature = "user-badge"
 ))]
 pub use self::language::Language;
+#[cfg(feature = "master-group")]
+pub mod link_title_groups_in_master_group_request;
+#[cfg(feature = "master-group")]
+pub use self::link_title_groups_in_master_group_request::LinkTitleGroupsInMasterGroupRequest;
 #[cfg(feature = "advent-calendars")]
 pub mod list_advent_calendars_200_response;
 #[cfg(feature = "advent-calendars")]
@@ -1724,9 +1732,9 @@ pub use self::mass_message_request::MassMessageRequest;
 pub mod mass_message_result;
 #[cfg(feature = "conversation")]
 pub use self::mass_message_result::MassMessageResult;
-#[cfg(feature = "master-group")]
+#[cfg(any(feature = "master-group", feature = "title-group"))]
 pub mod master_group;
-#[cfg(feature = "master-group")]
+#[cfg(any(feature = "master-group", feature = "title-group"))]
 pub use self::master_group::MasterGroup;
 #[cfg(feature = "title-group")]
 pub mod master_group_entry;
@@ -2262,6 +2270,10 @@ pub use self::related_forum_thread::RelatedForumThread;
 pub mod remove_affiliated_artists_form;
 #[cfg(feature = "affiliated-artist")]
 pub use self::remove_affiliated_artists_form::RemoveAffiliatedArtistsForm;
+#[cfg(feature = "master-group")]
+pub mod remove_title_group_from_master_group_request;
+#[cfg(feature = "master-group")]
+pub use self::remove_title_group_from_master_group_request::RemoveTitleGroupFromMasterGroupRequest;
 #[cfg(feature = "series")]
 pub mod remove_title_group_from_series_request;
 #[cfg(feature = "series")]
@@ -3756,10 +3768,6 @@ pub use self::user_created_forum_thread::UserCreatedForumThread;
 pub mod user_created_gift;
 #[cfg(feature = "gift")]
 pub use self::user_created_gift::UserCreatedGift;
-#[cfg(feature = "master-group")]
-pub mod user_created_master_group;
-#[cfg(feature = "master-group")]
-pub use self::user_created_master_group::UserCreatedMasterGroup;
 #[cfg(feature = "series")]
 pub mod user_created_series;
 #[cfg(feature = "series")]

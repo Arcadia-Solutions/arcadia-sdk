@@ -3,22 +3,24 @@ package arcadia
 import "time"
 
 type TitleGroup struct {
-	Category                         *TitleGroupCategory `json:"category,omitempty"`
-	ContentType                      ContentType         `json:"content_type"`
-	CountryFrom                      *string             `json:"country_from,omitempty"`
-	Covers                           []string            `json:"covers"`
-	CreatedAt                        time.Time           `json:"created_at"`
-	CreatedById                      int32               `json:"created_by_id"`
-	Description                      string              `json:"description"`
-	ExternalLinks                    []string            `json:"external_links"`
-	Id                               int32               `json:"id"`
-	MasterGroupId                    *int32              `json:"master_group_id,omitempty"`
-	Name                             string              `json:"name"`
-	NameAliases                      []string            `json:"name_aliases"`
-	OriginalLanguage                 *Language           `json:"original_language,omitempty"`
-	OriginalReleaseDate              *string             `json:"original_release_date"`
-	OriginalReleaseDateOnlyYearKnown bool                `json:"original_release_date_only_year_known"`
-	Platform                         *Platform           `json:"platform,omitempty"`
+	Category      *TitleGroupCategory `json:"category,omitempty"`
+	ContentType   ContentType         `json:"content_type"`
+	CountryFrom   *string             `json:"country_from,omitempty"`
+	Covers        []string            `json:"covers"`
+	CreatedAt     time.Time           `json:"created_at"`
+	CreatedById   int32               `json:"created_by_id"`
+	Description   string              `json:"description"`
+	ExternalLinks []string            `json:"external_links"`
+	Id            int32               `json:"id"`
+	// the links of the master group, shared with its other title groups
+	MasterGroupExternalLinks         []string  `json:"master_group_external_links"`
+	MasterGroupId                    *int32    `json:"master_group_id,omitempty"`
+	Name                             string    `json:"name"`
+	NameAliases                      []string  `json:"name_aliases"`
+	OriginalLanguage                 *Language `json:"original_language,omitempty"`
+	OriginalReleaseDate              *string   `json:"original_release_date"`
+	OriginalReleaseDateOnlyYearKnown bool      `json:"original_release_date_only_year_known"`
+	Platform                         *Platform `json:"platform,omitempty"`
 	// the collected ratings of the title group on external websites
 	PublicRatings []PublicRating `json:"public_ratings"`
 	Screenshots   []string       `json:"screenshots"`

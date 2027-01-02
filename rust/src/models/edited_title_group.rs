@@ -12,8 +12,6 @@ pub struct EditedTitleGroup {
     pub description: String,
     pub external_links: Vec<String>,
     pub id: i32,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub master_group_id: Option<i32>,
     pub name: String,
     pub name_aliases: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

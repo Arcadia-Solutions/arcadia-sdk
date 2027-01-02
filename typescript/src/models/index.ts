@@ -572,11 +572,6 @@ export interface CreateMassGift201Response {
     side_effects: Array<SideEffect>;
 }
 
-export interface CreateMasterGroup201Response {
-    data: MasterGroup;
-    side_effects: Array<SideEffect>;
-}
-
 export interface CreatePasswordResetToken201Response {
     data: GeneratedPasswordResetToken;
     side_effects: Array<SideEffect>;
@@ -850,6 +845,11 @@ export interface EditForumThread200Response {
     side_effects: Array<SideEffect>;
 }
 
+export interface EditMasterGroup200Response {
+    data: MasterGroup;
+    side_effects: Array<SideEffect>;
+}
+
 export interface EditSeries200Response {
     data: Series;
     side_effects: Array<SideEffect>;
@@ -982,6 +982,12 @@ export interface EditedForumThread {
     name: string;
 }
 
+export interface EditedMasterGroup {
+    external_links: Array<string>;
+    id: number;
+    name: string;
+}
+
 export interface EditedSeries {
     banners: Array<string>;
     covers: Array<string>;
@@ -998,7 +1004,6 @@ export interface EditedTitleGroup {
     description: string;
     external_links: Array<string>;
     id: number;
-    master_group_id?: number | null;
     name: string;
     name_aliases: Array<string>;
     original_language?: Language | null;
@@ -1292,6 +1297,8 @@ export type EntityRole = 'producer' | 'developer' | 'designer' | 'label' | 'netw
 export interface ExternalDBData {
     affiliated_artists: Array<AffiliatedArtistHierarchy>;
     edition_group?: UserCreatedEditionGroup | null;
+    /** The title group already having the link. When `title_group` is given as well, the link is one
+shared by its master group, so the title can still be uploaded for another platform. */
     existing_title_group_id?: number | null;
     title_group?: UserCreatedTitleGroup | null;
 }
@@ -2086,6 +2093,11 @@ export interface IrcAuthResponse {
 
 export type Language = 'Albanian' | 'Arabic' | 'Belarusian' | 'Bengali' | 'Bosnian' | 'Bulgarian' | 'Cantonese' | 'Catalan' | 'Chinese' | 'Chinese Simplified' | 'Chinese Traditional' | 'Croatian' | 'Czech' | 'Danish' | 'Dutch' | 'English' | 'Estonian' | 'Finnish' | 'French' | 'German' | 'Greek' | 'Hebrew' | 'Hindi' | 'Hungarian' | 'Icelandic' | 'Indonesian' | 'Italian' | 'Japanese' | 'Kannada' | 'Korean' | 'Latvian' | 'Lithuanian' | 'Macedonian' | 'Malay' | 'Malayalam' | 'Mandarin' | 'Nepali' | 'Norwegian' | 'Persian' | 'Polish' | 'Portuguese' | 'Romanian' | 'Russian' | 'Serbian' | 'Slovak' | 'Slovenian' | 'Spanish' | 'Swedish' | 'Tamil' | 'Tagalog' | 'Telugu' | 'Thai' | 'Turkish' | 'Ukrainian' | 'Vietnamese' | 'Wolof' | 'Other';
 
+export interface LinkTitleGroupsInMasterGroupRequest {
+    other_title_group_id: number;
+    title_group_id: number;
+}
+
 export interface ListAdventCalendars200Response {
     data: Array<AdventCalendarLite>;
     side_effects: Array<SideEffect>;
@@ -2183,6 +2195,8 @@ export interface MassMessageResult {
 export interface MasterGroup {
     created_at: string;
     created_by_id: number;
+    /** the links shared by all the title groups of the master group */
+    external_links: Array<string>;
     id: number;
     name?: string | null;
     updated_at: string;
@@ -3173,7 +3187,7 @@ export interface RefetchTitleGroupPublicRatings200Response {
 }
 
 export interface RefetchTitleGroupPublicRatingsRequest {
-    /** the links of the title group to refetch the ratings of, the others are ignored */
+    /** the links of the title group, or of its master group, to refetch the ratings of, the others are ignored */
     external_links: Array<string>;
     title_group_id: number;
 }
@@ -3228,6 +3242,10 @@ export interface RelatedForumThread {
 
 export interface RemoveAffiliatedArtistsForm {
     affiliation_ids: Array<number>;
+}
+
+export interface RemoveTitleGroupFromMasterGroupRequest {
+    title_group_id: number;
 }
 
 export interface RemoveTitleGroupFromSeriesRequest {
@@ -3832,6 +3850,8 @@ export interface TitleGroup {
     description: string;
     external_links: Array<string>;
     id: number;
+    /** the links of the master group, shared with its other title groups */
+    master_group_external_links: Array<string>;
     master_group_id?: number | null;
     name: string;
     name_aliases: Array<string>;
@@ -3861,6 +3881,7 @@ export interface TitleGroupAndAssociatedData {
     in_same_master_group: Array<MasterGroupEntry>;
     is_subscribed_to_comments: boolean;
     is_subscribed_to_torrents: boolean;
+    master_group?: MasterGroup | null;
     /** the requesting user's rating of this title group */
     own_rating?: TitleGroupRating | null;
     related_threads: Array<RelatedForumThread>;
@@ -5108,10 +5129,6 @@ export interface UserCreatedGift {
     freeleech_tokens: number;
     message: string;
     receiver_id: number;
-}
-
-export interface UserCreatedMasterGroup {
-    name?: string | null;
 }
 
 export interface UserCreatedSeries {

@@ -12,6 +12,8 @@ pub struct TitleGroupAndAssociatedData {
     pub in_same_master_group: Vec<models::MasterGroupEntry>,
     pub is_subscribed_to_comments: bool,
     pub is_subscribed_to_torrents: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_group: Option<models::MasterGroup>,
     /// the requesting user's rating of this title group
     #[serde(skip_serializing_if = "Option::is_none")]
     pub own_rating: Option<models::TitleGroupRating>,

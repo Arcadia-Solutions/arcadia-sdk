@@ -1,6 +1,6 @@
 namespace Arcadia.ApiClient;
 
-public sealed record CreateMasterGroup201Response
+public sealed record EditMasterGroup200Response
 {
     [JsonPropertyName("data")]
     public required MasterGroup Data { get; init; }

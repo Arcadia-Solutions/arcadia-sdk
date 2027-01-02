@@ -8,6 +8,10 @@ public sealed record MasterGroup
     [JsonPropertyName("created_by_id")]
     public required int CreatedById { get; init; }
 
+    /// <summary>the links shared by all the title groups of the master group</summary>
+    [JsonPropertyName("external_links")]
+    public required List<string> ExternalLinks { get; init; }
+
     [JsonPropertyName("id")]
     public required int Id { get; init; }
 

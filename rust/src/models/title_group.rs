@@ -14,6 +14,8 @@ pub struct TitleGroup {
     pub description: String,
     pub external_links: Vec<String>,
     pub id: i32,
+    /// the links of the master group, shared with its other title groups
+    pub master_group_external_links: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub master_group_id: Option<i32>,
     pub name: String,

@@ -38,9 +38,6 @@ public sealed record EditedTitleGroup
     [JsonPropertyName("country_from")]
     public string? CountryFrom { get; init; }
 
-    [JsonPropertyName("master_group_id")]
-    public int? MasterGroupId { get; init; }
-
     [JsonPropertyName("original_language")]
     public Language? OriginalLanguage { get; init; }
 

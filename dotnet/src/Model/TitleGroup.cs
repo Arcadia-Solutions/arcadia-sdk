@@ -23,6 +23,10 @@ public sealed record TitleGroup
     [JsonPropertyName("id")]
     public required int Id { get; init; }
 
+    /// <summary>the links of the master group, shared with its other title groups</summary>
+    [JsonPropertyName("master_group_external_links")]
+    public required List<string> MasterGroupExternalLinks { get; init; }
+
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 

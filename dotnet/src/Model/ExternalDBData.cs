@@ -8,6 +8,7 @@ public sealed record ExternalDBData
     [JsonPropertyName("edition_group")]
     public UserCreatedEditionGroup? EditionGroup { get; init; }
 
+    /// <summary>The title group already having the link. When `title_group` is given as well, the link is one shared by its master group, so the title can still be uploaded for another platform.</summary>
     [JsonPropertyName("existing_title_group_id")]
     public int? ExistingTitleGroupId { get; init; }
 

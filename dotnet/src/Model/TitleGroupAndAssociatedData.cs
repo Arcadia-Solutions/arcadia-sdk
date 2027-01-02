@@ -41,6 +41,9 @@ public sealed record TitleGroupAndAssociatedData
     [JsonPropertyName("bookmark_id")]
     public long? BookmarkId { get; init; }
 
+    [JsonPropertyName("master_group")]
+    public MasterGroup? MasterGroup { get; init; }
+
     /// <summary>the requesting user's rating of this title group</summary>
     [JsonPropertyName("own_rating")]
     public TitleGroupRating? OwnRating { get; init; }

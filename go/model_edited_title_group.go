@@ -8,7 +8,6 @@ type EditedTitleGroup struct {
 	Description                      string              `json:"description"`
 	ExternalLinks                    []string            `json:"external_links"`
 	Id                               int32               `json:"id"`
-	MasterGroupId                    *int32              `json:"master_group_id,omitempty"`
 	Name                             string              `json:"name"`
 	NameAliases                      []string            `json:"name_aliases"`
 	OriginalLanguage                 *Language           `json:"original_language,omitempty"`

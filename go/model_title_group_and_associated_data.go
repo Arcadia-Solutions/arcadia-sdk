@@ -9,6 +9,7 @@ type TitleGroupAndAssociatedData struct {
 	InSameMasterGroup      []MasterGroupEntry          `json:"in_same_master_group"`
 	IsSubscribedToComments bool                        `json:"is_subscribed_to_comments"`
 	IsSubscribedToTorrents bool                        `json:"is_subscribed_to_torrents"`
+	MasterGroup            *MasterGroup                `json:"master_group,omitempty"`
 	// the requesting user's rating of this title group
 	OwnRating          *TitleGroupRating             `json:"own_rating,omitempty"`
 	RelatedThreads     []RelatedForumThread          `json:"related_threads"`
