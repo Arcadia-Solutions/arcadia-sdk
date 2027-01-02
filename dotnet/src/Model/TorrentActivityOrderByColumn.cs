@@ -19,4 +19,8 @@ public enum TorrentActivityOrderByColumn
     BonusPoints,
     [JsonStringEnumMemberName("bonus_points_per_day")]
     BonusPointsPerDay,
+    [JsonStringEnumMemberName("first_seen_seeding_at")]
+    FirstSeenSeedingAt,
+    [JsonStringEnumMemberName("last_seen_seeding_at")]
+    LastSeenSeedingAt,
 }

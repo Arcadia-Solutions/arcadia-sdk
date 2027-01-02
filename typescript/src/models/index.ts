@@ -4238,7 +4238,7 @@ export interface TorrentActivityAndUser {
 
 export type TorrentActivityOfTorrentOrderByColumn = 'username' | 'seeder' | 'uploaded' | 'real_uploaded' | 'downloaded' | 'real_downloaded' | 'total_seed_time' | 'bonus_points' | 'grabbed_at' | 'completed_at' | 'first_seen_seeding_at' | 'last_seen_seeding_at';
 
-export type TorrentActivityOrderByColumn = 'grabbed_at' | 'total_seed_time' | 'uploaded' | 'downloaded' | 'torrent_size' | 'torrent_seeders' | 'bonus_points' | 'bonus_points_per_day';
+export type TorrentActivityOrderByColumn = 'grabbed_at' | 'total_seed_time' | 'uploaded' | 'downloaded' | 'torrent_size' | 'torrent_seeders' | 'bonus_points' | 'bonus_points_per_day' | 'first_seen_seeding_at' | 'last_seen_seeding_at';
 
 export interface TorrentClient {
     agent: string;

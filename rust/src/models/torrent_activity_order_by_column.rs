@@ -21,6 +21,10 @@ pub enum TorrentActivityOrderByColumn {
     BonusPoints,
     #[serde(rename = "bonus_points_per_day")]
     BonusPointsPerDay,
+    #[serde(rename = "first_seen_seeding_at")]
+    FirstSeenSeedingAt,
+    #[serde(rename = "last_seen_seeding_at")]
+    LastSeenSeedingAt,
 }
 
 impl std::fmt::Display for TorrentActivityOrderByColumn {
@@ -34,6 +38,8 @@ impl std::fmt::Display for TorrentActivityOrderByColumn {
             Self::TorrentSeeders => "torrent_seeders",
             Self::BonusPoints => "bonus_points",
             Self::BonusPointsPerDay => "bonus_points_per_day",
+            Self::FirstSeenSeedingAt => "first_seen_seeding_at",
+            Self::LastSeenSeedingAt => "last_seen_seeding_at",
         })
     }
 }
